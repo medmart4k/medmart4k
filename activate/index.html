@@ -29,6 +29,9 @@
  .msg.err{display:block;background:#3d0d12;border:1px solid #e74c3c}
  ol{padding-left:22px;margin:8px 0} [dir=rtl] ol{padding-left:0;padding-right:22px}
  .small{color:#b9c6de;font-size:14px;line-height:1.7}
+ .stepTitle{color:#fff;font-size:19px;font-weight:bold;margin:4px 0 2px}
+ .stepTitle span{color:#ffc400}
+ .locked{opacity:.45;pointer-events:none}
  a{color:#ffc400}
 </style></head><body><div class="wrap" id="wrap">
 <img class="logo" src="logo.png" alt="Medmart4K Premium">
@@ -41,12 +44,17 @@
 </div>
 <div class="card"><b style="color:#ffc400" id="how"></b><ol id="steps"></ol></div>
 <form class="card" id="form" autocomplete="off">
+ <p class="stepTitle"><span>1.</span> <span id="step1" style="color:#fff"></span></p>
  <label id="lMac" for="mac"></label>
  <input id="mac" class="mono" placeholder="02:4D:4B:00:00:00" maxlength="17" required>
  <p class="hint" id="hMac"></p>
  <label id="lKey" for="key"></label>
  <input id="key" class="mono" placeholder="XXXX-XXXX" maxlength="9" required>
  <p class="hint" id="hKey"></p>
+ <button class="btn" id="verify" type="button"></button>
+ <div class="msg" id="msg1" role="status"></div>
+ <div id="step2Box" class="locked">
+ <p class="stepTitle" style="margin-top:22px"><span>2.</span> <span id="step2" style="color:#fff"></span></p>
  <label id="lType"></label>
  <div class="types">
   <button type="button" data-t="xtream" class="on">Xtream Codes</button>
@@ -65,6 +73,7 @@
   <input id="m3u" placeholder="http://serveur.exemple.com/get.php?username=…&amp;password=…&amp;type=m3u_plus">
  </div>
  <button class="btn" id="send" type="submit"></button>
+ </div>
  <div class="msg" id="msg" role="status"></div>
  <p class="small" id="privacy"></p>
 </form>
@@ -72,13 +81,13 @@
 <p class="small">© Medmart4K Premium</p>
 </div>
 <script>
-const API="/api/activate"; /* Cloudflare Worker route medmart4k.app/api/* — not deployed yet */
+const API="/api/activate",VERIFY_API="/api/verify";
 const T={
 fr:{dir:'ltr',sub:"Activer ma playlist",how:"Comment ça marche",
- steps:["Ouvrez Medmart4K Premium sur votre TV et choisissez « Activer via le site ».","Notez l'adresse MAC et la clé de l'appareil affichées à l'écran.","Entrez-les ci-dessous avec votre playlist Xtream ou M3U, puis envoyez.","La TV charge votre playlist automatiquement en quelques secondes."],
+ steps:["Ouvrez Medmart4K Premium sur votre TV et choisissez « Activer via le site ».","Notez l'adresse MAC et la clé de l'appareil affichées à l'écran.","Entrez-les ci-dessous et appuyez sur « Vérifier ».","Après vérification, envoyez votre playlist Xtream ou M3U.","La TV charge votre playlist automatiquement en quelques secondes."],
  lMac:"Adresse MAC (affichée sur la TV)",hMac:"Format : 02:4D:4B:XX:XX:XX",
  lKey:"Clé de l'appareil (affichée sur la TV)",hKey:"8 caractères, format XXXX-XXXX. Ne la partagez avec personne.",
- lType:"Type de playlist",lServer:"Adresse du serveur",lUser:"Nom d'utilisateur",lPass:"Mot de passe",
+ lType:"Type de playlist",step1:"Vérifiez votre appareil",step2:"Envoyez votre playlist",verify:"Vérifier",verifying:"Vérification en cours…",verified:"✅ Appareil vérifié ! Envoyez maintenant votre playlist ci-dessous.",notVerified:"❌ MAC ou clé non reconnus. Vérifiez les caractères affichés sur la TV et gardez l'écran d'activation ouvert sur la TV, puis réessayez.",needVerify:"Vérifiez d'abord votre MAC et votre clé (étape 1).",lServer:"Adresse du serveur",lUser:"Nom d'utilisateur",lPass:"Mot de passe",
  lM3u:"Lien M3U complet",send:"Envoyer vers ma TV",sending:"Envoi en cours…",
  ok:"✅ Playlist envoyée ! Regardez votre TV : elle va se charger automatiquement. Si rien ne se passe après 1 minute, appuyez sur « Recharger » dans l'application.",
  soon:"⏳ Le service d'activation n'est pas encore actif. Réessayez bientôt, ou connectez-vous directement dans l'application avec Xtream / M3U.",
@@ -89,10 +98,10 @@ fr:{dir:'ltr',sub:"Activer ma playlist",how:"Comment ça marche",
  privacy:"Votre playlist est transmise chiffrée et sert uniquement à connecter votre appareil. Aucune chaîne n'est incluse dans l'application.",
  back:"← Retour à la page de téléchargement"},
 en:{dir:'ltr',sub:"Activate my playlist",how:"How it works",
- steps:["Open Medmart4K Premium on your TV and choose “Activate via website”.","Note the MAC address and device key shown on screen.","Enter them below with your Xtream or M3U playlist, then send.","Your TV loads your playlist automatically within seconds."],
+ steps:["Open Medmart4K Premium on your TV and choose “Activate via website”.","Note the MAC address and device key shown on screen.","Enter them below and press “Verify”.","After verification, send your Xtream or M3U playlist.","Your TV loads your playlist automatically within seconds."],
  lMac:"MAC address (shown on your TV)",hMac:"Format: 02:4D:4B:XX:XX:XX",
  lKey:"Device key (shown on your TV)",hKey:"8 characters, format XXXX-XXXX. Do not share it with anyone.",
- lType:"Playlist type",lServer:"Server address",lUser:"Username",lPass:"Password",
+ lType:"Playlist type",step1:"Verify your device",step2:"Send your playlist",verify:"Verify",verifying:"Verifying…",verified:"✅ Device verified! Now send your playlist below.",notVerified:"❌ MAC or key not recognized. Check the characters shown on your TV and keep the activation screen open on the TV, then try again.",needVerify:"First verify your MAC and key (step 1).",lServer:"Server address",lUser:"Username",lPass:"Password",
  lM3u:"Full M3U link",send:"Send to my TV",sending:"Sending…",
  ok:"✅ Playlist sent! Look at your TV: it will load automatically. If nothing happens after 1 minute, press “Reload” in the app.",
  soon:"⏳ The activation service is not active yet. Try again soon, or sign in directly in the app with Xtream / M3U.",
@@ -103,10 +112,10 @@ en:{dir:'ltr',sub:"Activate my playlist",how:"How it works",
  privacy:"Your playlist is sent encrypted and is only used to connect your device. No channels are included in the app.",
  back:"← Back to the download page"},
 ar:{dir:'rtl',sub:"تفعيل قائمة التشغيل",how:"طريقة العمل",
- steps:["افتح Medmart4K Premium على التلفاز واختر «التفعيل عبر الموقع».","سجل عنوان MAC ومفتاح الجهاز الظاهرين على الشاشة.","أدخلهما أسفله مع قائمة Xtream أو M3U، ثم أرسل.","سيحمل التلفاز قائمتك تلقائياً في ثوانٍ."],
+ steps:["افتح Medmart4K Premium على التلفاز واختر «التفعيل عبر الموقع».","سجل عنوان MAC ومفتاح الجهاز الظاهرين على الشاشة.","أدخلهما أسفله واضغط «تحقق».","بعد التحقق، أرسل قائمة Xtream أو M3U.","سيحمل التلفاز قائمتك تلقائياً في ثوانٍ."],
  lMac:"عنوان MAC (الظاهر على التلفاز)",hMac:"الصيغة: 02:4D:4B:XX:XX:XX",
  lKey:"مفتاح الجهاز (الظاهر على التلفاز)",hKey:"8 أحرف بصيغة XXXX-XXXX. لا تشاركه مع أي شخص.",
- lType:"نوع القائمة",lServer:"عنوان السيرفر",lUser:"اسم المستخدم",lPass:"كلمة المرور",
+ lType:"نوع القائمة",step1:"تحقق من جهازك",step2:"أرسل قائمة التشغيل",verify:"تحقق",verifying:"جارٍ التحقق…",verified:"✅ تم التحقق من الجهاز! أرسل الآن قائمتك أسفله.",notVerified:"❌ لم يتم التعرف على MAC أو المفتاح. تحقق من الأحرف الظاهرة على التلفاز واترك شاشة التفعيل مفتوحة على التلفاز، ثم حاول مرة أخرى.",needVerify:"تحقق أولاً من MAC والمفتاح (الخطوة 1).",lServer:"عنوان السيرفر",lUser:"اسم المستخدم",lPass:"كلمة المرور",
  lM3u:"رابط M3U الكامل",send:"إرسال إلى التلفاز",sending:"جارٍ الإرسال…",
  ok:"✅ تم إرسال القائمة! انظر إلى التلفاز: سيتم التحميل تلقائياً. إذا لم يحدث شيء بعد دقيقة، اضغط «إعادة التحميل» في التطبيق.",
  soon:"⏳ خدمة التفعيل غير مفعلة بعد. حاول لاحقاً، أو سجل الدخول مباشرة في التطبيق بـ Xtream / M3U.",
@@ -122,7 +131,8 @@ const $=id=>document.getElementById(id);
 function set(l){lang=l;const t=T[l];$('wrap').dir=t.dir;document.documentElement.lang=l;
  sub.textContent=t.sub;how.textContent=t.how;steps.innerHTML=t.steps.map(s=>'<li>'+s+'</li>').join('');
  lMac.textContent=t.lMac;hMac.textContent=t.hMac;lKey.textContent=t.lKey;hKey.textContent=t.hKey;
- lType.textContent=t.lType;lServer.textContent=t.lServer;lUser.textContent=t.lUser;lPass.textContent=t.lPass;
+ lType.textContent=t.lType;step1.textContent=t.step1;step2.textContent=t.step2;verify.textContent=t.verify;
+ lServer.textContent=t.lServer;lUser.textContent=t.lUser;lPass.textContent=t.lPass;
  lM3u.textContent=t.lM3u;send.textContent=t.send;privacy.textContent=t.privacy;back.textContent=t.back;
  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));}
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>set(b.dataset.l));
@@ -136,10 +146,29 @@ mac.addEventListener('input',()=>{let v=mac.value.replace(/[^0-9a-fA-F]/g,'').to
 key.addEventListener('input',()=>{let v=key.value.replace(/[^0-9a-zA-Z]/g,'').toUpperCase().slice(0,8);
  key.value=v.length>4?v.slice(0,4)+'-'+v.slice(4):v;});
 function show(kind,text){msg.className='msg '+kind;msg.textContent=text;msg.scrollIntoView({behavior:'smooth',block:'center'});}
+function show1(kind,text){msg1.className='msg '+kind;msg1.textContent=text;msg1.scrollIntoView({behavior:'smooth',block:'center'});}
+let verified=false,verifiedMac='',verifiedKey='';
+function resetVerified(){verified=false;step2Box.classList.add('locked');}
+mac.addEventListener('input',resetVerified);key.addEventListener('input',resetVerified);
+verify.onclick=async()=>{const t=T[lang];
+ const macV=mac.value.trim().toUpperCase(),keyV=key.value.replace('-','').toUpperCase();
+ if(!/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(macV))return show1('err',t.badMac);
+ if(!/^[0-9A-Z]{8}$/.test(keyV))return show1('err',t.badKey);
+ verify.disabled=true;verify.textContent=t.verifying;
+ try{
+  const r=await fetch(VERIFY_API,{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({mac:macV,key:keyV})});
+  if(r.ok){verified=true;verifiedMac=macV;verifiedKey=keyV;
+   step2Box.classList.remove('locked');show1('ok',t.verified);
+   step2Box.scrollIntoView({behavior:'smooth',block:'start'});}
+  else{resetVerified();show1('err',t.notVerified);}
+ }catch(_){resetVerified();show1('err',t.soon);}
+ verify.disabled=false;verify.textContent=t.verify;};
 form.addEventListener('submit',async e=>{e.preventDefault();const t=T[lang];
  const macV=mac.value.trim().toUpperCase(),keyV=key.value.replace('-','').toUpperCase();
  if(!/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(macV))return show('err',t.badMac);
  if(!/^[0-9A-Z]{8}$/.test(keyV))return show('err',t.badKey);
+ if(!verified||macV!==verifiedMac||keyV!==verifiedKey)return show('err',t.needVerify);
  let playlist;
  if(type==='xtream'){const s=server.value.trim();
    if(!/^https?:\/\//i.test(s))return show('err',t.badUrl);
@@ -152,7 +181,9 @@ form.addEventListener('submit',async e=>{e.preventDefault();const t=T[lang];
  try{
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
    body:JSON.stringify({mac:macV,key:keyV,playlist})});
-  if(r.ok)show('ok',t.ok);else show('err',t.soon);
+  if(r.ok)show('ok',t.ok);
+  else if(r.status===403||r.status===404){resetVerified();show('err',t.notVerified);}
+  else show('err',t.soon);
  }catch(_){show('err',t.soon);}
  send.disabled=false;send.textContent=t.send;});
 set('fr');
