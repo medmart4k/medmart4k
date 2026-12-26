@@ -1,30 +1,45 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Medmart4K Premium — Télécharger l'application</title>
+<title>Medmart4K Premium</title>
 <style>
  body{margin:0;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif;text-align:center}
- .wrap{max-width:600px;margin:0 auto;padding:36px 20px 56px}
+ .wrap{max-width:640px;margin:0 auto;padding:36px 20px 56px}
  img.logo{width:min(64vw,300px);border-radius:16px;margin-top:18px}
  h1{color:#0091ff;margin:10px 0 2px;font-size:30px} h1 b{color:#ffc400}
  .ver{color:#ffc400;font-weight:bold}
- .card{background:#04122e;border:1px solid #0091ff;border-radius:16px;padding:20px;margin:20px 0;text-align:left;line-height:2.05}
- .btn{display:block;background:linear-gradient(90deg,#0091ff,#ffc400);color:#000;font-size:22px;font-weight:bold;
-   text-decoration:none;padding:18px;border-radius:14px;margin:22px 0}
- ol{padding-left:22px} .small{color:#b9c6de;font-size:14px}
-</style></head><body><div class="wrap">
+ .langs{display:flex;gap:8px;justify-content:center;margin:18px 0}
+ .langs button{background:#04122e;color:#fff;border:1px solid #0091ff;border-radius:10px;padding:10px 18px;font-size:16px;cursor:pointer}
+ .langs button.on{background:#ffc400;color:#000;font-weight:bold}
+ .card{background:#04122e;border:1px solid #0091ff;border-radius:16px;padding:20px;margin:20px 0;text-align:left;line-height:1.9}
+ [dir=rtl] .card{text-align:right}
+ .btn{display:block;background:linear-gradient(90deg,#0091ff,#ffc400);color:#000;font-size:22px;font-weight:bold;text-decoration:none;padding:18px;border-radius:14px;margin:22px 0}
+ ol{padding-left:22px} [dir=rtl] ol{padding-left:0;padding-right:22px}
+ .small{color:#b9c6de;font-size:14px}
+</style></head><body><div class="wrap" id="wrap">
 <img class="logo" src="logo.png" alt="Medmart4K Premium">
 <h1>Medmart<span style="color:#ffc400">4K</span> <b>PREMIUM</b></h1>
-<p class="ver">Version 2.2 — Android / Android TV / Fire TV</p>
-<a class="btn" href="Medmart4K-Premium.apk" download>⬇ Télécharger l'application (APK)</a>
-<div class="card"><b style="color:#ffc400">Comment installer / كيفاش تثبت التطبيق</b>
-<ol>
-<li>Appuyez sur le bouton doré pour télécharger le fichier APK. <span class="small">(ورّك على الزر الذهبي باش تحمّل التطبيق)</span></li>
-<li>Ouvrez le fichier téléchargé. Si Android demande, autorisez « Installer des applications inconnues » pour votre navigateur. <span class="small">(إلا طلب أندرويد، سمح بالتثبيت من المتصفح)</span></li>
-<li>Appuyez sur « Installer », puis ouvrez <b>Medmart4K Premium</b>.</li>
-<li>Dans ⚙ Réglages, collez le lien de <b>votre propre</b> playlist M3U, ou le serveur Medmart4K. <span class="small">(دخل رابط البلايليست ديالك في الإعدادات)</span></li>
-</ol>
-<p class="small">Live TV • Guide TV (EPG) • Films • Séries • Recherche globale • Profils • Favoris • Mise à jour automatique • Code PIN.
-Aucune chaîne n'est incluse : l'application lit uniquement votre propre playlist.</p></div>
+<p class="ver" id="ver"></p>
+<div class="langs">
+<button data-l="fr" class="on">Français</button>
+<button data-l="en">English</button>
+<button data-l="ar">العربية</button>
+</div>
+<a class="btn" href="Medmart4K-Premium.apk" download id="dl"></a>
+<div class="card"><b style="color:#ffc400" id="how"></b><ol id="steps"></ol>
+<p class="small" id="feat"></p></div>
 <p class="small">© Medmart4K Premium</p>
-</div></body></html>
+</div>
+<script>
+const T={
+fr:{dir:'ltr',ver:"Version 2.2 — Android / Android TV / Fire TV",dl:"⬇ Télécharger l'application",how:"Comment installer",steps:["Appuyez sur le bouton pour télécharger le fichier.","Ouvrez le fichier téléchargé. Si Android le demande, autorisez l'installation depuis votre navigateur.","Appuyez sur « Installer », puis ouvrez Medmart4K Premium.","Connectez-vous avec votre propre compte ou votre playlist."],feat:"TV en direct • Guide TV • Films • Séries • Recherche • Favoris • Contrôle parental. Aucune chaîne n'est incluse."},
+en:{dir:'ltr',ver:"Version 2.2 — Android / Android TV / Fire TV",dl:"⬇ Download the app",how:"How to install",steps:["Tap the button to download the file.","Open the downloaded file. If Android asks, allow installation from your browser.","Tap “Install”, then open Medmart4K Premium.","Sign in with your own account or playlist."],feat:"Live TV • TV Guide • Movies • Series • Search • Favorites • Parental control. No channels are included."},
+ar:{dir:'rtl',ver:"الإصدار 2.2 — أندرويد / تلفاز أندرويد / فاير تيفي",dl:"⬇ تحميل التطبيق",how:"طريقة التثبيت",steps:["اضغط على الزر لتحميل الملف.","افتح الملف الذي تم تحميله. إذا طلب أندرويد ذلك، اسمح بالتثبيت من المتصفح.","اضغط على «تثبيت»، ثم افتح Medmart4K Premium.","سجل الدخول بحسابك الخاص أو قائمة التشغيل الخاصة بك."],feat:"البث المباشر • دليل القنوات • الأفلام • المسلسلات • البحث • المفضلة • الرقابة الأبوية. لا توجد قنوات مدمجة."}
+};
+function set(l){const t=T[l];document.getElementById('wrap').dir=t.dir;
+ver.textContent=t.ver;dl.textContent=t.dl;how.textContent=t.how;feat.textContent=t.feat;
+steps.innerHTML=t.steps.map(s=>'<li>'+s+'</li>').join('');
+document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>set(b.dataset.l));
+set('fr');
+</script></body></html>
