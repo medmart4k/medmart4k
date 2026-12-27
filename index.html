@@ -1,53 +1,528 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
+<html lang="fr">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Medmart4K Premium</title>
+<title>Medmart4K Premium — Lecteur multimédia</title>
+<meta name="description" content="Medmart4K Premium — lecteur multimédia pour Android, Android TV et Fire TV. Activation MAC/Key, essai gratuit de 7 jours. Lecteur uniquement, aucun contenu fourni.">
 <style>
- body{margin:0;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif;text-align:center}
- .wrap{max-width:640px;margin:0 auto;padding:36px 20px 56px}
- img.logo{width:min(82vw,360px);height:auto;margin-top:18px}
- h1{color:#0091ff;margin:10px 0 2px;font-size:30px} h1 b{color:#ffc400}
- .ver{color:#ffc400;font-weight:bold}
- .langs{display:flex;gap:8px;justify-content:center;margin:18px 0}
- .langs button{background:#04122e;color:#fff;border:1px solid #0091ff;border-radius:10px;padding:10px 18px;font-size:16px;cursor:pointer}
- .langs button.on{background:#ffc400;color:#000;font-weight:bold}
- .card{background:#04122e;border:1px solid #0091ff;border-radius:16px;padding:20px;margin:20px 0;text-align:left;line-height:1.9}
- [dir=rtl] .card{text-align:right}
- .btn{display:block;background:linear-gradient(90deg,#0091ff,#ffc400);color:#000;font-size:22px;font-weight:bold;text-decoration:none;padding:18px;border-radius:14px;margin:22px 0}
- ol{padding-left:22px} [dir=rtl] ol{padding-left:0;padding-right:22px}
- .small{color:#b9c6de;font-size:14px}
- video{width:100%;aspect-ratio:16/9;background:#04122e;border:1px solid #ffc400;border-radius:16px;display:block}
- .vidTitle{color:#ffc400;font-weight:bold;font-size:18px;margin:18px 0 10px}
-</style></head><body><div class="wrap" id="wrap">
-<img class="logo" src="logo-transparent.png" alt="Medmart4K Premium">
-<p class="ver" id="ver"></p>
-<div class="langs">
-<button data-l="fr" class="on">Français</button>
-<button data-l="en">English</button>
-<button data-l="ar">العربية</button>
-</div>
-<p class="vidTitle" id="vidTitle"></p>
-<video controls playsinline preload="metadata" poster="logo.png" src="Medmart4K-Promo-v25.mp4"></video>
-<a class="btn" href="/download" id="dl"></a>
-<a class="btn" href="activate" id="act" style="background:#04122e;color:#ffc400;border:2px solid #ffc400"></a>
-<div class="card" style="text-align:center"><b style="color:#ffc400" id="codeTitle"></b><button id="codeBtn" type="button" style="display:block;width:100%;background:#000;color:#fff;border:2px solid #ffc400;border-radius:14px;font-size:44px;font-weight:bold;letter-spacing:4px;margin:12px 0;padding:14px;cursor:pointer">1874451</button><p class="small" id="codeText"></p><p class="small" id="copyMsg" style="color:#ffc400;font-weight:bold;min-height:20px"></p></div>
-<div class="card"><b style="color:#ffc400" id="how"></b><ol id="steps"></ol>
-<p class="small" id="feat"></p></div>
-<p class="small">© Medmart4K Premium</p>
+:root{
+  --navy:#04122e; --navy2:#071a3d; --navy3:#0a2452;
+  --gold:#ffc400; --gold2:#ff9500; --blue:#0091ff;
+  --ink:#ffffff; --muted:#b9c6de; --line:rgba(255,196,0,.28);
+  --card:rgba(7,26,61,.72); --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{
+  margin:0;color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(900px 480px at 85% -80px, rgba(0,145,255,.28), transparent 60%),
+    radial-gradient(760px 420px at 8% 220px, rgba(255,196,0,.14), transparent 60%),
+    linear-gradient(180deg,#020a1d 0%,var(--navy) 340px,#020a1d 100%);
+  min-height:100vh;
+}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{scroll-margin-top:92px}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(2,10,29,.88);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
+.brand img{width:150px;max-width:42vw;height:auto;display:block}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav.main a{
+  text-decoration:none;color:var(--muted);font-weight:bold;font-size:15px;
+  padding:9px 13px;border-radius:10px;white-space:nowrap;
+}
+nav.main a:hover,nav.main a:focus-visible{color:#120b00;background:linear-gradient(90deg,var(--gold),var(--gold2));outline:none}
+.langs{display:flex;gap:6px;flex:0 0 auto}
+.langs button{
+  background:var(--navy2);color:#fff;border:1px solid var(--blue);border-radius:10px;
+  padding:8px 12px;font-size:14px;cursor:pointer;font-family:inherit;
+}
+.langs button.on{background:var(--gold);color:#000;font-weight:bold;border-color:var(--gold)}
+
+/* ---------- Hero ---------- */
+.hero{padding:44px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.eyebrow{color:var(--gold);font-weight:bold;letter-spacing:2px;text-transform:uppercase;font-size:13px;margin:0 0 10px}
+.hero img.logo{width:min(100%,420px);height:auto;display:block;margin:0 0 6px}
+[dir=rtl] .hero img.logo{margin-inline-start:0}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.15;margin:8px 0 12px}
+h1 .gold{color:var(--gold)}
+.lead{color:var(--muted);font-size:18px;line-height:1.7;margin:0 0 8px;max-width:56ch}
+.ver{display:inline-block;color:#120b00;background:linear-gradient(90deg,var(--gold),var(--gold2));
+  font-weight:bold;border-radius:999px;padding:7px 16px;margin:12px 0 20px;font-size:15px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 22px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  text-decoration:none;font-weight:bold;font-size:18px;text-align:center;
+  padding:16px 26px;border-radius:14px;min-height:56px;
+}
+.btn.primary{background:linear-gradient(90deg,var(--blue),var(--gold));color:#000}
+.btn.ghost{background:var(--navy2);color:var(--gold);border:2px solid var(--gold)}
+.btn:hover,.btn:focus-visible{filter:brightness(1.08);outline:2px solid #fff;outline-offset:2px}
+.code-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;max-width:520px;
+}
+.code-card b{color:var(--gold)}
+#codeBtn{
+  display:block;width:100%;background:#000;color:#fff;border:2px solid var(--gold);
+  border-radius:14px;font-size:clamp(34px,7vw,46px);font-weight:bold;letter-spacing:5px;
+  margin:12px 0 8px;padding:12px;cursor:pointer;font-family:inherit;direction:ltr;
+}
+#codeBtn:hover,#codeBtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.small{color:var(--muted);font-size:14px;line-height:1.65}
+#copyMsg{color:var(--gold);font-weight:bold;min-height:20px;margin:6px 0 0}
+.hero-media{min-width:0}
+.vidTitle{color:var(--gold);font-weight:bold;font-size:18px;margin:0 0 10px}
+video{
+  width:100%;max-width:100%;aspect-ratio:16/9;display:block;background:var(--navy);
+  border:1px solid var(--gold);border-radius:var(--radius);
+  box-shadow:0 24px 60px rgba(0,0,0,.5);
+}
+.trial{margin:16px 0 0;color:var(--muted);line-height:1.7}
+.trial b{color:var(--gold)}
+
+/* ---------- Sections ---------- */
+.section{padding:42px 0 8px}
+h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 8px}
+h2 .gold{color:var(--gold)}
+.sub{color:var(--muted);line-height:1.7;margin:0 0 24px;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;min-width:0;
+}
+.card .ic{
+  width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,var(--navy3),var(--navy));border:1px solid var(--gold);
+  margin-bottom:14px;
+}
+.card .ic svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin:0 0 8px;font-size:19px}
+.card p{margin:0;color:var(--muted);line-height:1.65}
+
+/* ---------- Steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0}
+.step .num{
+  width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,var(--gold),var(--gold2));color:#120b00;
+  font-weight:bold;font-size:20px;margin-bottom:14px;
+}
+.step h3{margin:0 0 8px;font-size:18px}
+.step p{margin:0;color:var(--muted);line-height:1.65}
+.center-cta{text-align:center;margin:28px 0 6px}
+
+/* ---------- Devices ---------- */
+.devices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.device{text-align:center}
+.device .ic{margin-inline:auto}
+.device p{color:var(--muted)}
+
+/* ---------- FAQ / disclaimer ---------- */
+details{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px 20px;margin:0 0 12px;
+}
+summary{cursor:pointer;font-weight:bold;font-size:17px;padding:4px 0}
+summary:hover,summary:focus-visible{color:var(--gold);outline:none}
+details p{color:var(--muted);line-height:1.7;margin:10px 0 4px}
+.disclaimer{
+  border:1px solid var(--gold);border-radius:var(--radius);padding:22px;margin:34px 0 8px;
+  background:rgba(255,196,0,.07);line-height:1.75;color:#ffe9a8;
+}
+.disclaimer b{color:var(--gold)}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);margin-top:44px;padding:28px 0 40px;background:rgba(2,10,29,.7)}
+.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.foot img{width:140px;max-width:44vw;height:auto;display:block}
+.foot nav{display:flex;gap:4px;flex-wrap:wrap}
+.foot nav a{color:var(--muted);text-decoration:none;font-weight:bold;padding:8px 11px;border-radius:9px;white-space:nowrap}
+.foot nav a:hover{color:var(--gold)}
+.copy{color:var(--muted);font-size:14px;margin:18px 0 0;text-align:center}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .grid,.devices{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  nav.main{order:3;width:100%;margin-inline-start:0;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+  .langs{margin-inline-start:auto}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .brand img{width:126px}
+  .grid,.devices,.steps{grid-template-columns:1fr}
+  .cta .btn{width:100%}
+  .hero{padding-top:28px}
+  .section{padding-top:32px}
+  .langs button{padding:8px 9px;font-size:13px}
+  nav.main a{font-size:14px;padding:8px 10px}
+}
+</style>
+</head>
+<body>
+<div id="wrap" dir="ltr">
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#accueil" aria-label="Medmart4K Premium">
+      <img src="logo-transparent.png" alt="Medmart4K Premium">
+    </a>
+    <nav class="main" aria-label="Navigation">
+      <a href="#accueil" data-i18n="navHome"></a>
+      <a href="#telecharger" data-i18n="navDl"></a>
+      <a href="#activation" data-i18n="navAct"></a>
+      <a href="#fonctionnalites" data-i18n="navFeat"></a>
+      <a href="#support" data-i18n="navSup"></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Langue / Language / اللغة">
+      <button type="button" data-l="fr" class="on">Français</button>
+      <button type="button" data-l="en">English</button>
+      <button type="button" data-l="ar">العربية</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="accueil">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow" data-i18n="eyebrow"></p>
+        <img class="logo" src="logo-transparent.png" alt="Medmart4K Premium">
+        <h1 data-i18n-html="h1"></h1>
+        <p class="lead" data-i18n="lead"></p>
+        <p><span class="ver" id="ver"></span></p>
+        <div class="cta" id="telecharger">
+          <a class="btn primary" href="/download" id="dl"></a>
+          <a class="btn ghost" href="activate" id="act"></a>
+        </div>
+        <div class="code-card">
+          <b id="codeTitle"></b>
+          <button id="codeBtn" type="button">1874451</button>
+          <p class="small" id="codeText"></p>
+          <p class="small" id="copyMsg" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="hero-media">
+        <p class="vidTitle" id="vidTitle"></p>
+        <video controls playsinline preload="metadata" poster="logo.png" src="Medmart4K-Promo-v25.mp4"></video>
+        <p class="trial" data-i18n-html="trial"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="fonctionnalites">
+    <div class="wrap">
+      <h2 data-i18n-html="featTitle"></h2>
+      <p class="sub" data-i18n="featSub"></p>
+      <div class="grid" id="featGrid"></div>
+    </div>
+  </section>
+
+  <!-- Activation -->
+  <section class="section" id="activation">
+    <div class="wrap">
+      <h2 data-i18n-html="actTitle"></h2>
+      <p class="sub" data-i18n="actSub"></p>
+      <div class="steps" id="actSteps"></div>
+      <div class="center-cta">
+        <a class="btn ghost" href="activate" data-i18n="actBtn"></a>
+      </div>
+      <h2 style="margin-top:40px" data-i18n-html="instTitle"></h2>
+      <p class="sub" data-i18n="instSub"></p>
+      <div class="steps" id="instSteps"></div>
+    </div>
+  </section>
+
+  <!-- Devices -->
+  <section class="section" id="appareils">
+    <div class="wrap">
+      <h2 data-i18n-html="devTitle"></h2>
+      <p class="sub" data-i18n="devSub"></p>
+      <div class="devices" id="devGrid"></div>
+    </div>
+  </section>
+
+  <!-- Support / FAQ -->
+  <section class="section" id="support">
+    <div class="wrap">
+      <h2 data-i18n-html="faqTitle"></h2>
+      <p class="sub" data-i18n="faqSub"></p>
+      <div id="faqList"></div>
+      <div class="disclaimer" data-i18n-html="disclaimer"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#accueil" aria-label="Medmart4K Premium"><img src="logo-transparent.png" alt="Medmart4K Premium"></a>
+      <nav aria-label="Navigation">
+        <a href="#accueil" data-i18n="navHome"></a>
+        <a href="#telecharger" data-i18n="navDl"></a>
+        <a href="#activation" data-i18n="navAct"></a>
+        <a href="#fonctionnalites" data-i18n="navFeat"></a>
+        <a href="#support" data-i18n="navSup"></a>
+      </nav>
+    </div>
+    <p class="copy">© Medmart4K Premium</p>
+  </div>
+</footer>
+
 </div>
 <script>
+const ICONS=[
+ '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9.5v4l3.5-2z"/></svg>',
+ '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg>',
+ '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>',
+ '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L21 21"/></svg>',
+ '<svg viewBox="0 0 24 24"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7z"/></svg>',
+ '<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+ '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>',
+ '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg>',
+ '<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16 7l3 3"/></svg>'
+];
+const DEV_ICONS=[
+ '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg>',
+ '<svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>',
+ '<svg viewBox="0 0 24 24"><path d="M5 12a10 10 0 0 1 14 0M8 15.5a5.5 5.5 0 0 1 8 0"/><circle cx="12" cy="19" r="1" fill="#ffc400"/></svg>'
+];
 const T={
-fr:{dir:'ltr',ver:"Version 3.4.7 — Android / Android TV / Fire TV",vid:"▶ Découvrir Medmart4K Premium",dl:"⬇ Télécharger l'application",act:"🌐 Activer via MAC / Key",how:"Comment installer",steps:["Appuyez sur le bouton pour télécharger le fichier.","Ouvrez le fichier téléchargé. Si Android le demande, autorisez l'installation depuis votre navigateur.","Appuyez sur « Installer », puis ouvrez Medmart4K Premium.","Connectez-vous avec votre propre compte ou votre playlist."],codeTitle:"Code Downloader — Fire TV",codeText:"Appuyez sur le code pour le copier. Ouvrez Downloader sur votre Fire TV, entrez ce code, puis appuyez sur Go.",copied:"✔ Code copié !",feat:"TV en direct • Guide TV • Films • Séries • Recherche • Favoris • Contrôle parental • Activation MAC/Key • Essai gratuit de 7 jours. Lecteur uniquement : aucun contenu n'est fourni et aucun lien avec les fournisseurs de streaming. Vous êtes seul responsable de vos listes et serveurs."},
-en:{dir:'ltr',ver:"Version 3.4.7 — Android / Android TV / Fire TV",vid:"▶ Discover Medmart4K Premium",dl:"⬇ Download the app",act:"🌐 Activate with MAC / Key",how:"How to install",steps:["Tap the button to download the file.","Open the downloaded file. If Android asks, allow installation from your browser.","Tap “Install”, then open Medmart4K Premium.","Sign in with your own account or playlist."],codeTitle:"Downloader Code — Fire TV",codeText:"Tap the code to copy it. Open Downloader on your Fire TV, enter this code, then press Go.",copied:"✔ Code copied!",feat:"Live TV • TV Guide • Movies • Series • Search • Favorites • Parental control • MAC/Key activation • 7-day free trial. Player only: no content is provided and no affiliation with streaming providers. You are solely responsible for your playlists and servers."},
-ar:{dir:'rtl',ver:"الإصدار 3.4.7 — أندرويد / تلفاز أندرويد / فاير تيفي",vid:"▶ اكتشف Medmart4K Premium",dl:"⬇ تحميل التطبيق",act:"🌐 التفعيل بـ MAC / Key",how:"طريقة التثبيت",steps:["اضغط على الزر لتحميل الملف.","افتح الملف الذي تم تحميله. إذا طلب أندرويد ذلك، اسمح بالتثبيت من المتصفح.","اضغط على «تثبيت»، ثم افتح Medmart4K Premium.","سجل الدخول بحسابك الخاص أو قائمة التشغيل الخاصة بك."],codeTitle:"رمز Downloader — فاير تيفي",codeText:"اضغط على الرمز لنسخه. افتح Downloader على فاير تيفي، أدخل هذا الرمز، ثم اضغط Go.",copied:"✔ تم نسخ الرمز!",feat:"البث المباشر • دليل القنوات • الأفلام • المسلسلات • البحث • المفضلة • الرقابة الأبوية • التفعيل بـ MAC/Key • تجربة مجانية 7 أيام. مشغل فقط: لا يتم توفير أي محتوى ولا توجد أي علاقة مع مزودي البث. أنت وحدك المسؤول عن قوائمك وخوادمك."}
+fr:{dir:'ltr',lang:'fr',
+ navHome:"Accueil",navDl:"Télécharger",navAct:"Activation",navFeat:"Fonctionnalités",navSup:"Support / FAQ",
+ eyebrow:"Lecteur multimédia premium",
+ h1:'Vos chaînes, films et séries, <span class="gold">dans un seul lecteur.</span>',
+ lead:"Medmart4K Premium lit votre propre playlist sur Android, Android TV et Fire TV : navigation claire, catégories toujours visibles et activation simple par MAC / Key.",
+ ver:"Version 3.4.7 — Android / Android TV / Fire TV",
+ vid:"▶ Découvrir Medmart4K Premium",
+ dl:"⬇ Télécharger l'application",act:"Activer via MAC / Key",actBtn:"Ouvrir la page d'activation",
+ trial:"<b>Essai gratuit de 7 jours</b> dès la première ouverture. Ensuite, envoyez votre adresse MAC pour activer votre appareil.",
+ codeTitle:"Code Downloader — Fire TV",
+ codeText:"Appuyez sur le code pour le copier. Ouvrez Downloader sur votre Fire TV, entrez ce code, puis appuyez sur Go.",
+ copied:"✔ Code copié !",
+ featTitle:'Fonctionnalités <span class="gold">pensées pour la TV</span>',
+ featSub:"Tout est organisé pour la télécommande comme pour le tactile : on voit toujours où l'on est, et le retour fonctionne partout.",
+ feats:[
+  ["TV en direct","Catégories et chaînes côte à côte, dans l'ordre de votre fournisseur, avec aperçu avant le plein écran."],
+  ["Guide TV (EPG)","Le programme en cours et à venir quand votre playlist le fournit."],
+  ["Films & Séries","Affiches, saisons et épisodes bien rangés, reprise là où vous vous étiez arrêté."],
+  ["Recherche rapide","Retrouvez une chaîne, un film ou une série en quelques lettres."],
+  ["Favoris & Récents","Vos chaînes préférées et vos derniers visionnages à portée de main."],
+  ["Contrôle parental","Verrouillez les catégories sensibles avec un code PIN."],
+  ["Anti-freeze","Reconnexion automatique et lecture stable, même quand le réseau faiblit."],
+  ["Mise à jour dans l'app","Un message dans l'application vous propose la nouvelle version, sans repasser par le site."],
+  ["Activation MAC / Key","Pas de longue adresse à taper sur la TV : scannez le QR, vérifiez, envoyez votre liste."]
+ ],
+ actTitle:'Activation <span class="gold">MAC / Key</span>',
+ actSub:"À la première ouverture, l'application affiche un QR code, une adresse MAC et une clé. L'envoi de votre liste se fait depuis votre téléphone, en quatre étapes.",
+ actSteps:[
+  ["Ouvrez l'application","Après l'installation, le premier écran affiche le QR code, l'adresse MAC et la clé de votre appareil."],
+  ["Scannez le QR code","Avec votre téléphone, ou ouvrez la page d'activation ci-dessous."],
+  ["Vérifiez MAC + Key","Entrez l'adresse MAC et la clé affichées sur la TV, puis appuyez sur Vérifier."],
+  ["Envoyez votre liste","Ajoutez votre playlist : la TV la reçoit et entre automatiquement dans l'application."]
+ ],
+ instTitle:'Installation <span class="gold">en quelques minutes</span>',
+ instSub:"Sur Fire TV, utilisez le code Downloader ci-dessus. Sur téléphone ou box Android, téléchargez directement le fichier.",
+ instSteps:[
+  ["Téléchargez","Appuyez sur le bouton de téléchargement, ou entrez le code Downloader sur votre Fire TV."],
+  ["Ouvrez le fichier","Si Android le demande, autorisez l'installation depuis votre navigateur ou Downloader."],
+  ["Installez","Appuyez sur « Installer », puis ouvrez Medmart4K Premium."],
+  ["Activez","Suivez l'écran QR / MAC / Key pour envoyer votre propre playlist."]
+ ],
+ devTitle:'Un lecteur, <span class="gold">tous vos écrans</span>',
+ devSub:"La même application s'adapte à la télécommande de la TV et au tactile du téléphone.",
+ devs:[
+  ["Android TV & Fire TV","Interface plein écran, focus doré bien visible, navigation complète à la télécommande."],
+  ["Téléphone Android","Mini-fenêtre pendant que vous utilisez d'autres applications, retour toujours fonctionnel."],
+  ["Votre playlist, votre serveur","Medmart4K lit la liste que vous envoyez ; la qualité dépend de votre fournisseur et de votre connexion."]
+ ],
+ faqTitle:'Support <span class="gold">/ FAQ</span>',
+ faqSub:"Les réponses aux questions les plus fréquentes.",
+ faqs:[
+  ["Medmart4K fournit-il des chaînes ou des films ?","Non. Medmart4K Premium est un lecteur uniquement : aucun contenu, aucune chaîne et aucun abonnement ne sont fournis. Vous utilisez votre propre playlist ou votre propre compte."],
+  ["Comment fonctionne l'essai gratuit ?","À la première ouverture, vous bénéficiez de 7 jours d'essai gratuit. Les jours restants et la date d'expiration s'affichent dans l'application. Après l'essai, envoyez votre adresse MAC pour activer l'appareil."],
+  ["Je n'arrive pas à taper ma playlist sur la TV, que faire ?","C'est exactement le rôle de l'activation MAC / Key : scannez le QR code affiché sur la TV avec votre téléphone, vérifiez le MAC et la clé, puis envoyez votre liste depuis le téléphone. La TV la reçoit automatiquement."],
+  ["Comment mettre à jour l'application ?","Quand une nouvelle version est disponible, un message s'affiche dans l'application : appuyez dessus et confirmez l'installation. Vos réglages et votre liste sont conservés."],
+  ["L'image se fige parfois, est-ce l'application ?","L'application reconnecte automatiquement et stabilise la lecture, mais elle ne peut pas corriger un serveur ou une connexion Internet faibles. Si une seule chaîne fige, le problème vient le plus souvent du fournisseur de la playlist."],
+  ["Sur quels appareils puis-je l'installer ?","Android, Android TV et Fire TV. L'iPhone demanderait une application séparée et n'est pas pris en charge pour le moment."]
+ ],
+ disclaimer:"<b>Lecteur uniquement.</b> Medmart4K Premium ne fournit aucun contenu, aucune chaîne et aucun abonnement, et n'a aucun lien avec les fournisseurs de streaming. Vous êtes seul responsable des listes, comptes et serveurs que vous utilisez, ainsi que de leur légalité."
+},
+en:{dir:'ltr',lang:'en',
+ navHome:"Home",navDl:"Download",navAct:"Activation",navFeat:"Features",navSup:"Support / FAQ",
+ eyebrow:"Premium media player",
+ h1:'Your channels, movies and series, <span class="gold">in one player.</span>',
+ lead:"Medmart4K Premium plays your own playlist on Android, Android TV and Fire TV: clear navigation, categories always visible and simple MAC / Key activation.",
+ ver:"Version 3.4.7 — Android / Android TV / Fire TV",
+ vid:"▶ Discover Medmart4K Premium",
+ dl:"⬇ Download the app",act:"Activate with MAC / Key",actBtn:"Open the activation page",
+ trial:"<b>7-day free trial</b> from the first launch. After that, send your MAC address to activate your device.",
+ codeTitle:"Downloader Code — Fire TV",
+ codeText:"Tap the code to copy it. Open Downloader on your Fire TV, enter this code, then press Go.",
+ copied:"✔ Code copied!",
+ featTitle:'Features <span class="gold">made for TV</span>',
+ featSub:"Everything is organised for the remote and for touch alike: you always see where you are, and Back works everywhere.",
+ feats:[
+  ["Live TV","Categories and channels side by side, in your provider's order, with a preview before full screen."],
+  ["TV Guide (EPG)","Now and next programmes whenever your playlist provides them."],
+  ["Movies & Series","Posters, seasons and episodes neatly organised, with resume where you left off."],
+  ["Fast search","Find a channel, movie or series in a few letters."],
+  ["Favorites & Recents","Your favourite channels and recent viewing within easy reach."],
+  ["Parental control","Lock sensitive categories behind a PIN code."],
+  ["Anti-freeze","Automatic reconnection and stable playback, even on a weak network."],
+  ["In-app updates","A message inside the app offers the new version, no need to return to the website."],
+  ["MAC / Key activation","No long address to type on the TV: scan the QR, verify, send your playlist."]
+ ],
+ actTitle:'<span class="gold">MAC / Key</span> activation',
+ actSub:"On first launch, the app shows a QR code, a MAC address and a key. You send your playlist from your phone, in four steps.",
+ actSteps:[
+  ["Open the app","After installing, the first screen shows the QR code, MAC address and key for your device."],
+  ["Scan the QR code","With your phone, or open the activation page below."],
+  ["Verify MAC + Key","Enter the MAC address and key shown on the TV, then press Verify."],
+  ["Send your playlist","Add your playlist: the TV receives it and enters the app automatically."]
+ ],
+ instTitle:'Installed <span class="gold">in minutes</span>',
+ instSub:"On Fire TV, use the Downloader code above. On an Android phone or box, download the file directly.",
+ instSteps:[
+  ["Download","Tap the download button, or enter the Downloader code on your Fire TV."],
+  ["Open the file","If Android asks, allow installation from your browser or Downloader."],
+  ["Install","Tap “Install”, then open Medmart4K Premium."],
+  ["Activate","Follow the QR / MAC / Key screen to send your own playlist."]
+ ],
+ devTitle:'One player, <span class="gold">every screen</span>',
+ devSub:"The same app adapts to the TV remote and to phone touch.",
+ devs:[
+  ["Android TV & Fire TV","Full-screen interface, clearly visible gold focus, complete remote navigation."],
+  ["Android phone","Picture-in-picture while you use other apps, with Back always working."],
+  ["Your playlist, your server","Medmart4K plays the playlist you send; quality depends on your provider and connection."]
+ ],
+ faqTitle:'Support <span class="gold">/ FAQ</span>',
+ faqSub:"Answers to the most common questions.",
+ faqs:[
+  ["Does Medmart4K provide channels or movies?","No. Medmart4K Premium is a player only: no content, channels or subscriptions are provided. You use your own playlist or account."],
+  ["How does the free trial work?","On first launch you get a 7-day free trial. Remaining days and the expiry date are shown in the app. After the trial, send your MAC address to activate the device."],
+  ["I can't type my playlist on the TV, what can I do?","That is exactly what MAC / Key activation is for: scan the QR code shown on the TV with your phone, verify the MAC and key, then send your playlist from the phone. The TV receives it automatically."],
+  ["How do I update the app?","When a new version is available, a message appears inside the app: tap it and confirm the installation. Your settings and playlist are kept."],
+  ["The picture sometimes freezes, is it the app?","The app reconnects automatically and stabilises playback, but it cannot fix a weak server or Internet connection. If only one channel freezes, the cause is usually the playlist provider."],
+  ["Which devices can I install it on?","Android, Android TV and Fire TV. iPhone would require a separate app and is not supported for now."]
+ ],
+ disclaimer:"<b>Player only.</b> Medmart4K Premium provides no content, channels or subscriptions, and has no affiliation with streaming providers. You are solely responsible for the playlists, accounts and servers you use, and for their legality."
+},
+ar:{dir:'rtl',lang:'ar',
+ navHome:"الرئيسية",navDl:"التحميل",navAct:"التفعيل",navFeat:"المميزات",navSup:"الدعم / الأسئلة",
+ eyebrow:"مشغل وسائط مميز",
+ h1:'قنواتك وأفلامك ومسلسلاتك، <span class="gold">في مشغل واحد.</span>',
+ lead:"يقرأ Medmart4K Premium قائمة التشغيل الخاصة بك على أندرويد وتلفاز أندرويد وفاير تيفي: تنقل واضح، تصنيفات ظاهرة دائماً، وتفعيل بسيط بـ MAC / Key.",
+ ver:"الإصدار 3.4.7 — أندرويد / تلفاز أندرويد / فاير تيفي",
+ vid:"▶ اكتشف Medmart4K Premium",
+ dl:"⬇ تحميل التطبيق",act:"التفعيل بـ MAC / Key",actBtn:"فتح صفحة التفعيل",
+ trial:"<b>تجربة مجانية 7 أيام</b> من أول فتح. بعد ذلك، أرسل عنوان MAC لتفعيل جهازك.",
+ codeTitle:"رمز Downloader — فاير تيفي",
+ codeText:"اضغط على الرمز لنسخه. افتح Downloader على فاير تيفي، أدخل هذا الرمز، ثم اضغط Go.",
+ copied:"✔ تم نسخ الرمز!",
+ featTitle:'مميزات <span class="gold">مصممة للتلفاز</span>',
+ featSub:"كل شيء منظم لجهاز التحكم واللمس معاً: ترى دائماً أين أنت، وزر الرجوع يعمل في كل مكان.",
+ feats:[
+  ["البث المباشر","التصنيفات والقنوات جنباً إلى جنب، بترتيب المزود الخاص بك، مع معاينة قبل ملء الشاشة."],
+  ["دليل القنوات (EPG)","البرنامج الحالي والقادم متى وفرته قائمة التشغيل الخاصة بك."],
+  ["الأفلام والمسلسلات","ملصقات ومواسم وحلقات مرتبة، مع استئناف من حيث توقفت."],
+  ["بحث سريع","اعثر على قناة أو فيلم أو مسلسل ببضعة أحرف."],
+  ["المفضلة والأخيرة","قنواتك المفضلة وآخر ما شاهدته في متناول يدك."],
+  ["الرقابة الأبوية","اقفل التصنيفات الحساسة برمز PIN."],
+  ["مقاومة التجميد","إعادة اتصال تلقائية وتشغيل مستقر، حتى مع شبكة ضعيفة."],
+  ["التحديث داخل التطبيق","رسالة داخل التطبيق تقترح النسخة الجديدة، دون الرجوع إلى الموقع."],
+  ["التفعيل بـ MAC / Key","لا عنوان طويل تكتبه على التلفاز: امسح QR، تحقق، وأرسل قائمتك."]
+ ],
+ actTitle:'التفعيل بـ <span class="gold">MAC / Key</span>',
+ actSub:"عند أول فتح، يعرض التطبيق رمز QR وعنوان MAC ومفتاحاً. ترسل قائمة التشغيل من هاتفك في أربع خطوات.",
+ actSteps:[
+  ["افتح التطبيق","بعد التثبيت، تعرض الشاشة الأولى رمز QR وعنوان MAC ومفتاح جهازك."],
+  ["امسح رمز QR","بهاتفك، أو افتح صفحة التفعيل في الأسفل."],
+  ["تحقق من MAC + Key","أدخل عنوان MAC والمفتاح الظاهرين على التلفاز، ثم اضغط تحقق."],
+  ["أرسل قائمتك","أضف قائمة التشغيل: يستلمها التلفاز ويدخل إلى التطبيق تلقائياً."]
+ ],
+ instTitle:'التثبيت <span class="gold">في دقائق</span>',
+ instSub:"على فاير تيفي، استعمل رمز Downloader في الأعلى. على هاتف أو جهاز أندرويد، حمّل الملف مباشرة.",
+ instSteps:[
+  ["حمّل","اضغط على زر التحميل، أو أدخل رمز Downloader على فاير تيفي."],
+  ["افتح الملف","إذا طلب أندرويد ذلك، اسمح بالتثبيت من المتصفح أو Downloader."],
+  ["ثبّت","اضغط على «تثبيت»، ثم افتح Medmart4K Premium."],
+  ["فعّل","اتبع شاشة QR / MAC / Key لإرسال قائمة التشغيل الخاصة بك."]
+ ],
+ devTitle:'مشغل واحد، <span class="gold">كل شاشاتك</span>',
+ devSub:"نفس التطبيق يتأقلم مع جهاز تحكم التلفاز ولمس الهاتف.",
+ devs:[
+  ["تلفاز أندرويد وفاير تيفي","واجهة بملء الشاشة، تركيز ذهبي واضح، وتنقل كامل بجهاز التحكم."],
+  ["هاتف أندرويد","نافذة صغيرة أثناء استعمال تطبيقات أخرى، وزر الرجوع يعمل دائماً."],
+  ["قائمتك، خادمك","يقرأ Medmart4K القائمة التي ترسلها؛ الجودة تعتمد على مزودك واتصالك."]
+ ],
+ faqTitle:'الدعم <span class="gold">/ الأسئلة الشائعة</span>',
+ faqSub:"أجوبة عن الأسئلة الأكثر تكراراً.",
+ faqs:[
+  ["هل يوفر Medmart4K قنوات أو أفلاماً؟","لا. Medmart4K Premium مشغل فقط: لا يتم توفير أي محتوى أو قنوات أو اشتراكات. تستعمل قائمة التشغيل أو الحساب الخاص بك."],
+  ["كيف تعمل التجربة المجانية؟","عند أول فتح تحصل على تجربة مجانية لمدة 7 أيام. تظهر الأيام المتبقية وتاريخ الانتهاء داخل التطبيق. بعد التجربة، أرسل عنوان MAC لتفعيل الجهاز."],
+  ["لا أستطيع كتابة قائمتي على التلفاز، ما الحل؟","هذا هو دور التفعيل بـ MAC / Key بالضبط: امسح رمز QR الظاهر على التلفاز بهاتفك، تحقق من MAC والمفتاح، ثم أرسل قائمتك من الهاتف. يستلمها التلفاز تلقائياً."],
+  ["كيف أحدّث التطبيق؟","عند توفر نسخة جديدة، تظهر رسالة داخل التطبيق: اضغط عليها وأكد التثبيت. تبقى إعداداتك وقائمتك محفوظة."],
+  ["تتجمد الصورة أحياناً، هل السبب هو التطبيق؟","يعيد التطبيق الاتصال تلقائياً ويثبّت التشغيل، لكنه لا يستطيع إصلاح خادم أو اتصال إنترنت ضعيف. إذا تجمدت قناة واحدة فقط، فالسبب غالباً مزود قائمة التشغيل."],
+  ["على أي أجهزة يمكنني تثبيته؟","أندرويد وتلفاز أندرويد وفاير تيفي. الآيفون يتطلب تطبيقاً منفصلاً وغير مدعوم حالياً."]
+ ],
+ disclaimer:"<b>مشغل فقط.</b> لا يوفر Medmart4K Premium أي محتوى أو قنوات أو اشتراكات، ولا توجد أي علاقة مع مزودي البث. أنت وحدك المسؤول عن القوائم والحسابات والخوادم التي تستعملها وعن قانونيتها."
+}
 };
-function set(l){const t=T[l];document.getElementById('wrap').dir=t.dir;
-ver.textContent=t.ver;vidTitle.textContent=t.vid;dl.textContent=t.dl;act.textContent=t.act;codeTitle.textContent=t.codeTitle;codeText.textContent=t.codeText;how.textContent=t.how;feat.textContent=t.feat;
-steps.innerHTML=t.steps.map(s=>'<li>'+s+'</li>').join('');
-document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));}
-document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>set(b.dataset.l));
 let cur='fr';
-const _set=set; set=function(l){cur=l;_set(l);copyMsg.textContent='';};
-codeBtn.onclick=async()=>{const code='1874451';try{await navigator.clipboard.writeText(code);}catch(e){const ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}copyMsg.textContent=T[cur].copied;codeBtn.style.background='#ffc400';codeBtn.style.color='#000';setTimeout(()=>{codeBtn.style.background='#000';codeBtn.style.color='#fff';},900);};
+const $=id=>document.getElementById(id);
+function cards(el,items,icons,cls){
+  el.innerHTML=items.map((it,i)=>'<div class="'+cls+'"><div class="ic">'+icons[i%icons.length]+'</div><h3>'+it[0]+'</h3><p>'+it[1]+'</p></div>').join('');
+}
+function steps(el,items){
+  el.innerHTML=items.map((it,i)=>'<div class="step"><div class="num">'+(i+1)+'</div><h3>'+it[0]+'</h3><p>'+it[1]+'</p></div>').join('');
+}
+function set(l){
+  cur=l;const t=T[l];
+  document.documentElement.lang=t.lang;
+  $('wrap').dir=t.dir;
+  document.querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=t[e.dataset.i18n]||'';});
+  document.querySelectorAll('[data-i18n-html]').forEach(e=>{e.innerHTML=t[e.dataset.i18nHtml]||'';});
+  $('ver').textContent=t.ver;
+  $('vidTitle').textContent=t.vid;
+  $('dl').textContent=t.dl;
+  $('act').textContent=t.act;
+  $('codeTitle').textContent=t.codeTitle;
+  $('codeText').textContent=t.codeText;
+  $('copyMsg').textContent='';
+  cards($('featGrid'),t.feats,ICONS,'card');
+  steps($('actSteps'),t.actSteps);
+  steps($('instSteps'),t.instSteps);
+  cards($('devGrid'),t.devs,DEV_ICONS,'card device');
+  $('faqList').innerHTML=t.faqs.map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');
+  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>set(b.dataset.l));
+$('codeBtn').onclick=async()=>{
+  const code='1874451';
+  try{await navigator.clipboard.writeText(code);}
+  catch(e){const ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+  $('copyMsg').textContent=T[cur].copied;
+  const btn=$('codeBtn');btn.style.background='#ffc400';btn.style.color='#000';
+  setTimeout(()=>{btn.style.background='#000';btn.style.color='#fff';},900);
+};
 set('fr');
-</script></body></html>
+</script>
+</body>
+</html>
