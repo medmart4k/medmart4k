@@ -245,10 +245,90 @@ nav.main a{color:#0a2452}
 footer{background:#071a3d;color:#fff}
 .foot nav a{color:#dbe7ff}
 @media(max-width:960px){nav.main{background:#fff}nav.main a{color:#0a2452}}
+
+/* ---- WhatsApp contact ---- */
+.wa-section{padding-bottom:46px}
+.wa-card{
+  position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr auto;
+  align-items:center;gap:26px;padding:34px;border-radius:24px;color:#fff;
+  background:
+    radial-gradient(520px 260px at 92% -40px,rgba(37,211,102,.42),transparent 62%),
+    radial-gradient(460px 240px at 4% 115%,rgba(255,196,0,.28),transparent 60%),
+    linear-gradient(120deg,#071a3d,#0a3d91 58%,#075e54 135%);
+  border:1px solid rgba(255,196,0,.55);
+  box-shadow:0 24px 55px rgba(7,26,61,.22);
+}
+.wa-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.09) 48%,transparent 62%);
+}
+.wa-icon{
+  position:relative;z-index:1;width:86px;height:86px;border-radius:26px;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  background:linear-gradient(145deg,#35e879,#128c4a);
+  box-shadow:0 16px 34px rgba(18,140,74,.42),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.wa-icon svg,.wa-float svg{width:52px;height:52px;fill:#fff;display:block}
+.wa-copy{position:relative;z-index:1;min-width:0}
+.wa-eyebrow{color:#8ff5b4;font-weight:bold;letter-spacing:2px;text-transform:uppercase;font-size:13px;margin:0 0 8px}
+.wa-copy h2{margin:0 0 9px}
+.wa-copy p{color:#e6efff;line-height:1.7;margin:0;max-width:68ch}
+.wa-note{font-size:14px;color:#cfe0ff!important;margin-top:10px!important}
+.wa-btn{
+  position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:58px;padding:16px 24px;border-radius:15px;text-decoration:none;white-space:nowrap;
+  background:linear-gradient(145deg,#35e879,#128c4a);color:#fff;font-weight:bold;font-size:17px;
+  box-shadow:0 15px 32px rgba(18,140,74,.38),inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .18s ease,filter .18s ease;
+}
+.wa-btn svg{width:25px;height:25px;fill:#fff;flex:0 0 auto}
+.wa-btn:hover,.wa-float:hover{filter:brightness(1.07);transform:translateY(-2px)}
+.wa-btn:focus-visible,.wa-float:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wa-float{
+  position:fixed;z-index:70;inset-inline-end:max(20px,env(safe-area-inset-right));
+  bottom:max(20px,env(safe-area-inset-bottom));width:66px;height:66px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;text-decoration:none;
+  background:linear-gradient(145deg,#35e879,#128c4a);
+  border:2px solid rgba(255,255,255,.9);
+  box-shadow:0 16px 38px rgba(7,94,84,.42),0 0 0 7px rgba(37,211,102,.16);
+  transition:transform .18s ease,filter .18s ease;
+}
+.wa-float svg{width:38px;height:38px}
+.wa-float::before{
+  content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(37,211,102,.38);
+  animation:waPulse 2.4s ease-out infinite;pointer-events:none;
+}
+@keyframes waPulse{0%{transform:scale(.86);opacity:.85}70%,100%{transform:scale(1.12);opacity:0}}
+@media(max-width:900px){
+  .wa-card{grid-template-columns:auto 1fr;padding:28px}
+  .wa-btn{grid-column:1/-1;width:100%}
+}
+@media(max-width:560px){
+  .wa-card{grid-template-columns:1fr;text-align:center;padding:28px 22px;gap:18px}
+  .wa-icon{margin-inline:auto;width:76px;height:76px;border-radius:23px}
+  .wa-icon svg{width:46px;height:46px}
+  .wa-copy p{margin-inline:auto}
+  .wa-float{width:60px;height:60px;inset-inline-end:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}
+  .wa-float svg{width:34px;height:34px}
+}
+@media(max-width:1180px) and (min-width:961px){
+  .bar{gap:10px}
+  nav.main a{font-size:14px;padding:8px 9px}
+  .langs button{padding:8px 9px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .wa-float::before{animation:none}
+  .wa-btn,.wa-float{transition:none}
+}
 </style>
 </head>
 <body>
 <div id="wrap" dir="ltr">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="waIcon" viewBox="0 0 24 24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+  </symbol>
+</svg>
 
 <header>
   <div class="wrap bar">
@@ -262,6 +342,7 @@ footer{background:#071a3d;color:#fff}
       <a href="#activation" data-i18n="navAct"></a>
       <a href="#fonctionnalites" data-i18n="navFeat"></a>
       <a href="#support" data-i18n="navSup"></a>
+      <a href="#contact" data-i18n="navContact"></a>
     </nav>
     <div class="langs" role="group" aria-label="Langue / Language / اللغة">
       <button type="button" data-l="fr" class="on">Français</button>
@@ -365,6 +446,27 @@ footer{background:#071a3d;color:#fff}
       <div class="disclaimer" data-i18n-html="disclaimer"></div>
     </div>
   </section>
+
+  <!-- Contact WhatsApp -->
+  <section class="section wa-section" id="contact">
+    <div class="wrap">
+      <div class="wa-card">
+        <div class="wa-icon" aria-hidden="true">
+          <svg><use href="#waIcon"></use></svg>
+        </div>
+        <div class="wa-copy">
+          <p class="wa-eyebrow" data-i18n="waEyebrow"></p>
+          <h2 data-i18n-html="waTitle"></h2>
+          <p data-i18n="waSub"></p>
+          <p class="wa-note" data-i18n="waNote"></p>
+        </div>
+        <a class="wa-btn" href="https://wa.me/212633237050?text=Bonjour%20Medmart4K%2C%20j%E2%80%99ai%20besoin%20d%E2%80%99aide%20pour%20activer%20mon%20appareil.%20Voici%20mon%20adresse%20MAC%20%3A%20" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#waIcon"></use></svg>
+          <span data-i18n="waBtn"></span>
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -377,11 +479,16 @@ footer{background:#071a3d;color:#fff}
         <a href="#activation" data-i18n="navAct"></a>
         <a href="#fonctionnalites" data-i18n="navFeat"></a>
         <a href="#support" data-i18n="navSup"></a>
+        <a href="#contact" data-i18n="navContact"></a>
       </nav>
     </div>
     <p class="copy">© Medmart4K Premium</p>
   </div>
 </footer>
+
+<a class="wa-float" id="waFloat" href="https://wa.me/212633237050?text=Bonjour%20Medmart4K%2C%20j%E2%80%99ai%20besoin%20d%E2%80%99aide%20pour%20activer%20mon%20appareil.%20Voici%20mon%20adresse%20MAC%20%3A%20" target="_blank" rel="noopener noreferrer" aria-label="Contacter Medmart4K sur WhatsApp" title="WhatsApp">
+  <svg aria-hidden="true"><use href="#waIcon"></use></svg>
+</a>
 
 </div>
 <script>
@@ -403,11 +510,11 @@ const DEV_ICONS=[
 ];
 const T={
 fr:{dir:'ltr',lang:'fr',
- navHome:"Accueil",navDl:"Télécharger",navAct:"Activation",navFeat:"Fonctionnalités",navSup:"Support / FAQ",
+ navHome:"Accueil",navDl:"Télécharger",navAct:"Activation",navFeat:"Fonctionnalités",navSup:"Support / FAQ",navContact:"Contact",
  eyebrow:"Lecteur multimédia premium",
  h1:'Vos chaînes, films et séries, <span class="gold">dans un seul lecteur.</span>',
  lead:"Medmart4K Premium lit votre propre playlist sur Android, Android TV et Fire TV : navigation claire, catégories toujours visibles et activation simple par MAC / Key.",
- ver:"Version 3.5.0 — Android / Android TV / Fire TV",
+ ver:"Version 3.5.1 — Android / Android TV / Fire TV",
  vid:"▶ Découvrir Medmart4K Premium",
  dl:"⬇ Télécharger l'application",act:"Activer via MAC / Key",actBtn:"Ouvrir la page d'activation",
  trial:"<b>Essai gratuit de 7 jours</b> dès la première ouverture. Ensuite, envoyez votre adresse MAC pour activer votre appareil.",
@@ -452,6 +559,12 @@ fr:{dir:'ltr',lang:'fr',
  ],
  faqTitle:'Support <span class="gold">/ FAQ</span>',
  faqSub:"Les réponses aux questions les plus fréquentes.",
+ waEyebrow:"Assistance rapide sur WhatsApp",
+ waTitle:'Besoin d’aide pour <span class="gold">l’activation ?</span>',
+ waSub:"Écrivez-nous sur WhatsApp : le message est déjà préparé, ajoutez simplement l’adresse MAC affichée dans l’application et nous vous guiderons étape par étape.",
+ waNote:"Pour votre sécurité, n’envoyez jamais votre mot de passe ou votre playlist complète.",
+ waBtn:"Discuter sur WhatsApp",
+ waFloat:"Contacter Medmart4K sur WhatsApp",
  faqs:[
   ["Medmart4K fournit-il des chaînes ou des films ?","Non. Medmart4K Premium est un lecteur uniquement : aucun contenu, aucune chaîne et aucun abonnement ne sont fournis. Vous utilisez votre propre playlist ou votre propre compte."],
   ["Comment fonctionne l'essai gratuit ?","À la première ouverture, vous bénéficiez de 7 jours d'essai gratuit. Les jours restants et la date d'expiration s'affichent dans l'application. Après l'essai, envoyez votre adresse MAC pour activer l'appareil."],
@@ -467,11 +580,11 @@ fr:{dir:'ltr',lang:'fr',
  hpMac:"Adresse MAC (affichée sur la TV)",hpKey:"Clé de l\u2019appareil (mot de passe)",hpHuman:"Je ne suis pas un robot",hpGo:"Continuer vers la vérification",hpNote:"La vérification MAC + clé se fait sur la page d\u2019activation sécurisée. Ne partagez jamais votre clé.",
 },
 en:{dir:'ltr',lang:'en',
- navHome:"Home",navDl:"Download",navAct:"Activation",navFeat:"Features",navSup:"Support / FAQ",
+ navHome:"Home",navDl:"Download",navAct:"Activation",navFeat:"Features",navSup:"Support / FAQ",navContact:"Contact",
  eyebrow:"Premium media player",
  h1:'Your channels, movies and series, <span class="gold">in one player.</span>',
  lead:"Medmart4K Premium plays your own playlist on Android, Android TV and Fire TV: clear navigation, categories always visible and simple MAC / Key activation.",
- ver:"Version 3.5.0 — Android / Android TV / Fire TV",
+ ver:"Version 3.5.1 — Android / Android TV / Fire TV",
  vid:"▶ Discover Medmart4K Premium",
  dl:"⬇ Download the app",act:"Activate with MAC / Key",actBtn:"Open the activation page",
  trial:"<b>7-day free trial</b> from the first launch. After that, send your MAC address to activate your device.",
@@ -516,6 +629,12 @@ en:{dir:'ltr',lang:'en',
  ],
  faqTitle:'Support <span class="gold">/ FAQ</span>',
  faqSub:"Answers to the most common questions.",
+ waEyebrow:"Fast help on WhatsApp",
+ waTitle:'Need help with <span class="gold">activation?</span>',
+ waSub:"Message us on WhatsApp: your message is already prepared, just add the MAC address shown in the app and we will guide you step by step.",
+ waNote:"For your security, never send your password or your full playlist.",
+ waBtn:"Chat on WhatsApp",
+ waFloat:"Contact Medmart4K on WhatsApp",
  faqs:[
   ["Does Medmart4K provide channels or movies?","No. Medmart4K Premium is a player only: no content, channels or subscriptions are provided. You use your own playlist or account."],
   ["How does the free trial work?","On first launch you get a 7-day free trial. Remaining days and the expiry date are shown in the app. After the trial, send your MAC address to activate the device."],
@@ -531,11 +650,11 @@ en:{dir:'ltr',lang:'en',
  hpMac:"MAC address (shown on the TV)",hpKey:"Device key (password)",hpHuman:"I am not a robot",hpGo:"Continue to verification",hpNote:"MAC + key verification happens on the secure activation page. Never share your key.",
 },
 ar:{dir:'rtl',lang:'ar',
- navHome:"الرئيسية",navDl:"التحميل",navAct:"التفعيل",navFeat:"المميزات",navSup:"الدعم / الأسئلة",
+ navHome:"الرئيسية",navDl:"التحميل",navAct:"التفعيل",navFeat:"المميزات",navSup:"الدعم / الأسئلة",navContact:"تواصل معنا",
  eyebrow:"مشغل وسائط مميز",
  h1:'قنواتك وأفلامك ومسلسلاتك، <span class="gold">في مشغل واحد.</span>',
  lead:"يقرأ Medmart4K Premium قائمة التشغيل الخاصة بك على أندرويد وتلفاز أندرويد وفاير تيفي: تنقل واضح، تصنيفات ظاهرة دائماً، وتفعيل بسيط بـ MAC / Key.",
- ver:"الإصدار 3.5.0 — أندرويد / تلفاز أندرويد / فاير تيفي",
+ ver:"الإصدار 3.5.1 — أندرويد / تلفاز أندرويد / فاير تيفي",
  vid:"▶ اكتشف Medmart4K Premium",
  dl:"⬇ تحميل التطبيق",act:"التفعيل بـ MAC / Key",actBtn:"فتح صفحة التفعيل",
  trial:"<b>تجربة مجانية 7 أيام</b> من أول فتح. بعد ذلك، أرسل عنوان MAC لتفعيل جهازك.",
@@ -580,6 +699,12 @@ ar:{dir:'rtl',lang:'ar',
  ],
  faqTitle:'الدعم <span class="gold">/ الأسئلة الشائعة</span>',
  faqSub:"أجوبة عن الأسئلة الأكثر تكراراً.",
+ waEyebrow:"مساعدة سريعة عبر واتساب",
+ waTitle:'تحتاج مساعدة في <span class="gold">التفعيل؟</span>',
+ waSub:"راسلنا عبر واتساب: الرسالة جاهزة، أضف فقط عنوان MAC الظاهر في التطبيق وسنرشدك خطوة بخطوة.",
+ waNote:"لأمانك، لا ترسل أبداً كلمة المرور أو قائمة التشغيل كاملة.",
+ waBtn:"تحدث عبر واتساب",
+ waFloat:"تواصل مع Medmart4K عبر واتساب",
  faqs:[
   ["هل يوفر Medmart4K قنوات أو أفلاماً؟","لا. Medmart4K Premium مشغل فقط: لا يتم توفير أي محتوى أو قنوات أو اشتراكات. تستعمل قائمة التشغيل أو الحساب الخاص بك."],
   ["كيف تعمل التجربة المجانية؟","عند أول فتح تحصل على تجربة مجانية لمدة 7 أيام. تظهر الأيام المتبقية وتاريخ الانتهاء داخل التطبيق. بعد التجربة، أرسل عنوان MAC لتفعيل الجهاز."],
@@ -609,6 +734,7 @@ function set(l){
   $('wrap').dir=t.dir;
   document.querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=t[e.dataset.i18n]||'';});
   document.querySelectorAll('[data-i18n-html]').forEach(e=>{e.innerHTML=t[e.dataset.i18nHtml]||'';});
+  $('waFloat').setAttribute('aria-label',t.waFloat||'WhatsApp');
   $('ver').textContent=t.ver;
   $('vidTitle').textContent=t.vid;
   $('dl').textContent=t.dl;
