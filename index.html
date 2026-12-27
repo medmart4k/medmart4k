@@ -439,6 +439,27 @@ nav.main{margin-inline-start:auto}
  .burger{flex-basis:42px;width:42px}
  nav.main{inset-inline:10px}
 }
+
+/* ---- Original photorealistic-style device mockups (CSS/SVG only) ---- */
+.plat .card{overflow:hidden;display:flex;flex-direction:column}
+.device-visual{
+  position:relative;margin:-20px -20px 18px;height:158px;overflow:hidden;flex:0 0 auto;
+  background:
+    radial-gradient(320px 150px at 78% -30px,rgba(255,196,0,.34),transparent 62%),
+    radial-gradient(340px 180px at 8% 110%,rgba(0,145,255,.38),transparent 64%),
+    linear-gradient(145deg,#071a3d,#0a2452 58%,#04122e);
+  border-bottom:1px solid rgba(255,196,0,.55);
+}
+.device-visual::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.10) 47%,transparent 60%);
+}
+.device-visual svg{display:block;width:100%;height:100%;transition:transform .35s ease}
+.plat .card:hover .device-visual svg{transform:scale(1.025)}
+.plat .card p{flex:1}
+.plat .card .btn{align-self:center}
+@media(max-width:560px){.device-visual{height:178px}}
+@media(prefers-reduced-motion:reduce){.device-visual svg{transition:none}.plat .card:hover .device-visual svg{transform:none}}
 </style>
 </head>
 <body>
@@ -631,6 +652,65 @@ const DEV_ICONS=[
  '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6M12 17v4"/></svg>',
  '<svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>',
  '<svg viewBox="0 0 24 24"><path d="M5 12a10 10 0 0 1 14 0M8 15.5a5.5 5.5 0 0 1 8 0"/><circle cx="12" cy="19" r="1" fill="#ffc400"/></svg>'
+];
+const DEVICE_VISUALS=[
+`<svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
+<defs><linearGradient id="dvTvScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a3d91"/><stop offset=".55" stop-color="#071a3d"/><stop offset="1" stop-color="#0091ff"/></linearGradient><linearGradient id="dvTvBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#263650"/><stop offset=".18" stop-color="#050b18"/><stop offset="1" stop-color="#101b2e"/></linearGradient><linearGradient id="dvGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffdf6b"/><stop offset="1" stop-color="#f5a400"/></linearGradient></defs>
+<ellipse cx="160" cy="174" rx="126" ry="10" fill="#000" opacity=".38"/>
+<rect x="34" y="18" width="252" height="126" rx="11" fill="url(#dvTvBody)" stroke="#405776" stroke-width="1.5"/>
+<rect x="42" y="26" width="236" height="110" rx="6" fill="url(#dvTvScreen)"/>
+<rect x="42" y="26" width="58" height="110" fill="#04122e" opacity=".72"/>
+<rect x="50" y="38" width="42" height="9" rx="4.5" fill="url(#dvGold)"/><rect x="50" y="56" width="36" height="7" rx="3.5" fill="#dbe7ff" opacity=".75"/><rect x="50" y="71" width="40" height="7" rx="3.5" fill="#dbe7ff" opacity=".5"/><rect x="50" y="86" width="32" height="7" rx="3.5" fill="#dbe7ff" opacity=".42"/><rect x="50" y="101" width="38" height="7" rx="3.5" fill="#dbe7ff" opacity=".35"/>
+<text x="116" y="54" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#fff">Medmart<tspan fill="#ffc400">4K</tspan></text>
+<rect x="116" y="66" width="66" height="42" rx="7" fill="#0a2452" stroke="#ffc400"/><rect x="190" y="66" width="66" height="42" rx="7" fill="#12366f" opacity=".9"/>
+<circle cx="149" cy="87" r="13" fill="#ffc400"/><path d="M145 80l11 7-11 7z" fill="#071a3d"/>
+<rect x="202" y="78" width="42" height="7" rx="3.5" fill="#fff" opacity=".8"/><rect x="202" y="92" width="30" height="6" rx="3" fill="#ffc400"/>
+<rect x="116" y="117" width="140" height="7" rx="3.5" fill="#fff" opacity=".28"/><rect x="116" y="117" width="88" height="7" rx="3.5" fill="url(#dvGold)"/>
+<polygon points="58,26 126,26 78,136 42,136" fill="#fff" opacity=".09"/>
+<path d="M148 144h24l7 15h-38z" fill="#0b1628"/><rect x="112" y="159" width="96" height="7" rx="3.5" fill="#16263f"/>
+<g><rect x="205" y="145" width="82" height="25" rx="8" fill="url(#dvTvBody)" stroke="#405776"/><rect x="214" y="151" width="34" height="4" rx="2" fill="#ffc400" opacity=".9"/><circle cx="272" cy="157" r="3.5" fill="#35e879"/><text x="252" y="161" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#fff">4K</text></g>
+</svg>`,
+`<svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
+<defs><linearGradient id="dvStick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4c68"/><stop offset=".25" stop-color="#111c2f"/><stop offset="1" stop-color="#050b18"/></linearGradient><linearGradient id="dvMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fc"/><stop offset=".45" stop-color="#8fa3bd"/><stop offset="1" stop-color="#e6edf7"/></linearGradient><linearGradient id="dvRemote" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b3d5c"/><stop offset=".5" stop-color="#0a1426"/><stop offset="1" stop-color="#1b2b45"/></linearGradient></defs>
+<path d="M54 48a48 48 0 0 1 58 0M68 64a29 29 0 0 1 30 0" fill="none" stroke="#ffc400" stroke-width="5" stroke-linecap="round" opacity=".9"/><circle cx="83" cy="79" r="5" fill="#ffc400"/>
+<ellipse cx="142" cy="166" rx="105" ry="10" fill="#000" opacity=".36"/>
+<path d="M48 112c-18 18-8 39 18 43 24 4 38-8 58-7" fill="none" stroke="#050b18" stroke-width="7" stroke-linecap="round"/>
+<g transform="rotate(-16 145 98)"><rect x="48" y="76" width="166" height="46" rx="23" fill="url(#dvStick)" stroke="#536b8d" stroke-width="1.5"/><rect x="62" y="84" width="118" height="8" rx="4" fill="#fff" opacity=".14"/><rect x="196" y="76" width="7" height="46" fill="#ffc400"/><rect x="214" y="87" width="38" height="24" rx="3" fill="url(#dvMetal)" stroke="#60769a"/><path d="M222 92v14M231 92v14M240 92v14" stroke="#43597d" stroke-width="2"/><text x="92" y="108" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#fff">4K</text><circle cx="178" cy="99" r="4" fill="#35e879"/></g>
+<g transform="rotate(7 272 96)"><rect x="248" y="24" width="48" height="144" rx="20" fill="url(#dvRemote)" stroke="#536b8d" stroke-width="1.5"/><rect x="258" y="34" width="28" height="7" rx="3.5" fill="#fff" opacity=".16"/><circle cx="272" cy="68" r="19" fill="#071a3d" stroke="#ffc400" stroke-width="2"/><circle cx="272" cy="68" r="8" fill="#16263f" stroke="#60769a"/><path d="M272 53l4 6h-8zM272 83l-4-6h8zM257 68l6-4v8zM287 68l-6 4v-8z" fill="#ffc400"/><circle cx="260" cy="104" r="5" fill="#263650"/><circle cx="284" cy="104" r="5" fill="#263650"/><rect x="258" y="120" width="28" height="9" rx="4.5" fill="#263650"/><rect x="258" y="136" width="28" height="9" rx="4.5" fill="#263650"/><circle cx="272" cy="157" r="4" fill="#35e879"/></g>
+</svg>`,
+`<svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
+<defs><linearGradient id="dvPhoneScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0091ff"/><stop offset=".48" stop-color="#0a2452"/><stop offset="1" stop-color="#071a3d"/></linearGradient><linearGradient id="dvPhoneBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#405776"/><stop offset=".18" stop-color="#050b18"/><stop offset=".85" stop-color="#101b2e"/><stop offset="1" stop-color="#536b8d"/></linearGradient></defs>
+<ellipse cx="160" cy="178" rx="78" ry="8" fill="#000" opacity=".38"/>
+<rect x="52" y="58" width="54" height="30" rx="10" fill="#fff" fill-opacity=".12" stroke="#ffc400" stroke-opacity=".9"/><rect x="63" y="69" width="32" height="7" rx="3.5" fill="#ffc400"/>
+<rect x="218" y="92" width="54" height="30" rx="10" fill="#fff" opacity=".12" stroke="#35e879"/><circle cx="245" cy="107" r="9" fill="#35e879"/><path d="M242 102l8 5-8 5z" fill="#071a3d"/>
+<rect x="207" y="48" width="4" height="34" rx="2" fill="#263650"/><rect x="207" y="90" width="4" height="24" rx="2" fill="#263650"/>
+<rect x="112" y="8" width="96" height="172" rx="23" fill="url(#dvPhoneBody)" stroke="#60769a" stroke-width="1.5"/>
+<rect x="119" y="16" width="82" height="156" rx="17" fill="url(#dvPhoneScreen)"/>
+<rect x="146" y="21" width="28" height="7" rx="3.5" fill="#050b18"/>
+<text x="129" y="48" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff">Medmart<tspan fill="#ffc400">4K</tspan></text>
+<rect x="129" y="58" width="62" height="38" rx="8" fill="#071a3d" stroke="#ffc400"/><circle cx="160" cy="77" r="11" fill="#ffc400"/><path d="M157 71l9 6-9 6z" fill="#071a3d"/>
+<rect x="129" y="106" width="44" height="7" rx="3.5" fill="#fff" opacity=".85"/><rect x="129" y="120" width="56" height="6" rx="3" fill="#dbe7ff" opacity=".48"/><rect x="129" y="133" width="48" height="6" rx="3" fill="#dbe7ff" opacity=".36"/>
+<g><rect x="151" y="137" width="43" height="27" rx="6" fill="#0a3d91" stroke="#fff" stroke-width="1.5"/><circle cx="172" cy="150" r="7" fill="#ffc400"/><path d="M170 146l6 4-6 4z" fill="#071a3d"/></g>
+<polygon points="126,16 154,16 132,172 119,172" fill="#fff" opacity=".10"/>
+</svg>`,
+`<svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
+<defs><linearGradient id="dvPcScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a3d91"/><stop offset=".58" stop-color="#071a3d"/><stop offset="1" stop-color="#0091ff"/></linearGradient><linearGradient id="dvPcBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3d5c"/><stop offset=".2" stop-color="#050b18"/><stop offset="1" stop-color="#16263f"/></linearGradient></defs>
+<ellipse cx="160" cy="178" rx="122" ry="9" fill="#000" opacity=".38"/>
+<rect x="46" y="18" width="228" height="124" rx="11" fill="url(#dvPcBody)" stroke="#536b8d" stroke-width="1.5"/>
+<rect x="54" y="26" width="212" height="108" rx="6" fill="url(#dvPcScreen)"/>
+<circle cx="160" cy="22" r="2.5" fill="#60769a"/>
+<rect x="54" y="26" width="48" height="94" fill="#04122e" opacity=".74"/>
+<rect x="62" y="38" width="32" height="8" rx="4" fill="#ffc400"/><rect x="62" y="55" width="27" height="6" rx="3" fill="#dbe7ff" opacity=".7"/><rect x="62" y="69" width="30" height="6" rx="3" fill="#dbe7ff" opacity=".48"/><rect x="62" y="83" width="24" height="6" rx="3" fill="#dbe7ff" opacity=".38"/>
+<text x="116" y="52" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#fff">Medmart<tspan fill="#ffc400">4K</tspan></text>
+<rect x="116" y="63" width="62" height="38" rx="7" fill="#0a2452" stroke="#ffc400"/><rect x="186" y="63" width="62" height="38" rx="7" fill="#12366f"/>
+<circle cx="147" cy="82" r="12" fill="#ffc400"/><path d="M144 76l10 6-10 6z" fill="#071a3d"/>
+<rect x="198" y="75" width="38" height="6" rx="3" fill="#fff" opacity=".82"/><rect x="198" y="88" width="27" height="6" rx="3" fill="#ffc400"/>
+<rect x="54" y="120" width="212" height="14" fill="#04122e" opacity=".88"/><circle cx="68" cy="127" r="4" fill="#ffc400"/><rect x="82" y="123" width="9" height="8" rx="2" fill="#35e879"/><rect x="97" y="123" width="9" height="8" rx="2" fill="#0091ff"/><rect x="112" y="123" width="9" height="8" rx="2" fill="#fff" opacity=".75"/><rect x="218" y="124" width="34" height="6" rx="3" fill="#dbe7ff" opacity=".55"/>
+<polygon points="70,26 132,26 88,134 54,134" fill="#fff" opacity=".09"/>
+<path d="M148 142h24l6 13h-36z" fill="#0b1628"/><rect x="116" y="155" width="88" height="6" rx="3" fill="#263650"/>
+<g><rect x="70" y="162" width="160" height="24" rx="7" fill="url(#dvPcBody)" stroke="#405776"/><path d="M80 169h140M80 177h140M92 165v18M108 165v18M124 165v18M140 165v18M156 165v18M172 165v18M188 165v18M204 165v18" stroke="#536b8d" stroke-width="1.4"/></g>
+<g><ellipse cx="258" cy="174" rx="17" ry="12" fill="url(#dvPcBody)" stroke="#536b8d"/><path d="M258 163v10" stroke="#ffc400" stroke-width="2" stroke-linecap="round"/></g>
+</svg>`
 ];
 const T={
 fr:{dir:'ltr',lang:'fr',
@@ -866,7 +946,7 @@ function set(l){
   $('codeTitle').textContent=t.codeTitle;
   $('codeText').textContent=t.codeText;
   $('copyMsg').textContent='';
-  $('platGrid').innerHTML=t.plats.map(x=>'<div class="card"><div class="big">'+x[0]+'</div><h3>'+x[1]+'</h3><p>'+x[2]+'</p>'+(x[3]?'<a class="btn primary" href="'+x[3]+'">'+x[4]+'</a>':'')+'</div>').join('');
+  $('platGrid').innerHTML=t.plats.map((x,i)=>'<div class="card"><div class="device-visual" aria-hidden="true">'+DEVICE_VISUALS[i%DEVICE_VISUALS.length]+'</div><h3>'+x[1]+'</h3><p>'+x[2]+'</p>'+(x[3]?'<a class="btn primary" href="'+x[3]+'">'+x[4]+'</a>':'')+'</div>').join('');
   cards($('featGrid'),t.feats,ICONS,'card');
   steps($('actSteps'),t.actSteps);
   steps($('instSteps'),t.instSteps);
