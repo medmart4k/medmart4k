@@ -171,6 +171,79 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:28px 0 40px;back
   .langs button{padding:8px 9px;font-size:13px}
   nav.main a{font-size:14px;padding:8px 10px}
 }
+
+/* ---- Medmart4K organization ---- */
+body{background:linear-gradient(180deg,#020a1d,#04122e 420px,#020a1d)}
+.warnbar{background:linear-gradient(90deg,#7a0d0d,#b91c1c,#7a0d0d);color:#fff;text-align:center;
+ padding:11px 18px;font-weight:bold;font-size:15px;line-height:1.55}
+.hero{background:radial-gradient(1000px 520px at 80% -60px,rgba(255,196,0,.30),transparent 60%),
+ radial-gradient(820px 460px at 8% 10%,rgba(0,145,255,.42),transparent 62%),
+ linear-gradient(135deg,#020a1d 0%,#0a2452 48%,#04122e 100%);
+ border-bottom:1px solid var(--line);padding:52px 0 46px}
+.burger{display:none;background:var(--navy2);border:1px solid var(--gold);color:var(--gold);
+ border-radius:10px;width:46px;height:44px;font-size:22px;cursor:pointer;margin-inline-start:auto}
+.tv{max-width:560px;margin:0 auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.55))}
+.tv-screen{aspect-ratio:16/9;border:3px solid rgba(255,196,0,.65);border-radius:18px;
+ background:radial-gradient(420px 200px at 70% 0%,rgba(0,145,255,.5),transparent 65%),linear-gradient(145deg,#0a2452,#020a1d);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center}
+.tv-screen img{width:min(78%,340px);height:auto}
+.tv-screen .tvline{color:var(--gold);font-weight:bold;letter-spacing:1px;font-size:15px}
+.tv-stand{width:34%;height:14px;margin:0 auto;background:linear-gradient(180deg,#123,#020a1d);border-radius:0 0 12px 12px}
+.plat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+.plat .card{text-align:center}
+.plat .big{font-size:34px;margin-bottom:8px}
+.video-band{background:linear-gradient(135deg,rgba(0,145,255,.14),rgba(255,196,0,.10));
+ border:1px solid var(--line);border-radius:22px;padding:26px}
+.actpanel{max-width:560px;margin:26px auto 0;background:rgba(2,10,29,.82);border:1px solid var(--gold);
+ border-radius:20px;padding:24px;text-align:start}
+.actpanel label{display:block;font-weight:bold;margin:14px 0 6px;color:#fff}
+.actpanel input[type=text],.actpanel input[type=password]{width:100%;padding:14px;border-radius:12px;
+ border:1px solid var(--blue);background:#fff;color:#04122e;font-size:17px;font-family:monospace;direction:ltr;text-align:center}
+.human{display:flex;gap:12px;align-items:center;background:#fff;color:#222;border-radius:12px;
+ padding:14px 16px;margin:18px 0;font-weight:bold;cursor:pointer}
+.human input{width:26px;height:26px;accent-color:#0a2452;flex:0 0 auto}
+.human .shield{margin-inline-start:auto;color:#0a7a42;font-size:22px}
+.actpanel .btn{width:100%;border:0;cursor:pointer;font-family:inherit}
+.actpanel .btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.eye{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;cursor:pointer}
+.pw{position:relative}
+@media(max-width:960px){.plat{grid-template-columns:1fr}
+ .burger{display:block}
+ nav.main{display:none;order:4;width:100%;flex-direction:column;overflow:visible;flex-wrap:nowrap;
+  background:rgba(2,10,29,.96);border:1px solid var(--line);border-radius:14px;padding:8px}
+ nav.main.open{display:flex}
+ nav.main a{padding:14px;font-size:17px;text-align:center}
+ .langs{margin-inline-start:0}
+ .hero-grid{text-align:center}.hero img.logo{margin-inline:auto}.lead{margin-inline:auto}
+ .cta{justify-content:center}.code-card{margin-inline:auto}
+}
+
+/* ---- Balanced light / blue / gold ---- */
+body{background:#f4f7fc;color:#0a1f44}
+header{background:rgba(255,255,255,.96);border-bottom:2px solid var(--gold)}
+nav.main a{color:#0a2452}
+.langs button{background:#fff;color:#0a2452}
+.langs button.on{background:var(--gold);color:#000}
+.burger{background:#fff}
+.hero{color:#fff;background:radial-gradient(1000px 520px at 85% -60px,rgba(255,196,0,.45),transparent 60%),radial-gradient(820px 460px at 5% 0%,rgba(0,145,255,.55),transparent 62%),linear-gradient(120deg,#071a3d,#0a3d91 55%,#0091ff 130%)}
+.hero .lead,.hero .trial{color:#e6efff}
+.hero .code-card{background:rgba(255,255,255,.96);color:#0a1f44}
+.hero .code-card .small{color:#43597d}
+.section{color:#0a1f44}
+.sub{color:#43597d}
+.card,.step{background:#fff;border:1px solid #d7e2f2;box-shadow:0 10px 28px rgba(10,36,82,.08)}
+.card p,.step p,.device p{color:#43597d}
+.card .ic{background:linear-gradient(145deg,#0a2452,#0091ff)}
+#activation{background:linear-gradient(135deg,#071a3d,#0a3d91);color:#fff;border-radius:0}
+#activation .sub{color:#dbe7ff}
+#activation .step{background:rgba(255,255,255,.97)}
+#support details{background:#fff;border:1px solid #d7e2f2;color:#0a1f44}
+#support details p{color:#43597d}
+.disclaimer{background:#fff7dd;color:#5c4700;border:1px solid var(--gold)}
+.video-band{background:linear-gradient(135deg,#eaf3ff,#fff7dd)}
+footer{background:#071a3d;color:#fff}
+.foot nav a{color:#dbe7ff}
+@media(max-width:960px){nav.main{background:#fff}nav.main a{color:#0a2452}}
 </style>
 </head>
 <body>
@@ -181,7 +254,8 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:28px 0 40px;back
     <a class="brand" href="#accueil" aria-label="Medmart4K Premium">
       <img src="logo-transparent.png" alt="Medmart4K Premium">
     </a>
-    <nav class="main" aria-label="Navigation">
+    <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="main" id="mainNav" aria-label="Navigation">
       <a href="#accueil" data-i18n="navHome"></a>
       <a href="#telecharger" data-i18n="navDl"></a>
       <a href="#activation" data-i18n="navAct"></a>
@@ -196,6 +270,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:28px 0 40px;back
   </div>
 </header>
 
+<div class="warnbar" data-i18n="warn"></div>
 <main>
   <!-- Hero -->
   <section class="hero" id="accueil">
@@ -218,13 +293,24 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:28px 0 40px;back
         </div>
       </div>
       <div class="hero-media">
-        <p class="vidTitle" id="vidTitle"></p>
-        <video controls playsinline preload="metadata" poster="logo.png" src="Medmart4K-Promo-v25.mp4"></video>
+        <div class="tv" aria-hidden="true"><div class="tv-screen">
+          <img src="logo-transparent.png" alt="">
+          <div class="tvline">LIVE • FILMS • SÉRIES • 4K</div>
+        </div><div class="tv-stand"></div></div>
         <p class="trial" data-i18n-html="trial"></p>
       </div>
     </div>
   </section>
 
+
+  <section class="section" id="plateformes"><div class="wrap">
+    <h2 data-i18n-html="platTitle"></h2><p class="sub" data-i18n="platSub"></p>
+    <div class="plat" id="platGrid"></div>
+    <div class="video-band" style="margin-top:30px">
+      <p class="vidTitle" id="vidTitle"></p>
+      <video controls playsinline preload="metadata" poster="logo.png" src="Medmart4K-Promo-v25.mp4"></video>
+    </div>
+  </div></section>
   <!-- Features -->
   <section class="section" id="fonctionnalites">
     <div class="wrap">
@@ -240,6 +326,17 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:28px 0 40px;back
       <h2 data-i18n-html="actTitle"></h2>
       <p class="sub" data-i18n="actSub"></p>
       <div class="steps" id="actSteps"></div>
+
+      <div class="actpanel" id="actPanel">
+        <label for="hpMac" data-i18n="hpMac"></label>
+        <input type="text" id="hpMac" placeholder="02:4D:4B:00:00:00" maxlength="17" autocomplete="off">
+        <label for="hpKey" data-i18n="hpKey"></label>
+        <div class="pw"><input type="password" id="hpKey" placeholder="XXXX-XXXX" maxlength="9" autocomplete="off">
+        <button class="eye" id="hpEye" type="button" aria-label="Afficher / masquer">👁</button></div>
+        <label class="human"><input type="checkbox" id="hpHuman"><span data-i18n="hpHuman"></span><span class="shield">🛡</span></label>
+        <button class="btn primary" id="hpGo" type="button" disabled data-i18n="hpGo"></button>
+        <p class="small" style="margin:12px 0 0" data-i18n="hpNote"></p>
+      </div>
       <div class="center-cta">
         <a class="btn ghost" href="activate" data-i18n="actBtn"></a>
       </div>
@@ -362,7 +459,11 @@ fr:{dir:'ltr',lang:'fr',
   ["L'image se fige parfois, est-ce l'application ?","L'application reconnecte automatiquement et stabilise la lecture, mais elle ne peut pas corriger un serveur ou une connexion Internet faibles. Si une seule chaîne fige, le problème vient le plus souvent du fournisseur de la playlist."],
   ["Sur quels appareils puis-je l'installer ?","Android, Android TV et Fire TV. L'iPhone demanderait une application séparée et n'est pas pris en charge pour le moment."]
  ],
- disclaimer:"<b>Lecteur uniquement.</b> Medmart4K Premium ne fournit aucun contenu, aucune chaîne et aucun abonnement, et n'a aucun lien avec les fournisseurs de streaming. Vous êtes seul responsable des listes, comptes et serveurs que vous utilisez, ainsi que de leur légalité."
+ disclaimer:"<b>Lecteur uniquement.</b> Medmart4K Premium ne fournit aucun contenu, aucune chaîne et aucun abonnement, et n'a aucun lien avec les fournisseurs de streaming. Vous êtes seul responsable des listes, comptes et serveurs que vous utilisez, ainsi que de leur légalité.",
+ warn:"⚠ Medmart4K Premium est un lecteur uniquement : aucun contenu, aucune chaîne et aucun abonnement ne sont fournis. Utilisez uniquement vos propres listes légales.",
+ platTitle:'Téléchargez sur <span class="gold">votre appareil</span>',platSub:"Choisissez votre plateforme : le même lecteur, adapté à chaque écran.",
+ plats:[["📺","Android TV & Box","Téléchargez l\u2019application et installez-la sur votre TV ou votre box Android."],["🔥","Fire TV Stick","Ouvrez Downloader et entrez le code 1874451, puis appuyez sur Go."],["📱","Téléphone Android","Téléchargez le fichier, installez, et regardez avec la mini-fenêtre."]],
+ hpMac:"Adresse MAC (affichée sur la TV)",hpKey:"Clé de l\u2019appareil (mot de passe)",hpHuman:"Je ne suis pas un robot",hpGo:"Continuer vers la vérification",hpNote:"La vérification MAC + clé se fait sur la page d\u2019activation sécurisée. Ne partagez jamais votre clé.",
 },
 en:{dir:'ltr',lang:'en',
  navHome:"Home",navDl:"Download",navAct:"Activation",navFeat:"Features",navSup:"Support / FAQ",
@@ -422,7 +523,11 @@ en:{dir:'ltr',lang:'en',
   ["The picture sometimes freezes, is it the app?","The app reconnects automatically and stabilises playback, but it cannot fix a weak server or Internet connection. If only one channel freezes, the cause is usually the playlist provider."],
   ["Which devices can I install it on?","Android, Android TV and Fire TV. iPhone would require a separate app and is not supported for now."]
  ],
- disclaimer:"<b>Player only.</b> Medmart4K Premium provides no content, channels or subscriptions, and has no affiliation with streaming providers. You are solely responsible for the playlists, accounts and servers you use, and for their legality."
+ disclaimer:"<b>Player only.</b> Medmart4K Premium provides no content, channels or subscriptions, and has no affiliation with streaming providers. You are solely responsible for the playlists, accounts and servers you use, and for their legality.",
+ warn:"⚠ Medmart4K Premium is a player only: no content, channels or subscriptions are provided. Use only your own legal playlists.",
+ platTitle:'Download on <span class="gold">your device</span>',platSub:"Choose your platform: the same player, adapted to every screen.",
+ plats:[["📺","Android TV & Box","Download the app and install it on your TV or Android box."],["🔥","Fire TV Stick","Open Downloader and enter code 1874451, then press Go."],["📱","Android phone","Download the file, install, and watch with picture-in-picture."]],
+ hpMac:"MAC address (shown on the TV)",hpKey:"Device key (password)",hpHuman:"I am not a robot",hpGo:"Continue to verification",hpNote:"MAC + key verification happens on the secure activation page. Never share your key.",
 },
 ar:{dir:'rtl',lang:'ar',
  navHome:"الرئيسية",navDl:"التحميل",navAct:"التفعيل",navFeat:"المميزات",navSup:"الدعم / الأسئلة",
@@ -482,7 +587,11 @@ ar:{dir:'rtl',lang:'ar',
   ["تتجمد الصورة أحياناً، هل السبب هو التطبيق؟","يعيد التطبيق الاتصال تلقائياً ويثبّت التشغيل، لكنه لا يستطيع إصلاح خادم أو اتصال إنترنت ضعيف. إذا تجمدت قناة واحدة فقط، فالسبب غالباً مزود قائمة التشغيل."],
   ["على أي أجهزة يمكنني تثبيته؟","أندرويد وتلفاز أندرويد وفاير تيفي. الآيفون يتطلب تطبيقاً منفصلاً وغير مدعوم حالياً."]
  ],
- disclaimer:"<b>مشغل فقط.</b> لا يوفر Medmart4K Premium أي محتوى أو قنوات أو اشتراكات، ولا توجد أي علاقة مع مزودي البث. أنت وحدك المسؤول عن القوائم والحسابات والخوادم التي تستعملها وعن قانونيتها."
+ disclaimer:"<b>مشغل فقط.</b> لا يوفر Medmart4K Premium أي محتوى أو قنوات أو اشتراكات، ولا توجد أي علاقة مع مزودي البث. أنت وحدك المسؤول عن القوائم والحسابات والخوادم التي تستعملها وعن قانونيتها.",
+ warn:"⚠ Medmart4K Premium مشغل فقط: لا يتم توفير أي محتوى أو قنوات أو اشتراكات. استعمل فقط قوائمك القانونية الخاصة.",
+ platTitle:'حمّل على <span class="gold">جهازك</span>',platSub:"اختر منصتك: نفس المشغل، متأقلم مع كل شاشة.",
+ plats:[["📺","تلفاز أندرويد والبوكس","حمّل التطبيق وثبّته على تلفازك أو بوكس أندرويد."],["🔥","فاير تيفي ستيك","افتح Downloader وأدخل الرمز 1874451 ثم اضغط Go."],["📱","هاتف أندرويد","حمّل الملف وثبّت، وشاهد بالنافذة الصغيرة."]],
+ hpMac:"عنوان MAC (الظاهر على التلفاز)",hpKey:"مفتاح الجهاز (كلمة المرور)",hpHuman:"أنا لست روبوتاً",hpGo:"المتابعة إلى التحقق",hpNote:"يتم التحقق من MAC والمفتاح في صفحة التفعيل الآمنة. لا تشارك مفتاحك أبداً.",
 }
 };
 let cur='fr';
@@ -506,6 +615,7 @@ function set(l){
   $('codeTitle').textContent=t.codeTitle;
   $('codeText').textContent=t.codeText;
   $('copyMsg').textContent='';
+  $('platGrid').innerHTML=t.plats.map(x=>'<div class="card"><div class="big">'+x[0]+'</div><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>').join('');
   cards($('featGrid'),t.feats,ICONS,'card');
   steps($('actSteps'),t.actSteps);
   steps($('instSteps'),t.instSteps);
@@ -522,6 +632,15 @@ $('codeBtn').onclick=async()=>{
   const btn=$('codeBtn');btn.style.background='#ffc400';btn.style.color='#000';
   setTimeout(()=>{btn.style.background='#000';btn.style.color='#fff';},900);
 };
+
+const burger=$('burger'),mainNav=$('mainNav');
+burger.onclick=()=>{const o=mainNav.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.textContent=o?'✕':'☰';};
+mainNav.querySelectorAll('a').forEach(a=>a.onclick=()=>{mainNav.classList.remove('open');burger.textContent='☰';burger.setAttribute('aria-expanded','false');});
+$('hpEye').onclick=()=>{const k=$('hpKey');k.type=k.type==='password'?'text':'password';};
+$('hpMac').addEventListener('input',e=>{let v=e.target.value.replace(/[^0-9a-fA-F]/g,'').toUpperCase().slice(0,12);e.target.value=v.match(/.{1,2}/g)?.join(':')||'';});
+$('hpKey').addEventListener('input',e=>{let v=e.target.value.replace(/[^0-9a-zA-Z]/g,'').toUpperCase().slice(0,8);e.target.value=v.length>4?v.slice(0,4)+'-'+v.slice(4):v;});
+$('hpHuman').onchange=e=>{$('hpGo').disabled=!e.target.checked;};
+$('hpGo').onclick=()=>{const m=$('hpMac').value.trim();location.href='activate'+(m?'?mac='+encodeURIComponent(m):'');};
 set('fr');
 </script>
 </body>
