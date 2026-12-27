@@ -415,6 +415,30 @@ nav.main{margin-inline-start:auto}
  .brand img{width:128px}
  .hero-grid{gap:30px}
 }
+
+/* ---- Mobile menu overlay: header never moves ---- */
+@media(max-width:960px){
+ header{position:sticky;top:0;z-index:90}
+ .bar{position:relative;flex-wrap:nowrap}
+ .brand{flex:0 0 auto;min-width:0}
+ .brand img{width:112px;max-width:none}
+ .langs{flex:0 0 auto;margin-inline-start:auto}
+ .burger{flex:0 0 44px;width:44px;height:44px;margin-inline-start:0}
+ nav.main{
+  position:absolute;top:calc(100% + 8px);inset-inline:12px;z-index:95;
+  display:none;width:auto;max-height:calc(100dvh - 96px);overflow-y:auto;
+  flex-direction:column;flex-wrap:nowrap;gap:2px;margin:0;padding:8px;
+  background:#fff;border:1px solid #d7e2f2;border-radius:16px;
+  box-shadow:0 22px 48px rgba(10,36,82,.24);
+ }
+ nav.main.open{display:flex}
+ nav.main a{display:block;padding:14px 16px;font-size:17px;text-align:center;border-radius:11px}
+}
+@media(max-width:380px){
+ .brand img{width:96px}
+ .burger{flex-basis:42px;width:42px}
+ nav.main{inset-inline:10px}
+}
 </style>
 </head>
 <body>
@@ -674,7 +698,7 @@ fr:{dir:'ltr',lang:'fr',
   ["Sur quels appareils puis-je l'installer ?","Android, Android TV et Fire TV. L'iPhone demanderait une application séparée et n'est pas pris en charge pour le moment."]
  ],
  disclaimer:"<b>Lecteur uniquement.</b> Medmart4K Premium ne fournit aucun contenu, aucune chaîne et aucun abonnement, et n'a aucun lien avec les fournisseurs de streaming. Vous êtes seul responsable des listes, comptes et serveurs que vous utilisez, ainsi que de leur légalité.",
- warn:"⚠ Medmart4K Premium est un lecteur uniquement : aucun contenu, aucune chaîne et aucun abonnement ne sont fournis. Utilisez uniquement vos propres listes légales.",
+ warn:"Medmart4K Premium est un lecteur uniquement : aucun contenu, aucune chaîne et aucun abonnement ne sont fournis. Utilisez uniquement vos propres listes légales.",
  platTitle:'Téléchargez sur <span class="gold">votre appareil</span>',platSub:"Choisissez votre plateforme : le même lecteur, adapté à chaque écran.",
  plats:[["📺","Android TV & Box","Téléchargez l\u2019application et installez-la sur votre TV ou votre box Android."],["🔥","Fire TV Stick","Ouvrez Downloader et entrez le code 1874451, puis appuyez sur Go."],["📱","Téléphone Android","Téléchargez le fichier, installez, et regardez avec la mini-fenêtre."],["💻","PC Windows 1.0.0","Version ZIP portable : décompressez puis lancez Medmart4K.exe. Windows SmartScreen peut avertir car l\u2019application n\u2019est pas signée ; choisissez « Exécuter quand même ».","/windows","⬇ Télécharger pour Windows"]],
  hpMac:"Adresse MAC (affichée sur la TV)",hpKey:"Clé de l\u2019appareil (mot de passe)",hpHuman:"Je ne suis pas un robot",hpGo:"Continuer vers la vérification",hpNote:"La vérification MAC + clé se fait sur la page d\u2019activation sécurisée. Ne partagez jamais votre clé.",
@@ -744,7 +768,7 @@ en:{dir:'ltr',lang:'en',
   ["Which devices can I install it on?","Android, Android TV and Fire TV. iPhone would require a separate app and is not supported for now."]
  ],
  disclaimer:"<b>Player only.</b> Medmart4K Premium provides no content, channels or subscriptions, and has no affiliation with streaming providers. You are solely responsible for the playlists, accounts and servers you use, and for their legality.",
- warn:"⚠ Medmart4K Premium is a player only: no content, channels or subscriptions are provided. Use only your own legal playlists.",
+ warn:"Medmart4K Premium is a player only: no content, channels or subscriptions are provided. Use only your own legal playlists.",
  platTitle:'Download on <span class="gold">your device</span>',platSub:"Choose your platform: the same player, adapted to every screen.",
  plats:[["📺","Android TV & Box","Download the app and install it on your TV or Android box."],["🔥","Fire TV Stick","Open Downloader and enter code 1874451, then press Go."],["📱","Android phone","Download the file, install, and watch with picture-in-picture."],["💻","Windows PC 1.0.0","Portable ZIP version: unzip, then run Medmart4K.exe. Windows SmartScreen may warn because the app is unsigned; choose “Run anyway”.","/windows","⬇ Download for Windows"]],
  hpMac:"MAC address (shown on the TV)",hpKey:"Device key (password)",hpHuman:"I am not a robot",hpGo:"Continue to verification",hpNote:"MAC + key verification happens on the secure activation page. Never share your key.",
@@ -814,7 +838,7 @@ ar:{dir:'rtl',lang:'ar',
   ["على أي أجهزة يمكنني تثبيته؟","أندرويد وتلفاز أندرويد وفاير تيفي. الآيفون يتطلب تطبيقاً منفصلاً وغير مدعوم حالياً."]
  ],
  disclaimer:"<b>مشغل فقط.</b> لا يوفر Medmart4K Premium أي محتوى أو قنوات أو اشتراكات، ولا توجد أي علاقة مع مزودي البث. أنت وحدك المسؤول عن القوائم والحسابات والخوادم التي تستعملها وعن قانونيتها.",
- warn:"⚠ Medmart4K Premium مشغل فقط: لا يتم توفير أي محتوى أو قنوات أو اشتراكات. استعمل فقط قوائمك القانونية الخاصة.",
+ warn:"Medmart4K Premium مشغل فقط: لا يتم توفير أي محتوى أو قنوات أو اشتراكات. استعمل فقط قوائمك القانونية الخاصة.",
  platTitle:'حمّل على <span class="gold">جهازك</span>',platSub:"اختر منصتك: نفس المشغل، متأقلم مع كل شاشة.",
  plats:[["📺","تلفاز أندرويد والبوكس","حمّل التطبيق وثبّته على تلفازك أو بوكس أندرويد."],["🔥","فاير تيفي ستيك","افتح Downloader وأدخل الرمز 1874451 ثم اضغط Go."],["📱","هاتف أندرويد","حمّل الملف وثبّت، وشاهد بالنافذة الصغيرة."],["💻","كمبيوتر ويندوز 1.0.0","نسخة ZIP محمولة: فك الضغط ثم شغّل Medmart4K.exe. قد يحذّر Windows SmartScreen لأن التطبيق غير موقّع؛ اختر «تشغيل على أي حال».","/windows","⬇ تحميل لويندوز"]],
  hpMac:"عنوان MAC (الظاهر على التلفاز)",hpKey:"مفتاح الجهاز (كلمة المرور)",hpHuman:"أنا لست روبوتاً",hpGo:"المتابعة إلى التحقق",hpNote:"يتم التحقق من MAC والمفتاح في صفحة التفعيل الآمنة. لا تشارك مفتاحك أبداً.",
