@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Medmart4K Premium — Panel revendeur</title>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+ body{margin:0;background:#05070c;color:#f5f7fa;font-family:Arial,Helvetica,sans-serif;text-align:center}
+ .wrap{max-width:640px;margin:0 auto;padding:28px 20px 56px}
+ img.logo{width:min(52vw,230px);border-radius:16px;margin-top:10px}
+ h1{color:#fff;margin:10px 0 2px;font-size:28px} h1 b{color:#ffc400}
+ .sub{color:#ffc400;font-weight:bold;margin:4px 0 0}
+ .card{background:#0d1320;border:1px solid #232d42;border-radius:16px;padding:20px;margin:18px 0;text-align:left;line-height:1.6}
+ label{display:block;color:#ffc400;font-weight:bold;margin:14px 0 6px;font-size:15px}
+ input{width:100%;box-sizing:border-box;background:#0b101c;color:#fff;border:1px solid #232d42;border-radius:10px;padding:13px;font-size:17px}
+ input:focus{outline:2px solid #ffc400;border-color:#ffc400}
+ input.mono{font-family:Consolas,Menlo,monospace;letter-spacing:1px;text-transform:uppercase}
+ .hint{color:#8b95a7;font-size:13px;margin:5px 0 0}
+ .balance{text-align:center;padding:8px 0 2px}
+ .balance .n{font-size:52px;font-weight:bold;color:#ffc400;line-height:1}
+ .balance .t{color:#8b95a7;font-size:14px;margin-top:4px}
+ .durations{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:6px 0 2px}
+ .durations button{background:#0b101c;color:#fff;border:1px solid #232d42;border-radius:10px;padding:12px 6px;font-size:15px;cursor:pointer}
+ .durations button small{display:block;color:#8b95a7;font-size:12px;margin-top:3px}
+ .durations button.on{background:#ffc400;color:#1a1200;font-weight:bold;border-color:#ffc400}
+ .durations button.on small{color:#1a1200}
+ .btn{display:block;width:100%;background:#ffc400;color:#1a1200;font-size:20px;font-weight:bold;border:0;padding:17px;border-radius:14px;margin:20px 0 6px;cursor:pointer}
+ .btn2{display:block;width:100%;background:#101623;color:#fff;font-size:16px;font-weight:bold;border:1px solid #232d42;padding:14px;border-radius:14px;margin:10px 0 0;cursor:pointer}
+ .btn:disabled,.btn2:disabled{opacity:.55;cursor:wait}
+ .msg{display:none;border-radius:12px;padding:14px;margin:16px 0;font-size:16px;line-height:1.6}
+ .msg.ok{display:block;background:#06351c;border:1px solid #2ecc71}
+ .msg.err{display:block;background:#3d0d12;border:1px solid #e74c3c}
+ .log{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+ .log li{border-top:1px solid #232d42;padding:9px 2px;color:#c7ceda}
+ .log .mono{font-family:Consolas,Menlo,monospace}
+ .log .gold{color:#ffc400;font-weight:bold}
+ .small{color:#8b95a7;font-size:13px;line-height:1.7;text-align:center}
+</style></head><body><div class="wrap">
+<img class="logo" src="logo.png" alt="Medmart4K Premium" onerror="this.src='../logo.png'">
+<h1>Medmart<b>4K</b> PREMIUM</h1>
+<p class="sub">👥 Panel revendeur — activation des appareils</p>
+<div class="card">
+ <div class="balance"><div class="n" id="credits">—</div><div class="t">vos crédits disponibles</div></div>
+ <label for="user">Nom d'utilisateur</label>
+ <input id="user" autocomplete="off" placeholder="Votre nom d'utilisateur">
+ <label for="code">Code revendeur</label>
+ <input id="code" type="password" autocomplete="off" placeholder="RS-XXXXXX">
+ <p class="hint">Gardés uniquement dans cet onglet (session). Ne partagez jamais votre code.</p>
+ <div class="cf-turnstile" data-sitekey="0x4AAAAAAHDco7p-bgz-F0LQ" data-theme="dark" style="margin-top:14px"></div>
+ <button class="btn2" id="refreshBtn" type="button">🔄 Actualiser le solde et l'historique</button>
+</div>
+<div class="card">
+ <label for="mac">Adresse MAC de l'appareil du client</label>
+ <input id="mac" class="mono" placeholder="02:4D:4B:00:00:00" maxlength="17">
+ <p class="hint">Le MAC affiché sur la TV / le téléphone du client après l'essai gratuit.</p>
+ <label>Durée d'activation</label>
+ <div class="durations" id="durations">
+  <button type="button" data-m="1">1 mois<small>1 crédit</small></button>
+  <button type="button" data-m="3">3 mois<small>3 crédits</small></button>
+  <button type="button" data-m="6">6 mois<small>6 crédits</small></button>
+  <button type="button" data-m="12" class="on">12 mois<small>10 crédits</small></button>
+  <button type="button" data-m="24">24 mois<small>18 crédits</small></button>
+  <button type="button" data-m="0">Lifetime<small>25 crédits</small></button>
+ </div>
+ <button class="btn" id="activateBtn" type="button">✅ Activer cet appareil</button>
+ <button class="btn2" id="statusBtn" type="button">🔎 Vérifier l'état</button>
+ <div class="msg" id="msg" role="status"></div>
+</div>
+<div class="card">
+ <b style="color:#ffc400">Vos activations récentes</b>
+ <ul class="log" id="log"><li>Connectez-vous puis « Actualiser ».</li></ul>
+</div>
+<p class="small">Page privée revendeur. Lecteur uniquement : aucun contenu fourni, le client ajoute ses propres listes.</p>
+</div>
+<script>
+var months=12;
+var $=function(id){return document.getElementById(id)};
+var userInput=$('user'),codeInput=$('code'),macInput=$('mac'),msg=$('msg');
+try{userInput.value=sessionStorage.getItem('mm4k_panel_user')||'';
+ codeInput.value=sessionStorage.getItem('mm4k_panel_code')||''}catch(e){}
+function save(){try{sessionStorage.setItem('mm4k_panel_user',userInput.value);
+ sessionStorage.setItem('mm4k_panel_code',codeInput.value)}catch(e){}}
+userInput.addEventListener('input',save);codeInput.addEventListener('input',save);
+macInput.addEventListener('input',function(){
+ var v=macInput.value.replace(/[^0-9a-fA-F]/g,'').toUpperCase().slice(0,12);
+ macInput.value=v.replace(/(.{2})(?=.)/g,'$1:');});
+document.querySelectorAll('#durations button').forEach(function(b){
+ b.addEventListener('click',function(){
+  document.querySelectorAll('#durations button').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on');months=parseInt(b.dataset.m,10);});});
+function show(ok,text){msg.className='msg '+(ok?'ok':'err');msg.textContent=text}
+function fmtDate(ms){if(!ms)return'';var d=new Date(ms);
+ return d.toLocaleDateString('fr-FR')+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
+function stateText(d){
+ if(d.state==='active')return d.lifetime||!d.activatedUntil
+   ?'✅ Activé à vie (lifetime)':'✅ Activé jusqu\u2019au '+fmtDate(d.activatedUntil)
+    +(d.daysLeft!=null?' ('+d.daysLeft+' jour(s) restant(s))':'');
+ if(d.state==='trial')return '🎁 Essai gratuit en cours — '+d.daysLeft
+   +' jour(s) restant(s), jusqu\u2019au '+fmtDate(d.trialEnds);
+ if(d.state==='expired')return '⛔ Expiré (essai/activation terminé)';
+ if(d.state==='unknown')return '❔ Appareil inconnu — pas encore de première ouverture';
+ return d.state||''}
+function renderLog(log){
+ var ul=$('log');ul.innerHTML='';
+ if(!log||!log.length){ul.innerHTML='<li>Aucune activité pour le moment.</li>';return}
+ log.forEach(function(e){
+  var li=document.createElement('li');
+  if(e.type==='activate')li.innerHTML='<span class="gold">✅ Activation</span> <span class="mono">'
+    +e.mac+'</span> — '+(e.months===0?'Lifetime':e.months+' mois')
+    +' · -'+e.cost+' crédit(s) · solde '+e.balance+'<br>'+fmtDate(e.date);
+  else if(e.type==='charge')li.innerHTML='<span class="gold">➕ Recharge</span> +'
+    +e.add+' crédit(s) · solde '+e.balance+'<br>'+fmtDate(e.date);
+  else li.textContent=fmtDate(e.date);
+  ul.appendChild(li);});}
+function api(path,method,body){
+ var u=userInput.value.trim().toLowerCase(),c=codeInput.value.trim();
+ if(!u||!c){show(false,'❌ Entrez votre nom d\u2019utilisateur et votre code.');return Promise.reject()}
+ var tok='';try{tok=(window.turnstile&&turnstile.getResponse())||''}catch(e){}
+ return fetch(path,{method:method,headers:{'Content-Type':'application/json',
+  'x-reseller-user':u,'x-reseller-code':c,'x-turnstile-token':tok},
+  body:body?JSON.stringify(body):undefined}).then(function(r){
+   try{if(window.turnstile)turnstile.reset()}catch(e){}
+   return r.json().catch(function(){return{}}).then(function(d){
+    if(d.error==='captcha')throw new Error('Vérification anti-robot échouée. Cochez la case puis réessayez.');
+    if(r.status===403)throw new Error('Nom/code incorrect, ou compte désactivé.');
+    if(r.status===429)throw new Error('Trop de tentatives. Réessayez dans une heure.');
+    if(r.status===402)throw new Error('Crédits insuffisants : solde '+d.credits
+      +', coût '+d.cost+'. Demandez une recharge.');
+    if(!r.ok||!d.ok)throw new Error('Erreur ('+(d.error||r.status)+').');
+    return d;});});}
+function busy(on){['activateBtn','statusBtn','refreshBtn']
+ .forEach(function(id){$(id).disabled=on})}
+function refresh(silent){
+ return api('/api/panel/state','GET').then(function(d){
+  $('credits').textContent=d.credits;renderLog(d.log);
+  if(!silent)show(true,'✔ Bonjour '+d.username+'. Solde : '+d.credits+' crédit(s).');
+ }).catch(function(e){if(e&&e.message)show(false,'❌ '+e.message)});}
+function mac(){var m=macInput.value.trim().toUpperCase();
+ if(!/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(m)){
+  show(false,'❌ Adresse MAC invalide. Exemple : 02:4D:4B:AA:BB:CC');return null}
+ return m}
+$('refreshBtn').addEventListener('click',function(){busy(true);
+ refresh(false).then(function(){busy(false)})});
+$('activateBtn').addEventListener('click',function(){
+ var m=mac();if(!m)return;busy(true);
+ api('/api/panel/activate','POST',{mac:m,months:months}).then(function(d){
+  if(d.credits!=null)$('credits').textContent=d.credits;
+  show(true,'✅ Appareil '+m+' activé. '+stateText(d)
+   +' Votre solde : '+d.credits+' crédit(s). Le client appuie sur « Réessayer » dans l\u2019application.');
+  return refresh(true);
+ }).catch(function(e){if(e&&e.message)show(false,'❌ '+e.message)})
+ .then(function(){busy(false)});});
+$('statusBtn').addEventListener('click',function(){
+ var m=mac();if(!m)return;busy(true);
+ api('/api/panel/status','POST',{mac:m}).then(function(d){
+  show(true,'🔎 '+m+' — '+stateText(d));
+ }).catch(function(e){if(e&&e.message)show(false,'❌ '+e.message)})
+ .then(function(){busy(false)});});
+if(userInput.value&&codeInput.value)refresh(true);
+</script></body></html>
