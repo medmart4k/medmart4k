@@ -320,6 +320,31 @@ footer{background:#071a3d;color:#fff}
   .wa-float::before{animation:none}
   .wa-btn,.wa-float{transition:none}
 }
+
+/* ---- Language selector + elegant notice ---- */
+.bar{flex-wrap:nowrap}
+nav.main{margin-inline-start:auto}
+.langs{order:3;margin-inline-start:6px;padding:4px;border:1px solid #d7e2f2;border-radius:999px;background:#f4f7fc;box-shadow:inset 0 1px 0 #fff,0 6px 18px rgba(10,36,82,.08)}
+.langs .globe{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(145deg,#0a2452,#0091ff);color:#fff;font-size:16px}
+.langs button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:8px 11px;background:transparent;font-weight:bold}
+.langs button .flag{font-size:16px;line-height:1}
+.langs button:hover{background:#eaf3ff}
+.langs button.on{background:linear-gradient(145deg,#ffd84d,#ffc400);box-shadow:0 5px 14px rgba(255,196,0,.35)}
+.burger{order:4}
+.warnbar{max-width:1120px;margin:14px auto 0;padding:12px 20px;border-radius:16px;background:linear-gradient(120deg,#fffaf0,#fff3d6);color:#5c4700;border:1px solid rgba(255,196,0,.65);box-shadow:0 10px 26px rgba(92,71,0,.10);font-size:14.5px}
+.warnbar::before{content:"⚠";display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-inline-end:9px;border-radius:50%;background:#ffc400;color:#071a3d;font-size:14px;vertical-align:-6px}
+@media(max-width:960px){
+ .bar{gap:8px;min-height:62px}
+ .brand img{width:118px}
+ nav.main{order:5}
+ .langs{margin-inline-start:auto;padding:3px}
+ .langs .globe{width:26px;height:26px;font-size:14px}
+ .langs button{padding:7px 8px;font-size:12.5px;gap:4px}
+ .langs button .lname{display:none}
+ .burger{margin-inline-start:0}
+ .warnbar{margin:10px 14px 0;padding:11px 14px;font-size:13.5px;border-radius:14px}
+}
+@media(max-width:380px){.brand img{width:104px}.langs button{padding:7px 6px}}
 </style>
 </head>
 <body>
@@ -345,9 +370,10 @@ footer{background:#071a3d;color:#fff}
       <a href="#contact" data-i18n="navContact"></a>
     </nav>
     <div class="langs" role="group" aria-label="Langue / Language / اللغة">
-      <button type="button" data-l="fr" class="on">Français</button>
-      <button type="button" data-l="en">English</button>
-      <button type="button" data-l="ar">العربية</button>
+      <span class="globe" aria-hidden="true">🌐</span>
+      <button type="button" data-l="fr" class="on" aria-label="Français"><span class="flag">🇫🇷</span><span class="lname">Français</span><span>FR</span></button>
+      <button type="button" data-l="en" aria-label="English"><span class="flag">🇬🇧</span><span class="lname">English</span><span>EN</span></button>
+      <button type="button" data-l="ar" aria-label="العربية"><span class="flag">🌍</span><span class="lname">العربية</span><span>AR</span></button>
     </div>
   </div>
 </header>
