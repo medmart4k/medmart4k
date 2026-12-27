@@ -240,7 +240,8 @@ nav.main a{color:#0a2452}
 #activation .step{background:rgba(255,255,255,.97)}
 #support details{background:#fff;border:1px solid #d7e2f2;color:#0a1f44}
 #support details p{color:#43597d}
-.disclaimer{background:#fff7dd;color:#5c4700;border:1px solid var(--gold)}
+.disclaimer{background:linear-gradient(120deg,#fff5f5,#ffe8e8);color:#8f1d1d;border:1.5px solid rgba(185,28,28,.5);border-radius:16px;box-shadow:0 10px 26px rgba(185,28,28,.10)}
+.disclaimer b{color:#b91c1c}
 .video-band{background:linear-gradient(135deg,#eaf3ff,#fff7dd)}
 footer{background:#071a3d;color:#fff}
 .foot nav a{color:#dbe7ff}
@@ -331,8 +332,8 @@ nav.main{margin-inline-start:auto}
 .langs button:hover{background:#eaf3ff}
 .langs button.on{background:linear-gradient(145deg,#ffd84d,#ffc400);box-shadow:0 5px 14px rgba(255,196,0,.35)}
 .burger{order:4}
-.warnbar{max-width:1120px;margin:14px auto 0;padding:12px 20px;border-radius:16px;background:linear-gradient(120deg,#fffaf0,#fff3d6);color:#5c4700;border:1px solid rgba(255,196,0,.65);box-shadow:0 10px 26px rgba(92,71,0,.10);font-size:14.5px}
-.warnbar::before{content:"⚠";display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-inline-end:9px;border-radius:50%;background:#ffc400;color:#071a3d;font-size:14px;vertical-align:-6px}
+.warnbar{max-width:1120px;margin:14px auto 0;padding:13px 20px;border-radius:16px;background:linear-gradient(120deg,#fff5f5,#ffe8e8);color:#8f1d1d;border:1.5px solid rgba(185,28,28,.55);box-shadow:0 10px 26px rgba(185,28,28,.12),inset 0 1px 0 #fff;font-size:14.5px;font-weight:600;line-height:1.6}
+.warnbar::before{content:"⚠";display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-inline-end:9px;border-radius:50%;background:linear-gradient(145deg,#dc2626,#991b1b);color:#fff;font-size:14px;vertical-align:-7px;box-shadow:0 4px 12px rgba(185,28,28,.35)}
 @media(max-width:960px){
  .bar{gap:8px;min-height:62px}
  .brand img{width:118px}
@@ -345,6 +346,75 @@ nav.main{margin-inline-start:auto}
  .warnbar{margin:10px 14px 0;padding:11px 14px;font-size:13.5px;border-radius:14px}
 }
 @media(max-width:380px){.brand img{width:104px}.langs button{padding:7px 6px}}
+
+/* ---- Language dropdown ---- */
+.langs{position:relative;flex:0 0 auto}
+.lang-toggle{display:inline-flex;align-items:center;gap:7px;min-height:40px}
+.lang-toggle .chev{font-size:12px;transition:transform .18s ease}
+.langs.open .lang-toggle .chev{transform:rotate(180deg)}
+.lang-menu{
+  position:absolute;top:calc(100% + 10px);inset-inline-end:0;z-index:80;
+  min-width:178px;padding:7px;border:1px solid #d7e2f2;border-radius:16px;background:#fff;
+  box-shadow:0 18px 42px rgba(10,36,82,.20);display:none
+}
+.langs.open .lang-menu{display:block}
+.lang-menu button{
+  display:flex;width:100%;align-items:center;gap:9px;border:0;border-radius:11px;
+  padding:11px 12px;background:#fff;color:#0a2452;font-weight:bold;text-align:start;cursor:pointer
+}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:#eaf3ff;outline:none}
+.lang-menu button.on{background:linear-gradient(145deg,#ffd84d,#ffc400)}
+.lang-menu .lname{display:inline!important}
+.lang-menu .code{margin-inline-start:auto;color:#60769a;font-size:12px}
+.lang-menu button.on .code{color:#5c4700}
+@media(max-width:960px){
+  .wrap.bar{padding-inline:14px}
+  .bar{gap:8px}
+  .brand{flex:0 1 auto;min-width:0}
+  .brand img{width:112px;max-width:34vw}
+  .langs{margin-inline-start:auto}
+  .lang-toggle{min-height:42px;padding:7px 10px!important}
+  .burger{flex:0 0 44px;width:44px;margin-inline-start:0}
+}
+@media(max-width:380px){
+  .wrap.bar{padding-inline:10px}
+  .brand img{width:96px}
+  .lang-toggle{gap:5px;padding-inline:8px!important}
+  .burger{flex-basis:42px;width:42px}
+}
+
+/* ---- PC layout polish ---- */
+@media(min-width:961px){
+ .wrap{max-width:1120px;padding-inline:24px}
+ .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;min-height:72px}
+ .brand{justify-self:start}.brand img{width:142px}
+ nav.main{justify-self:center;margin:0;gap:2px;flex-wrap:nowrap}
+ nav.main a{font-size:14.5px;padding:9px 11px}
+ .langs{justify-self:end;margin:0}
+ .burger{display:none}
+ .hero{padding:42px 0 40px}
+ .hero-grid{grid-template-columns:1.02fr .98fr;gap:42px;align-items:center}
+ .hero img.logo{width:min(100%,350px)}
+ h1{font-size:clamp(34px,3.6vw,44px);max-width:15ch}
+ .lead{font-size:17px;line-height:1.65}
+ .ver{margin:10px 0 16px}
+ .cta{margin:4px 0 18px}.btn{padding:14px 22px;font-size:16.5px;min-height:52px}
+ .code-card{max-width:430px;padding:15px 17px;border-radius:16px}
+ #codeBtn{font-size:34px;letter-spacing:4px;padding:9px;margin:9px 0 6px;border-radius:12px}
+ .tv{max-width:500px}
+ .section{padding:46px 0 10px}
+ h2{font-size:32px}.sub{margin-bottom:22px}
+ .grid,.plat,.devices,.steps{gap:16px}
+ .card,.step{padding:20px;height:100%}
+ .video-band{max-width:920px;margin-inline:auto;padding:24px}
+ .actpanel{max-width:540px}
+ .wa-card{padding:30px}
+}
+@media(min-width:961px) and (max-width:1180px){
+ nav.main a{font-size:13.5px;padding:8px 8px}
+ .brand img{width:128px}
+ .hero-grid{gap:30px}
+}
 </style>
 </head>
 <body>
@@ -369,11 +439,15 @@ nav.main{margin-inline-start:auto}
       <a href="#support" data-i18n="navSup"></a>
       <a href="#contact" data-i18n="navContact"></a>
     </nav>
-    <div class="langs" role="group" aria-label="Langue / Language / اللغة">
-      <span class="globe" aria-hidden="true">🌐</span>
-      <button type="button" data-l="fr" class="on" aria-label="Français"><span class="flag">🇫🇷</span><span class="lname">Français</span><span>FR</span></button>
-      <button type="button" data-l="en" aria-label="English"><span class="flag">🇬🇧</span><span class="lname">English</span><span>EN</span></button>
-      <button type="button" data-l="ar" aria-label="العربية"><span class="flag">🌍</span><span class="lname">العربية</span><span>AR</span></button>
+    <div class="langs" id="langBox">
+      <button class="lang-toggle on" id="langToggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="Langue / Language / اللغة">
+        <span class="flag" id="langFlag">🇫🇷</span><span id="langCode">FR</span><span class="chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="lang-menu" id="langMenu" role="menu" aria-label="Langue / Language / اللغة">
+        <button type="button" data-l="fr" class="on" role="menuitem" aria-label="Français"><span class="flag">🇫🇷</span><span class="lname">Français</span><span class="code">FR</span></button>
+        <button type="button" data-l="en" role="menuitem" aria-label="English"><span class="flag">🇬🇧</span><span class="lname">English</span><span class="code">EN</span></button>
+        <button type="button" data-l="ar" role="menuitem" aria-label="العربية"><span class="flag">🌍</span><span class="lname">العربية</span><span class="code">AR</span></button>
+      </div>
     </div>
   </div>
 </header>
@@ -774,9 +848,17 @@ function set(l){
   steps($('instSteps'),t.instSteps);
   cards($('devGrid'),t.devs,DEV_ICONS,'card device');
   $('faqList').innerHTML=t.faqs.map(f=>'<details><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');
-  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  document.querySelectorAll('.lang-menu button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  const flags={fr:'🇫🇷',en:'🇬🇧',ar:'🌍'};
+  $('langFlag').textContent=flags[l]||flags.fr;
+  $('langCode').textContent=l.toUpperCase();
 }
-document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>set(b.dataset.l));
+const langBox=$('langBox'),langToggle=$('langToggle');
+function closeLang(){langBox.classList.remove('open');langToggle.setAttribute('aria-expanded','false');}
+langToggle.onclick=e=>{e.stopPropagation();const o=langBox.classList.toggle('open');langToggle.setAttribute('aria-expanded',o);};
+document.querySelectorAll('.lang-menu button').forEach(b=>b.onclick=()=>{set(b.dataset.l);closeLang();});
+document.addEventListener('click',e=>{if(!langBox.contains(e.target))closeLang();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLang();});
 $('codeBtn').onclick=async()=>{
   const code='1874451';
   try{await navigator.clipboard.writeText(code);}
