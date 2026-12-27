@@ -189,7 +189,8 @@ body{background:linear-gradient(180deg,#020a1d,#04122e 420px,#020a1d)}
 .tv-screen img{width:min(78%,340px);height:auto}
 .tv-screen .tvline{color:var(--gold);font-weight:bold;letter-spacing:1px;font-size:15px}
 .tv-stand{width:34%;height:14px;margin:0 auto;background:linear-gradient(180deg,#123,#020a1d);border-radius:0 0 12px 12px}
-.plat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+.plat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px}
+.plat .btn{margin-top:14px;padding:11px 18px;font-size:15px}
 .plat .card{text-align:center}
 .plat .big{font-size:34px;margin-bottom:8px}
 .video-band{background:linear-gradient(135deg,rgba(0,145,255,.14),rgba(255,196,0,.10));
@@ -207,7 +208,7 @@ body{background:linear-gradient(180deg,#020a1d,#04122e 420px,#020a1d)}
 .actpanel .btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
 .eye{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;cursor:pointer}
 .pw{position:relative}
-@media(max-width:960px){.plat{grid-template-columns:1fr}
+@media(max-width:960px){.plat{grid-template-columns:repeat(2,1fr)}
  .burger{display:block}
  nav.main{display:none;order:4;width:100%;flex-direction:column;overflow:visible;flex-wrap:nowrap;
   background:rgba(2,10,29,.96);border:1px solid var(--line);border-radius:14px;padding:8px}
@@ -462,7 +463,7 @@ fr:{dir:'ltr',lang:'fr',
  disclaimer:"<b>Lecteur uniquement.</b> Medmart4K Premium ne fournit aucun contenu, aucune chaîne et aucun abonnement, et n'a aucun lien avec les fournisseurs de streaming. Vous êtes seul responsable des listes, comptes et serveurs que vous utilisez, ainsi que de leur légalité.",
  warn:"⚠ Medmart4K Premium est un lecteur uniquement : aucun contenu, aucune chaîne et aucun abonnement ne sont fournis. Utilisez uniquement vos propres listes légales.",
  platTitle:'Téléchargez sur <span class="gold">votre appareil</span>',platSub:"Choisissez votre plateforme : le même lecteur, adapté à chaque écran.",
- plats:[["📺","Android TV & Box","Téléchargez l\u2019application et installez-la sur votre TV ou votre box Android."],["🔥","Fire TV Stick","Ouvrez Downloader et entrez le code 1874451, puis appuyez sur Go."],["📱","Téléphone Android","Téléchargez le fichier, installez, et regardez avec la mini-fenêtre."]],
+ plats:[["📺","Android TV & Box","Téléchargez l\u2019application et installez-la sur votre TV ou votre box Android."],["🔥","Fire TV Stick","Ouvrez Downloader et entrez le code 1874451, puis appuyez sur Go."],["📱","Téléphone Android","Téléchargez le fichier, installez, et regardez avec la mini-fenêtre."],["💻","PC Windows 1.0.0","Version ZIP portable : décompressez puis lancez Medmart4K.exe. Windows SmartScreen peut avertir car l\u2019application n\u2019est pas signée ; choisissez « Exécuter quand même ».","/windows","⬇ Télécharger pour Windows"]],
  hpMac:"Adresse MAC (affichée sur la TV)",hpKey:"Clé de l\u2019appareil (mot de passe)",hpHuman:"Je ne suis pas un robot",hpGo:"Continuer vers la vérification",hpNote:"La vérification MAC + clé se fait sur la page d\u2019activation sécurisée. Ne partagez jamais votre clé.",
 },
 en:{dir:'ltr',lang:'en',
@@ -526,7 +527,7 @@ en:{dir:'ltr',lang:'en',
  disclaimer:"<b>Player only.</b> Medmart4K Premium provides no content, channels or subscriptions, and has no affiliation with streaming providers. You are solely responsible for the playlists, accounts and servers you use, and for their legality.",
  warn:"⚠ Medmart4K Premium is a player only: no content, channels or subscriptions are provided. Use only your own legal playlists.",
  platTitle:'Download on <span class="gold">your device</span>',platSub:"Choose your platform: the same player, adapted to every screen.",
- plats:[["📺","Android TV & Box","Download the app and install it on your TV or Android box."],["🔥","Fire TV Stick","Open Downloader and enter code 1874451, then press Go."],["📱","Android phone","Download the file, install, and watch with picture-in-picture."]],
+ plats:[["📺","Android TV & Box","Download the app and install it on your TV or Android box."],["🔥","Fire TV Stick","Open Downloader and enter code 1874451, then press Go."],["📱","Android phone","Download the file, install, and watch with picture-in-picture."],["💻","Windows PC 1.0.0","Portable ZIP version: unzip, then run Medmart4K.exe. Windows SmartScreen may warn because the app is unsigned; choose “Run anyway”.","/windows","⬇ Download for Windows"]],
  hpMac:"MAC address (shown on the TV)",hpKey:"Device key (password)",hpHuman:"I am not a robot",hpGo:"Continue to verification",hpNote:"MAC + key verification happens on the secure activation page. Never share your key.",
 },
 ar:{dir:'rtl',lang:'ar',
@@ -590,7 +591,7 @@ ar:{dir:'rtl',lang:'ar',
  disclaimer:"<b>مشغل فقط.</b> لا يوفر Medmart4K Premium أي محتوى أو قنوات أو اشتراكات، ولا توجد أي علاقة مع مزودي البث. أنت وحدك المسؤول عن القوائم والحسابات والخوادم التي تستعملها وعن قانونيتها.",
  warn:"⚠ Medmart4K Premium مشغل فقط: لا يتم توفير أي محتوى أو قنوات أو اشتراكات. استعمل فقط قوائمك القانونية الخاصة.",
  platTitle:'حمّل على <span class="gold">جهازك</span>',platSub:"اختر منصتك: نفس المشغل، متأقلم مع كل شاشة.",
- plats:[["📺","تلفاز أندرويد والبوكس","حمّل التطبيق وثبّته على تلفازك أو بوكس أندرويد."],["🔥","فاير تيفي ستيك","افتح Downloader وأدخل الرمز 1874451 ثم اضغط Go."],["📱","هاتف أندرويد","حمّل الملف وثبّت، وشاهد بالنافذة الصغيرة."]],
+ plats:[["📺","تلفاز أندرويد والبوكس","حمّل التطبيق وثبّته على تلفازك أو بوكس أندرويد."],["🔥","فاير تيفي ستيك","افتح Downloader وأدخل الرمز 1874451 ثم اضغط Go."],["📱","هاتف أندرويد","حمّل الملف وثبّت، وشاهد بالنافذة الصغيرة."],["💻","كمبيوتر ويندوز 1.0.0","نسخة ZIP محمولة: فك الضغط ثم شغّل Medmart4K.exe. قد يحذّر Windows SmartScreen لأن التطبيق غير موقّع؛ اختر «تشغيل على أي حال».","/windows","⬇ تحميل لويندوز"]],
  hpMac:"عنوان MAC (الظاهر على التلفاز)",hpKey:"مفتاح الجهاز (كلمة المرور)",hpHuman:"أنا لست روبوتاً",hpGo:"المتابعة إلى التحقق",hpNote:"يتم التحقق من MAC والمفتاح في صفحة التفعيل الآمنة. لا تشارك مفتاحك أبداً.",
 }
 };
@@ -615,7 +616,7 @@ function set(l){
   $('codeTitle').textContent=t.codeTitle;
   $('codeText').textContent=t.codeText;
   $('copyMsg').textContent='';
-  $('platGrid').innerHTML=t.plats.map(x=>'<div class="card"><div class="big">'+x[0]+'</div><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>').join('');
+  $('platGrid').innerHTML=t.plats.map(x=>'<div class="card"><div class="big">'+x[0]+'</div><h3>'+x[1]+'</h3><p>'+x[2]+'</p>'+(x[3]?'<a class="btn primary" href="'+x[3]+'">'+x[4]+'</a>':'')+'</div>').join('');
   cards($('featGrid'),t.feats,ICONS,'card');
   steps($('actSteps'),t.actSteps);
   steps($('instSteps'),t.instSteps);
