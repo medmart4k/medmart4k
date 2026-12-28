@@ -33,6 +33,9 @@
  .stepTitle span{color:#ffc400}
  .locked{opacity:.45;pointer-events:none}
  a{color:#ffc400}
+ .check{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;cursor:pointer}
+ .check input{width:24px;height:24px;flex:0 0 auto;margin-top:2px;accent-color:#ffc400}
+ .check span{color:#0a3d91;font-weight:bold;font-size:15px}
 
 /* balanced light theme */
 body{background:linear-gradient(180deg,#ffffff 0,#eaf3ff 300px,#f4f7fc 100%);color:#0a1f44}
@@ -71,6 +74,9 @@ a{color:#0a3d91}
  <div class="msg" id="msg1" role="status"></div>
  <div id="step2Box" class="locked">
  <p class="stepTitle" style="margin-top:22px"><span>2.</span> <span id="step2" style="color:#fff"></span></p>
+ <label id="lName" for="plName"></label>
+ <input id="plName" maxlength="40" required>
+ <p class="hint" id="hName"></p>
  <label id="lType"></label>
  <div class="types">
   <button type="button" data-t="xtream" class="on">Xtream Codes</button>
@@ -88,6 +94,15 @@ a{color:#0a3d91}
   <label id="lM3u" for="m3u"></label>
   <input id="m3u" placeholder="http://serveur.exemple.com/get.php?username=…&amp;password=…&amp;type=m3u_plus">
  </div>
+ <label id="lEpg" for="epg"></label>
+ <input id="epg" placeholder="http://serveur.exemple.com/xmltv.php?username=…&amp;password=…">
+ <p class="hint" id="hEpg"></p>
+ <label class="check" for="secure"><input id="secure" type="checkbox"><span id="lSecure"></span></label>
+ <p class="hint" id="hSecure"></p>
+ <div id="pinBox" style="display:none">
+  <label id="lPin" for="pin"></label>
+  <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••">
+ </div>
  <button class="btn" id="send" type="submit"></button>
  </div>
  <div class="msg" id="msg" role="status"></div>
@@ -103,7 +118,7 @@ fr:{dir:'ltr',sub:"Activer ma playlist",how:"Comment ça marche",
  steps:["Ouvrez Medmart4K Premium sur votre TV et choisissez « Activer via le site ».","Notez l'adresse MAC et la clé de l'appareil affichées à l'écran.","Entrez-les ci-dessous et appuyez sur « Vérifier ».","Après vérification, envoyez votre playlist Xtream ou M3U.","La TV charge votre playlist automatiquement en quelques secondes."],
  lMac:"Adresse MAC (affichée sur la TV)",hMac:"Format : 02:4D:4B:XX:XX:XX",
  lKey:"Clé de l'appareil (affichée sur la TV)",hKey:"8 caractères, format XXXX-XXXX. Ne la partagez avec personne.",
- lType:"Type de playlist",step1:"Vérifiez votre appareil",step2:"Envoyez votre playlist",verify:"Vérifier",verifying:"Vérification en cours…",verified:"✅ Appareil vérifié ! Envoyez maintenant votre playlist ci-dessous.",notVerified:"❌ MAC ou clé non reconnus. Vérifiez les caractères affichés sur la TV et gardez l'écran d'activation ouvert sur la TV, puis réessayez.",needVerify:"Vérifiez d'abord votre MAC et votre clé (étape 1).",lServer:"Adresse du serveur",lUser:"Nom d'utilisateur",lPass:"Mot de passe",
+ lType:"Type de playlist",lName:"📋 Nom de la playlist",hName:"Le nom qui s'affichera dans l'application, par exemple : Maison, Papa, Salon…",namePh:"Ex. Maison",lEpg:"Lien EPG (guide TV) — optionnel",hEpg:"Si votre fournisseur vous a donné un lien EPG, collez-le ici. Sinon laissez vide.",lSecure:"🔒 Sécuriser avec un code",hSecure:"Optionnel : un code de 4 chiffres sera demandé à l'ouverture de l'application. Notez-le bien. Non coché = pas de code.",lPin:"Code de 4 chiffres",badName:"Donnez un nom à votre playlist (ex. Maison).",badPin:"Le code doit contenir exactement 4 chiffres.",step1:"Vérifiez votre appareil",step2:"Envoyez votre playlist",verify:"Vérifier",verifying:"Vérification en cours…",verified:"✅ Appareil vérifié ! Envoyez maintenant votre playlist ci-dessous.",notVerified:"❌ MAC ou clé non reconnus. Vérifiez les caractères affichés sur la TV et gardez l'écran d'activation ouvert sur la TV, puis réessayez.",needVerify:"Vérifiez d'abord votre MAC et votre clé (étape 1).",lServer:"Adresse du serveur",lUser:"Nom d'utilisateur",lPass:"Mot de passe",
  lM3u:"Lien M3U complet",send:"Envoyer vers ma TV",sending:"Envoi en cours…",
  ok:"✅ Playlist envoyée ! Regardez votre TV : elle va se charger automatiquement. Si rien ne se passe après 1 minute, appuyez sur « Recharger » dans l'application.",
  soon:"⏳ Le service d'activation n'est pas encore actif. Réessayez bientôt, ou connectez-vous directement dans l'application avec Xtream / M3U.",
@@ -117,7 +132,7 @@ en:{dir:'ltr',sub:"Activate my playlist",how:"How it works",
  steps:["Open Medmart4K Premium on your TV and choose “Activate via website”.","Note the MAC address and device key shown on screen.","Enter them below and press “Verify”.","After verification, send your Xtream or M3U playlist.","Your TV loads your playlist automatically within seconds."],
  lMac:"MAC address (shown on your TV)",hMac:"Format: 02:4D:4B:XX:XX:XX",
  lKey:"Device key (shown on your TV)",hKey:"8 characters, format XXXX-XXXX. Do not share it with anyone.",
- lType:"Playlist type",step1:"Verify your device",step2:"Send your playlist",verify:"Verify",verifying:"Verifying…",verified:"✅ Device verified! Now send your playlist below.",notVerified:"❌ MAC or key not recognized. Check the characters shown on your TV and keep the activation screen open on the TV, then try again.",needVerify:"First verify your MAC and key (step 1).",lServer:"Server address",lUser:"Username",lPass:"Password",
+ lType:"Playlist type",lName:"📋 Playlist name",hName:"The name shown in the app, for example: Home, Dad, Living room…",namePh:"E.g. Home",lEpg:"EPG link (TV guide) — optional",hEpg:"If your provider gave you an EPG link, paste it here. Otherwise leave it empty.",lSecure:"🔒 Secure with a code",hSecure:"Optional: a 4-digit code will be asked when the app opens. Write it down. Unchecked = no code.",lPin:"4-digit code",badName:"Give your playlist a name (e.g. Home).",badPin:"The code must be exactly 4 digits.",step1:"Verify your device",step2:"Send your playlist",verify:"Verify",verifying:"Verifying…",verified:"✅ Device verified! Now send your playlist below.",notVerified:"❌ MAC or key not recognized. Check the characters shown on your TV and keep the activation screen open on the TV, then try again.",needVerify:"First verify your MAC and key (step 1).",lServer:"Server address",lUser:"Username",lPass:"Password",
  lM3u:"Full M3U link",send:"Send to my TV",sending:"Sending…",
  ok:"✅ Playlist sent! Look at your TV: it will load automatically. If nothing happens after 1 minute, press “Reload” in the app.",
  soon:"⏳ The activation service is not active yet. Try again soon, or sign in directly in the app with Xtream / M3U.",
@@ -131,7 +146,7 @@ ar:{dir:'rtl',sub:"تفعيل قائمة التشغيل",how:"طريقة الع�
  steps:["افتح Medmart4K Premium على التلفاز واختر «التفعيل عبر الموقع».","سجل عنوان MAC ومفتاح الجهاز الظاهرين على الشاشة.","أدخلهما أسفله واضغط «تحقق».","بعد التحقق، أرسل قائمة Xtream أو M3U.","سيحمل التلفاز قائمتك تلقائياً في ثوانٍ."],
  lMac:"عنوان MAC (الظاهر على التلفاز)",hMac:"الصيغة: 02:4D:4B:XX:XX:XX",
  lKey:"مفتاح الجهاز (الظاهر على التلفاز)",hKey:"8 أحرف بصيغة XXXX-XXXX. لا تشاركه مع أي شخص.",
- lType:"نوع القائمة",step1:"تحقق من جهازك",step2:"أرسل قائمة التشغيل",verify:"تحقق",verifying:"جارٍ التحقق…",verified:"✅ تم التحقق من الجهاز! أرسل الآن قائمتك أسفله.",notVerified:"❌ لم يتم التعرف على MAC أو المفتاح. تحقق من الأحرف الظاهرة على التلفاز واترك شاشة التفعيل مفتوحة على التلفاز، ثم حاول مرة أخرى.",needVerify:"تحقق أولاً من MAC والمفتاح (الخطوة 1).",lServer:"عنوان السيرفر",lUser:"اسم المستخدم",lPass:"كلمة المرور",
+ lType:"نوع القائمة",lName:"📋 اسم القائمة",hName:"الاسم الذي سيظهر في التطبيق، مثلاً: الدار، بابا، الصالون…",namePh:"مثلاً: الدار",lEpg:"رابط EPG (دليل البرامج) — اختياري",hEpg:"إذا أعطاك المزود رابط EPG الصقه هنا، وإلا اتركه فارغاً.",lSecure:"🔒 الحماية بكود",hSecure:"اختياري: سيُطلب كود من 4 أرقام عند فتح التطبيق. احفظه جيداً. بدون تحديد = بدون كود.",lPin:"كود من 4 أرقام",badName:"أعطِ اسماً لقائمتك (مثلاً: الدار).",badPin:"يجب أن يتكون الكود من 4 أرقام بالضبط.",step1:"تحقق من جهازك",step2:"أرسل قائمة التشغيل",verify:"تحقق",verifying:"جارٍ التحقق…",verified:"✅ تم التحقق من الجهاز! أرسل الآن قائمتك أسفله.",notVerified:"❌ لم يتم التعرف على MAC أو المفتاح. تحقق من الأحرف الظاهرة على التلفاز واترك شاشة التفعيل مفتوحة على التلفاز، ثم حاول مرة أخرى.",needVerify:"تحقق أولاً من MAC والمفتاح (الخطوة 1).",lServer:"عنوان السيرفر",lUser:"اسم المستخدم",lPass:"كلمة المرور",
  lM3u:"رابط M3U الكامل",send:"إرسال إلى التلفاز",sending:"جارٍ الإرسال…",
  ok:"✅ تم إرسال القائمة! انظر إلى التلفاز: سيتم التحميل تلقائياً. إذا لم يحدث شيء بعد دقيقة، اضغط «إعادة التحميل» في التطبيق.",
  soon:"⏳ خدمة التفعيل غير مفعلة بعد. حاول لاحقاً، أو سجل الدخول مباشرة في التطبيق بـ Xtream / M3U.",
@@ -147,7 +162,7 @@ const $=id=>document.getElementById(id);
 function set(l){lang=l;const t=T[l];$('wrap').dir=t.dir;document.documentElement.lang=l;
  sub.textContent=t.sub;how.textContent=t.how;steps.innerHTML=t.steps.map(s=>'<li>'+s+'</li>').join('');
  lMac.textContent=t.lMac;hMac.textContent=t.hMac;lKey.textContent=t.lKey;hKey.textContent=t.hKey;
- lType.textContent=t.lType;step1.textContent=t.step1;step2.textContent=t.step2;verify.textContent=t.verify;
+ lType.textContent=t.lType;lName.textContent=t.lName;hName.textContent=t.hName;plName.placeholder=t.namePh;lEpg.textContent=t.lEpg;hEpg.textContent=t.hEpg;lSecure.textContent=t.lSecure;hSecure.textContent=t.hSecure;lPin.textContent=t.lPin;step1.textContent=t.step1;step2.textContent=t.step2;verify.textContent=t.verify;
  lServer.textContent=t.lServer;lUser.textContent=t.lUser;lPass.textContent=t.lPass;
  lM3u.textContent=t.lM3u;send.textContent=t.send;privacy.textContent=t.privacy;back.textContent=t.back;
  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));}
@@ -164,6 +179,9 @@ key.addEventListener('input',()=>{let v=key.value.replace(/[^0-9a-zA-Z]/g,'').to
 function show(kind,text){msg.className='msg '+kind;msg.textContent=text;msg.scrollIntoView({behavior:'smooth',block:'center'});}
 function show1(kind,text){msg1.className='msg '+kind;msg1.textContent=text;msg1.scrollIntoView({behavior:'smooth',block:'center'});}
 let verified=false,verifiedMac='',verifiedKey='';
+secure.addEventListener('change',()=>{pinBox.style.display=secure.checked?'':'none';
+ if(secure.checked)pin.focus();else pin.value='';});
+pin.addEventListener('input',()=>{pin.value=pin.value.replace(/[^0-9]/g,'').slice(0,4);});
 function resetVerified(){verified=false;step2Box.classList.add('locked');}
 mac.addEventListener('input',resetVerified);key.addEventListener('input',resetVerified);
 verify.onclick=async()=>{const t=T[lang];
@@ -185,6 +203,11 @@ form.addEventListener('submit',async e=>{e.preventDefault();const t=T[lang];
  if(!/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(macV))return show('err',t.badMac);
  if(!/^[0-9A-Z]{8}$/.test(keyV))return show('err',t.badKey);
  if(!verified||macV!==verifiedMac||keyV!==verifiedKey)return show('err',t.needVerify);
+ const nameV=plName.value.trim().slice(0,40);
+ if(!nameV)return show('err',t.badName);
+ const epgV=epg.value.trim();
+ if(epgV&&!/^https?:\/\//i.test(epgV))return show('err',t.badUrl);
+ if(secure.checked&&!/^[0-9]{4}$/.test(pin.value))return show('err',t.badPin);
  let playlist;
  if(type==='xtream'){const s=server.value.trim();
    if(!/^https?:\/\//i.test(s))return show('err',t.badUrl);
@@ -193,6 +216,10 @@ form.addEventListener('submit',async e=>{e.preventDefault();const t=T[lang];
  else{const m=m3u.value.trim();
    if(!/^https?:\/\//i.test(m))return show('err',t.badUrl);
    playlist={type:'m3u',url:m};}
+ playlist.name=nameV;
+ if(epgV)playlist.epg=epgV;
+ playlist.secure=secure.checked;
+ if(secure.checked)playlist.pin=pin.value;
  send.disabled=true;send.textContent=t.sending;
  try{
   const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
