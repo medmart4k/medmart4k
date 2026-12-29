@@ -164,6 +164,16 @@ details p{color:var(--muted);line-height:1.7;margin:10px 0 4px}
 }
 .disclaimer b{color:var(--gold)}
 
+/* ---------- Contact grid ---------- */
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.contact-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;text-decoration:none;color:inherit;display:block;cursor:pointer;font-family:inherit;width:100%}
+.contact-card:hover,.contact-card:focus-visible{border-color:var(--gold);outline:none;transform:translateY(-2px)}
+.contact-card .ic{font-size:34px;margin-bottom:10px}
+.contact-card h3{margin:0 0 8px;color:#fff}
+.contact-card p{color:var(--muted);line-height:1.6;margin:0 0 10px}
+.contact-card .addr{color:var(--gold);font-weight:bold;direction:ltr;unicode-bidi:embed;word-break:break-all}
+@media (max-width:960px){.contact-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.contact-grid{grid-template-columns:1fr}}
 /* ---------- Footer ---------- */
 footer{border-top:1px solid var(--line);margin-top:44px;padding:28px 0 40px;background:rgba(2,10,29,.7)}
 .foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
@@ -630,13 +640,39 @@ nav.main{margin-inline-start:auto}
           <span data-i18n="waBtn">Discuter sur WhatsApp</span>
         </a>
       </div>
+      <div class="contact-grid">
+        <a class="contact-card" href="https://wa.me/212633237050?text=Bonjour%20Medmart4K%2C%20j%E2%80%99ai%20besoin%20d%E2%80%99aide%20pour%20activer%20mon%20appareil.%20Voici%20mon%20adresse%20MAC%20%3A%20" target="_blank" rel="noopener noreferrer">
+          <div class="ic" aria-hidden="true">💬</div>
+          <h3>WhatsApp</h3>
+          <p data-i18n="ctWaSub">Activation et aide rapide, envoyez seulement votre adresse MAC.</p>
+          <span class="addr">+212 633 237 050</span>
+        </a>
+        <button class="contact-card" type="button" id="ctAssistant">
+          <div class="ic" aria-hidden="true">🤖</div>
+          <h3>Assistant Medmart4K</h3>
+          <p data-i18n="ctAiSub">Réponses immédiates, 24h/24, dans votre langue.</p>
+          <span class="addr" data-i18n="ctAiBtn">Ouvrir l’assistant</span>
+        </button>
+        <a class="contact-card" href="mailto:support@medmart4k.app">
+          <div class="ic" aria-hidden="true">✉️</div>
+          <h3 data-i18n="ctSupTitle">Support par e-mail</h3>
+          <p data-i18n="ctSupSub">Pour les problèmes techniques et l’activation.</p>
+          <span class="addr">support@medmart4k.app</span>
+        </a>
+        <a class="contact-card" href="mailto:contact@medmart4k.app">
+          <div class="ic" aria-hidden="true">📩</div>
+          <h3 data-i18n="ctConTitle">Contact général</h3>
+          <p data-i18n="ctConSub">Pour toute autre question sur Medmart4K.</p>
+          <span class="addr">contact@medmart4k.app</span>
+        </a>
+      </div>
     </div>
   </section>
 <noscript><section class="section"><div class="wrap">
 <h2>Medmart4K Premium — lecteur multimédia</h2>
 <p>Medmart4K Premium est un lecteur multimédia pour Android, Android TV, Fire TV et Windows. Essai gratuit de 7 jours, activation simple par adresse MAC et clé affichées dans l'application, puis envoi de votre propre playlist depuis <a href="activate">la page d'activation</a>. Jusqu'à 8 playlists, guide TV (EPG), favoris, contrôle parental et VPN.</p>
 <p><strong>Lecteur uniquement : aucun contenu, aucune chaîne et aucun abonnement ne sont fournis.</strong> Vous utilisez votre propre playlist.</p>
-<p><a href="/download">Télécharger l'application Android</a> · Code Downloader Fire TV : 1874451 · <a href="https://wa.me/212633237050">WhatsApp</a></p>
+<p><a href="/download">Télécharger l'application Android</a> · Code Downloader Fire TV : 1874451 · <a href="https://wa.me/212633237050">WhatsApp</a> · <a href="mailto:support@medmart4k.app">support@medmart4k.app</a> · <a href="mailto:contact@medmart4k.app">contact@medmart4k.app</a></p>
 </div></section></noscript>
 </main>
 
@@ -795,6 +831,7 @@ fr:{dir:'ltr',lang:'fr',
  waNote:"Pour votre sécurité, n’envoyez jamais votre mot de passe ou votre playlist complète.",
  waBtn:"Discuter sur WhatsApp",
  waFloat:"Contacter Medmart4K sur WhatsApp",
+ ctWaSub:"Activation et aide rapide, envoyez seulement votre adresse MAC.", ctAiSub:"Réponses immédiates, 24h/24, dans votre langue.", ctAiBtn:"Ouvrir l’assistant", ctSupTitle:"Support par e-mail", ctSupSub:"Pour les problèmes techniques et l’activation.", ctConTitle:"Contact général", ctConSub:"Pour toute autre question sur Medmart4K.",
  faqs:[
   ["Medmart4K fournit-il des chaînes ou des films ?","Non. Medmart4K Premium est un lecteur uniquement : aucun contenu, aucune chaîne et aucun abonnement ne sont fournis. Vous utilisez votre propre playlist ou votre propre compte."],
   ["Comment fonctionne l'essai gratuit ?","À la première ouverture, vous bénéficiez de 7 jours d'essai gratuit. Les jours restants et la date d'expiration s'affichent dans l'application. Après l'essai, envoyez votre adresse MAC pour activer l'appareil."],
@@ -865,6 +902,7 @@ en:{dir:'ltr',lang:'en',
  waNote:"For your security, never send your password or your full playlist.",
  waBtn:"Chat on WhatsApp",
  waFloat:"Contact Medmart4K on WhatsApp",
+ ctWaSub:"Activation and fast help, send only your MAC address.", ctAiSub:"Instant answers, 24/7, in your language.", ctAiBtn:"Open the assistant", ctSupTitle:"Email support", ctSupSub:"For technical problems and activation.", ctConTitle:"General contact", ctConSub:"For any other question about Medmart4K.",
  faqs:[
   ["Does Medmart4K provide channels or movies?","No. Medmart4K Premium is a player only: no content, channels or subscriptions are provided. You use your own playlist or account."],
   ["How does the free trial work?","On first launch you get a 7-day free trial. Remaining days and the expiry date are shown in the app. After the trial, send your MAC address to activate the device."],
@@ -935,6 +973,7 @@ ar:{dir:'rtl',lang:'ar',
  waNote:"لأمانك، لا ترسل أبداً كلمة المرور أو قائمة التشغيل كاملة.",
  waBtn:"تحدث عبر واتساب",
  waFloat:"تواصل مع Medmart4K عبر واتساب",
+ ctWaSub:"التفعيل والمساعدة السريعة، أرسل فقط عنوان MAC.", ctAiSub:"أجوبة فورية، 24/24، بلغتك.", ctAiBtn:"افتح المساعد", ctSupTitle:"الدعم عبر البريد", ctSupSub:"للمشاكل التقنية والتفعيل.", ctConTitle:"تواصل عام", ctConSub:"لأي سؤال آخر عن Medmart4K.",
  faqs:[
   ["هل يوفر Medmart4K قنوات أو أفلاماً؟","لا. Medmart4K Premium مشغل فقط: لا يتم توفير أي محتوى أو قنوات أو اشتراكات. تستعمل قائمة التشغيل أو الحساب الخاص بك."],
   ["كيف تعمل التجربة المجانية؟","عند أول فتح تحصل على تجربة مجانية لمدة 7 أيام. تظهر الأيام المتبقية وتاريخ الانتهاء داخل التطبيق. بعد التجربة، أرسل عنوان MAC لتفعيل الجهاز."],
@@ -1199,6 +1238,8 @@ set(new URLSearchParams(location.search).get('lang')||(function(){try{return loc
       })();
     });
   }
+  var ctA=document.getElementById("ctAssistant");
+  if(ctA)ctA.onclick=function(){var b=document.getElementById("mm4k-chat-btn"); if(!box.classList.contains("open"))b.click();};
   document.getElementById("mm4k-chat-btn").onclick=function(){
     lang=siteLang();
     box.classList.toggle("open"); applyLang();
