@@ -161,7 +161,7 @@ ar:{dir:'rtl',sub:"تفعيل قائمة التشغيل",how:"طريقة الع�
 };
 let lang='fr',type='xtream';
 const $=id=>document.getElementById(id);
-function set(l){lang=l;const t=T[l];$('wrap').dir=t.dir;document.documentElement.lang=l;
+function set(l){if(!T[l])l='fr';lang=l;const t=T[l];try{localStorage.setItem('mm4k-lang',l);}catch(e){}$('wrap').dir=t.dir;document.documentElement.lang=l;
  sub.textContent=t.sub;how.textContent=t.how;steps.innerHTML=t.steps.map(s=>'<li>'+s+'</li>').join('');
  lMac.textContent=t.lMac;hMac.textContent=t.hMac;lKey.textContent=t.lKey;hKey.textContent=t.hKey;
  lType.textContent=t.lType;lName.textContent=t.lName;hName.textContent=t.hName;plName.placeholder=t.namePh;lEpg.textContent=t.lEpg;hEpg.textContent=t.hEpg;lSecure.textContent=t.lSecure;hSecure.textContent=t.hSecure;lPin.textContent=t.lPin;lPin2.textContent=t.lPin2;step1.textContent=t.step1;step2.textContent=t.step2;verify.textContent=t.verify;
@@ -192,8 +192,7 @@ verify.onclick=async()=>{const t=T[lang];
  if(!/^[0-9A-Z]{8}$/.test(keyV))return show1('err',t.badKey);
  verify.disabled=true;verify.textContent=t.verifying;
  try{
-  const r=await fetch(VERIFY_API,{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({mac:macV,key:keyV})});
+  const r=await postJson(VERIFY_API,{mac:macV,key:keyV});
   if(r.ok){verified=true;verifiedMac=macV;verifiedKey=keyV;
    step2Box.classList.remove('locked');show1('ok',t.verified);
    step2Box.scrollIntoView({behavior:'smooth',block:'start'});}
@@ -225,12 +224,18 @@ form.addEventListener('submit',async e=>{e.preventDefault();const t=T[lang];
  if(secure.checked)playlist.pin=pin.value;
  send.disabled=true;send.textContent=t.sending;
  try{
-  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({mac:macV,key:keyV,playlist})});
+  const r=await postJson(API,{mac:macV,key:keyV,playlist});
   if(r.ok)show('ok',t.ok);
   else if(r.status===403||r.status===404){resetVerified();show('err',t.notVerified);}
   else show('err',t.soon);
  }catch(_){show('err',t.soon);}
  send.disabled=false;send.textContent=t.send;});
-set('fr');
-</script></body></html>
+set(new URLSearchParams(location.search).get('lang')||(function(){try{return localStorage.getItem('mm4k-lang')}catch(e){return null}})()||'fr');
+</script><div id="tsBox" style="position:absolute;left:-9999px;top:-9999px"></div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<script>
+let tsW=null;
+function tsToken(){return new Promise(res=>{if(!window.turnstile)return res(null);let done=false;const fin=t=>{if(!done){done=true;res(t||null);}};setTimeout(()=>fin(null),8000);try{if(tsW===null){tsW=window.turnstile.render("#tsBox",{sitekey:"0x4AAAAAAHDco7p-bgz-F0LQ",size:"invisible",callback:t=>{if(tsWaiter)tsWaiter(t);},"error-callback":()=>{if(tsWaiter)tsWaiter(null);},"expired-callback":()=>{if(tsWaiter)tsWaiter(null);}});}else window.turnstile.reset(tsW);tsWaiter=fin;window.turnstile.execute(tsW);}catch(e){fin(null);}});}
+async function postJson(url,payload){const token=await tsToken();const headers={"Content-Type":"application/json"};if(token)headers["x-turnstile-token"]=token;return fetch(url,{method:"POST",headers,body:JSON.stringify(payload)});}
+</script>
+</body></html>
