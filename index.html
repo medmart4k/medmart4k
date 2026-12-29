@@ -491,7 +491,7 @@ nav.main{margin-inline-start:auto}
 @media(max-width:560px){.device-visual{height:178px}}
 @media(prefers-reduced-motion:reduce){.device-visual svg{transition:none}.plat .card:hover .device-visual svg{transform:none}}
 </style>
-</head>
+<style>#activation,#support,#contact{display:none!important}nav.main a[href="/"],footer nav a[href="/"]{color:#b8860b;font-weight:800}</style></head>
 <body>
 <div id="wrap" dir="ltr">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -502,17 +502,17 @@ nav.main{margin-inline-start:auto}
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#accueil" aria-label="Medmart4K Premium">
-      <img src="logo-transparent.png" alt="Medmart4K Premium">
+    <a class="brand" href="/" aria-label="Medmart4K Premium">
+      <img src="/logo-transparent.png" alt="Medmart4K Premium">
     </a>
     <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
     <nav class="main" id="mainNav" aria-label="Navigation">
-      <a href="#accueil" data-i18n="navHome">Accueil</a>
-      <a href="#telecharger" data-i18n="navDl">Télécharger</a>
-      <a href="#activation" data-i18n="navAct">Activation</a>
-      <a href="#fonctionnalites" data-i18n="navFeat">Fonctionnalités</a>
-      <a href="#support" data-i18n="navSup">Support / FAQ</a>
-      <a href="#contact" data-i18n="navContact">Contact</a>
+      <a href="/" data-i18n="navHome">Accueil</a>
+      <a href="/telecharger/" data-i18n="navDl">Télécharger</a>
+      <a href="/activation/" data-i18n="navAct">Activation</a>
+      <a href="/fonctionnalites/" data-i18n="navFeat">Fonctionnalités</a>
+      <a href="/support/" data-i18n="navSup">Support / FAQ</a>
+      <a href="/contact/" data-i18n="navContact">Contact</a>
     </nav>
     <div class="langs" id="langBox">
       <button class="lang-toggle on" id="langToggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="Langue / Language / اللغة">
@@ -534,13 +534,13 @@ nav.main{margin-inline-start:auto}
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow" data-i18n="eyebrow">Lecteur multimédia premium</p>
-        <img class="logo" src="logo-transparent.png" alt="Medmart4K Premium">
+        <img class="logo" src="/logo-transparent.png" alt="Medmart4K Premium">
         <h1 data-i18n-html="h1">Vos chaînes, films et séries, <span class="gold">dans un seul lecteur.</span></h1>
         <p class="lead" data-i18n="lead">Medmart4K Premium lit votre propre playlist sur Android, Android TV et Fire TV : navigation claire, catégories toujours visibles et activation simple par MAC / Key.</p>
         <p><span class="ver" id="ver">Version 3.7.13 — Android / Android TV / Fire TV</span></p>
         <div class="cta" id="telecharger">
           <a class="btn primary" href="/download" id="dl">⬇ Télécharger l&#x27;application</a>
-          <a class="btn ghost" href="activate" id="act">Activer via MAC / Key</a>
+          <a class="btn ghost" href="/activate/" id="act">Activer via MAC / Key</a>
         </div>
         <div class="code-card">
           <b id="codeTitle">Code Downloader — Fire TV</b>
@@ -551,7 +551,7 @@ nav.main{margin-inline-start:auto}
       </div>
       <div class="hero-media">
         <div class="tv" aria-hidden="true"><div class="tv-screen">
-          <img src="logo-transparent.png" alt="">
+          <img src="/logo-transparent.png" alt="">
           <div class="tvline">LIVE • FILMS • SÉRIES • 4K</div>
         </div><div class="tv-stand"></div></div>
         <p class="trial" data-i18n-html="trial"><b>Essai gratuit de 7 jours</b> dès la première ouverture. Ensuite, envoyez votre adresse MAC pour activer votre appareil.</p>
@@ -565,7 +565,7 @@ nav.main{margin-inline-start:auto}
     <div class="plat" id="platGrid"></div>
     <div class="video-band" style="margin-top:30px">
       <p class="vidTitle" id="vidTitle">▶ Découvrir Medmart4K Premium</p>
-      <video controls playsinline preload="metadata" poster="logo.png" src="Medmart4K-Demo.mp4"></video>
+      <video controls playsinline preload="metadata" poster="/logo.png" src="/Medmart4K-Demo.mp4"></video>
     </div>
   </div></section>
   <!-- Features -->
@@ -595,7 +595,7 @@ nav.main{margin-inline-start:auto}
         <p class="small" style="margin:12px 0 0" data-i18n="hpNote">La vérification MAC + clé se fait sur la page d’activation sécurisée. Ne partagez jamais votre clé.</p>
       </div>
       <div class="center-cta">
-        <a class="btn ghost" href="activate" data-i18n="actBtn">Ouvrir la page d&#x27;activation</a>
+        <a class="btn ghost" href="/activate/" data-i18n="actBtn">Ouvrir la page d&#x27;activation</a>
       </div>
       <h2 style="margin-top:40px" data-i18n-html="instTitle">Installation <span class="gold">en quelques minutes</span></h2>
       <p class="sub" data-i18n="instSub">Sur Fire TV, utilisez le code Downloader ci-dessus. Sur téléphone ou box Android, téléchargez directement le fichier.</p>
@@ -670,7 +670,7 @@ nav.main{margin-inline-start:auto}
   </section>
 <noscript><section class="section"><div class="wrap">
 <h2>Medmart4K Premium — lecteur multimédia</h2>
-<p>Medmart4K Premium est un lecteur multimédia pour Android, Android TV, Fire TV et Windows. Essai gratuit de 7 jours, activation simple par adresse MAC et clé affichées dans l'application, puis envoi de votre propre playlist depuis <a href="activate">la page d'activation</a>. Jusqu'à 8 playlists, guide TV (EPG), favoris, contrôle parental et VPN.</p>
+<p>Medmart4K Premium est un lecteur multimédia pour Android, Android TV, Fire TV et Windows. Essai gratuit de 7 jours, activation simple par adresse MAC et clé affichées dans l'application, puis envoi de votre propre playlist depuis <a href="/activate/">la page d'activation</a>. Jusqu'à 8 playlists, guide TV (EPG), favoris, contrôle parental et VPN.</p>
 <p><strong>Lecteur uniquement : aucun contenu, aucune chaîne et aucun abonnement ne sont fournis.</strong> Vous utilisez votre propre playlist.</p>
 <p><a href="/download">Télécharger l'application Android</a> · Code Downloader Fire TV : 1874451 · <a href="https://wa.me/212633237050">WhatsApp</a> · <a href="mailto:support@medmart4k.app">support@medmart4k.app</a> · <a href="mailto:contact@medmart4k.app">contact@medmart4k.app</a></p>
 </div></section></noscript>
@@ -679,14 +679,14 @@ nav.main{margin-inline-start:auto}
 <footer>
   <div class="wrap">
     <div class="foot">
-      <a href="#accueil" aria-label="Medmart4K Premium"><img src="logo-transparent.png" alt="Medmart4K Premium"></a>
+      <a href="/" aria-label="Medmart4K Premium"><img src="/logo-transparent.png" alt="Medmart4K Premium"></a>
       <nav aria-label="Navigation">
-        <a href="#accueil" data-i18n="navHome">Accueil</a>
-        <a href="#telecharger" data-i18n="navDl">Télécharger</a>
-        <a href="#activation" data-i18n="navAct">Activation</a>
-        <a href="#fonctionnalites" data-i18n="navFeat">Fonctionnalités</a>
-        <a href="#support" data-i18n="navSup">Support / FAQ</a>
-        <a href="#contact" data-i18n="navContact">Contact</a>
+        <a href="/" data-i18n="navHome">Accueil</a>
+        <a href="/telecharger/" data-i18n="navDl">Télécharger</a>
+        <a href="/activation/" data-i18n="navAct">Activation</a>
+        <a href="/fonctionnalites/" data-i18n="navFeat">Fonctionnalités</a>
+        <a href="/support/" data-i18n="navSup">Support / FAQ</a>
+        <a href="/contact/" data-i18n="navContact">Contact</a>
       </nav>
     </div>
     <p class="copy">© Medmart4K Premium</p>
