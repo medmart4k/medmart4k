@@ -70,7 +70,8 @@ a{color:#0a3d91}
  <label id="lKey" for="key"></label>
  <input id="key" class="mono" placeholder="XXXX-XXXX" maxlength="9" required>
  <p class="hint" id="hKey"></p>
- <button class="btn" id="verify" type="button"></button>
+ <div id="tsBox" style="display:flex;justify-content:center;margin:10px 0"></div>
+<button class="btn" id="verify" type="button"></button>
  <div class="msg" id="msg1" role="status"></div>
  <div id="step2Box" class="locked">
  <p class="stepTitle" style="margin-top:22px"><span>2.</span> <span id="step2" style="color:#fff"></span></p>
@@ -231,11 +232,11 @@ form.addEventListener('submit',async e=>{e.preventDefault();const t=T[lang];
  }catch(_){show('err',t.soon);}
  send.disabled=false;send.textContent=t.send;});
 set(new URLSearchParams(location.search).get('lang')||(function(){try{return localStorage.getItem('mm4k-lang')}catch(e){return null}})()||'fr');
-</script><div id="tsBox" style="position:absolute;left:-9999px;top:-9999px"></div>
+</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
-let tsW=null;
-function tsToken(){return new Promise(res=>{if(!window.turnstile)return res(null);let done=false;const fin=t=>{if(!done){done=true;res(t||null);}};setTimeout(()=>fin(null),8000);try{if(tsW===null){tsW=window.turnstile.render("#tsBox",{sitekey:"0x4AAAAAAHDco7p-bgz-F0LQ",size:"invisible",callback:t=>{if(tsWaiter)tsWaiter(t);},"error-callback":()=>{if(tsWaiter)tsWaiter(null);},"expired-callback":()=>{if(tsWaiter)tsWaiter(null);}});}else window.turnstile.reset(tsW);tsWaiter=fin;window.turnstile.execute(tsW);}catch(e){fin(null);}});}
+let tsW=null,tsWaiter=null;
+function tsToken(){return new Promise(res=>{if(!window.turnstile)return res(null);let done=false;const fin=t=>{if(!done){done=true;if(tsWaiter===fin)tsWaiter=null;res(t||null);}};setTimeout(()=>fin(null),60000);tsWaiter=fin;try{if(tsW===null){tsW=window.turnstile.render("#tsBox",{sitekey:"0x4AAAAAAHDco7p-bgz-F0LQ",appearance:"interaction-only",execution:"execute",callback:t=>{if(tsWaiter)tsWaiter(t);},"error-callback":()=>{if(tsWaiter)tsWaiter(null);},"expired-callback":()=>{if(tsWaiter)tsWaiter(null);}});}else window.turnstile.reset(tsW);window.turnstile.execute(tsW);}catch(e){fin(null);}});}
 async function postJson(url,payload){const token=await tsToken();const headers={"Content-Type":"application/json"};if(token)headers["x-turnstile-token"]=token;return fetch(url,{method:"POST",headers,body:JSON.stringify(payload)});}
 </script>
 </body></html>
