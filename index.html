@@ -982,5 +982,109 @@ $('hpHuman').onchange=e=>{$('hpGo').disabled=!e.target.checked;};
 $('hpGo').onclick=()=>{const m=$('hpMac').value.trim();location.href='activate'+(m?'?mac='+encodeURIComponent(m):'');};
 set('fr');
 </script>
+<style>
+#mm4k-chat-btn{position:fixed;inset-inline-end:18px;bottom:18px;z-index:9999;
+ width:58px;height:58px;border-radius:50%;border:2px solid #ffc400;cursor:pointer;
+ background:linear-gradient(145deg,#0a2452,#0091ff);color:#fff;font-size:26px;
+ box-shadow:0 8px 24px rgba(10,36,82,.45)}
+#mm4k-chat{position:fixed;inset-inline-end:18px;bottom:86px;z-index:9999;
+ width:min(360px,calc(100vw - 36px));height:min(520px,calc(100vh - 120px));
+ display:none;flex-direction:column;border-radius:18px;overflow:hidden;
+ background:#071a3d;border:1px solid #ffc40066;
+ box-shadow:0 18px 48px rgba(0,0,0,.5);font-family:system-ui,sans-serif}
+#mm4k-chat.open{display:flex}
+#mm4k-chat header{background:linear-gradient(145deg,#0a2452,#123a7a);
+ color:#fff;padding:12px 16px;font-weight:bold}
+#mm4k-chat header small{display:block;color:#ffd84d;font-weight:normal}
+#mm4k-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;
+ flex-direction:column;gap:8px}
+#mm4k-msgs .m{max-width:85%;padding:9px 12px;border-radius:14px;
+ font-size:14px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+#mm4k-msgs .u{align-self:flex-end;background:#ffc400;color:#071a3d}
+#mm4k-msgs .a{align-self:flex-start;background:#10295a;color:#fff}
+#mm4k-form{display:flex;gap:8px;padding:10px;background:#0a2452}
+#mm4k-input{flex:1;border-radius:10px;border:1px solid #ffffff33;
+ background:#071a3d;color:#fff;padding:10px;font-size:14px}
+#mm4k-send{border:0;border-radius:10px;background:#ffc400;color:#071a3d;
+ font-weight:bold;padding:0 16px;cursor:pointer}
+#mm4k-send:disabled{opacity:.5}
+</style>
+<button id="mm4k-chat-btn" aria-label="Support">💬</button>
+<div id="mm4k-chat" role="dialog" aria-label="Assistant Medmart4K">
+  <header>Assistant Medmart4K<small id="mm4k-sub"></small></header>
+  <div id="mm4k-msgs"></div>
+  <form id="mm4k-form">
+    <input id="mm4k-input" maxlength="500" autocomplete="off">
+    <button id="mm4k-send" type="submit">➤</button>
+  </form>
+</div>
+<script>
+(function(){
+  var WA="https://wa.me/212633237050";
+  var T={
+    fr:{sub:"Medmart4K Premium",
+        hi:"Bonjour ! Je peux aider pour l'installation, l'activation MAC/Key, l'essai 7 jours et les réglages. Ne partagez jamais de mot de passe ni de lien de playlist ici.",
+        ph:"Votre question…",
+        err:"Désolé, je ne peux pas répondre maintenant. Écrivez-nous sur WhatsApp : "+WA,
+        lim:"Trop de messages pour le moment. Écrivez-nous sur WhatsApp : "+WA},
+    en:{sub:"Medmart4K Premium",
+        hi:"Hello! I can help with install, MAC/Key activation, the 7-day trial and settings. Never share a password or playlist link here.",
+        ph:"Your question…",
+        err:"Sorry, I can't reply right now. Message us on WhatsApp: "+WA,
+        lim:"Too many messages for now. Message us on WhatsApp: "+WA},
+    ar:{sub:"Medmart4K Premium",
+        hi:"مرحباً! نقدر نعاونك في التثبيت، التفعيل MAC/Key، التجربة 7 أيام والإعدادات. ما تشارك حتى كلمة سر ولا رابط playlist هنا.",
+        ph:"سؤالك…",
+        err:"سمح لينا، ما قدرتش نجاوب دابا. صيفط لينا في WhatsApp: "+WA,
+        lim:"رسائل كثيرة دابا. صيفط لينا في WhatsApp: "+WA}
+  };
+  var lang=(document.documentElement.lang||"fr").slice(0,2);
+  if(!T[lang])lang="fr";
+  var box=document.getElementById("mm4k-chat"),
+      msgs=document.getElementById("mm4k-msgs"),
+      input=document.getElementById("mm4k-input"),
+      send=document.getElementById("mm4k-send"),
+      history=[], greeted=false;
+  function applyLang(){
+    document.getElementById("mm4k-sub").textContent=T[lang].sub;
+    input.placeholder=T[lang].ph;
+    box.dir=(lang==="ar")?"rtl":"ltr";
+  }
+  function add(role,text){
+    var d=document.createElement("div");
+    d.className="m "+(role==="user"?"u":"a");
+    d.textContent=text; msgs.appendChild(d);
+    msgs.scrollTop=msgs.scrollHeight;
+  }
+  document.getElementById("mm4k-chat-btn").onclick=function(){
+    box.classList.toggle("open"); applyLang();
+    if(box.classList.contains("open")&&!greeted){
+      greeted=true; add("assistant",T[lang].hi);
+    }
+    if(box.classList.contains("open"))input.focus();
+  };
+  document.getElementById("mm4k-form").onsubmit=function(e){
+    e.preventDefault();
+    var text=input.value.trim(); if(!text)return;
+    if(/[\u0600-\u06FF]/.test(text))lang="ar"; applyLang();
+    input.value=""; add("user",text);
+    history.push({role:"user",content:text});
+    send.disabled=true;
+    fetch("/api/support-chat",{method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({messages:history.slice(-6)})})
+    .then(function(r){return r.json().then(function(d){
+      return {status:r.status,d:d};});})
+    .then(function(x){
+      if(x.d&&x.d.ok){add("assistant",x.d.reply);
+        history.push({role:"assistant",content:x.d.reply});}
+      else add("assistant",x.status===429?T[lang].lim:T[lang].err);
+    })
+    .catch(function(){add("assistant",T[lang].err);})
+    .finally(function(){send.disabled=false;input.focus();});
+  };
+})();
+</script>
+
 </body>
 </html>
