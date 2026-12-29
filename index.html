@@ -1053,7 +1053,11 @@ set(new URLSearchParams(location.search).get('lang')||(function(){try{return loc
 #mm4k-send{border:0;border-radius:10px;background:#ffc400;color:#071a3d;
  font-weight:bold;padding:0 16px;cursor:pointer}
 #mm4k-send:disabled{opacity:.5}
-#mm4k-ts{position:absolute;left:-9999px;top:-9999px}
+/* Managed Turnstile, interaction-only: container stays visible in the
+   chat so a challenge can actually be shown/solved if Cloudflare asks;
+   it collapses to nothing when no interaction is needed. */
+#mm4k-ts{display:flex;justify-content:center;padding:0 12px}
+#mm4k-ts:empty{padding:0}
 </style>
 <button id="mm4k-chat-btn" aria-label="Assistant Medmart4K"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8l-5 4V4a2 2 0 0 1 1-2zm3 6v2h10V8H7zm0 4v2h7v-2H7z"/></svg></button>
 <div id="mm4k-chat" role="dialog" aria-label="Assistant Medmart4K">
@@ -1153,27 +1157,46 @@ set(new URLSearchParams(location.search).get('lang')||(function(){try{return loc
       d.className="typing";d.innerHTML="<span>•</span><span>•</span><span>•</span>";
       msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
   }
-  // Turnstile invisible: fresh token per message (server enforces when enabled)
+  // Turnstile managed, interaction-only: fresh token per message
+  // (server enforces only when TURNSTILE_PUBLIC_ENFORCE=1).
   var tsWidget=null,tsWaiter=null;
   function tsToken(){
     return new Promise(function(resolve){
-      if(!window.turnstile){resolve(null);return;}
       var done=false;
-      var finish=function(t){if(!done){done=true;resolve(t||null);}};
-      setTimeout(function(){finish(null);},8000);
-      try{
-        if(tsWidget===null){
-          tsWidget=window.turnstile.render("#mm4k-ts",{
-            sitekey:"0x4AAAAAAHDco7p-bgz-F0LQ",size:"invisible",
-            callback:function(t){if(tsWaiter)tsWaiter(t);},
-            "error-callback":function(){if(tsWaiter)tsWaiter(null);},
-            "expired-callback":function(){if(tsWaiter)tsWaiter(null);}});
-        }else{
-          tsWaiter=finish;
-          window.turnstile.reset(tsWidget);
+      var finish=function(t){
+        if(done)return; done=true;
+        if(tsWaiter===finish)tsWaiter=null;
+        resolve(t||null);
+      };
+      // Register the waiter BEFORE render/execute: on the first message
+      // the callback can fire from render/execute, and previously
+      // tsWaiter was only set in the else branch, so the first token
+      // was dropped and the request went out with no token.
+      tsWaiter=finish;
+      setTimeout(function(){finish(null);},15000);
+      var tries=0;
+      (function attempt(){
+        if(done)return;
+        if(!window.turnstile){
+          // api.js is async/defer: wait briefly for it on first use.
+          if(++tries>50){finish(null);return;}
+          setTimeout(attempt,100); return;
         }
-        window.turnstile.execute(tsWidget);
-      }catch(e){finish(null);}
+        try{
+          if(tsWidget===null){
+            tsWidget=window.turnstile.render("#mm4k-ts",{
+              sitekey:"0x4AAAAAAHDco7p-bgz-F0LQ",
+              appearance:"interaction-only",
+              execution:"execute",
+              callback:function(t){if(tsWaiter)tsWaiter(t);},
+              "error-callback":function(){if(tsWaiter)tsWaiter(null);},
+              "expired-callback":function(){if(tsWaiter)tsWaiter(null);}});
+          }else{
+            window.turnstile.reset(tsWidget);
+          }
+          window.turnstile.execute(tsWidget);
+        }catch(e){finish(null);}
+      })();
     });
   }
   document.getElementById("mm4k-chat-btn").onclick=function(){
