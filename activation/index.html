@@ -547,8 +547,7 @@ main{padding-bottom:0;background:radial-gradient(900px 420px at 88% -40px,rgba(2
 .act-secure b{color:#ffc400}
 @media(max-width:960px){#activation .steps{grid-template-columns:repeat(2,1fr)}#activation{padding-top:36px}}
 @media(max-width:640px){#activation .steps{grid-template-columns:1fr;gap:16px}.actpanel{padding:28px 22px 24px;margin-top:28px}.act-head{gap:14px}.act-head .kic{width:60px;height:60px}.act-head h3{font-size:22px}#activation .sub{font-size:16.5px;margin-bottom:28px}#activation .step{padding:24px 20px}}
-</style><style>/* Instagram small header icon */.mm4k-ig{order:3;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin-inline-start:2px;border:1px solid #d7e2f2;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(10,36,82,.08);text-decoration:none}.mm4k-ig svg{width:19px;height:19px;display:block}.mm4k-ig:hover,.mm4k-ig:focus-visible{border-color:#d62976;outline:none;box-shadow:0 5px 14px rgba(214,41,118,.18)}@media(max-width:960px){.mm4k-ig{order:3;width:36px;height:36px;margin-inline-start:auto}.langs{order:3;margin-inline-start:0}.burger{order:4}}@media(max-width:380px){.mm4k-ig{width:34px;height:34px}.mm4k-ig svg{width:18px;height:18px}.brand img{width:100px}}</style>
-</head>
+</style><style>/* ticker18: text menu item only, no social icons in header */@media(min-width:961px){.bar{grid-template-columns:auto 1fr auto;gap:12px}nav.main{gap:0}nav.main a{font-size:13.5px;padding:8px 8px;white-space:nowrap}}@media(min-width:1181px){nav.main a{font-size:14px;padding:9px 9px}}</style></head>
 <body>
 <div id="wrap" dir="ltr">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -570,9 +569,9 @@ main{padding-bottom:0;background:radial-gradient(900px 420px at 88% -40px,rgba(2
       <a href="/fonctionnalites/" data-i18n="navFeat">Fonctionnalités</a>
       <a href="/support/" data-i18n="navSup">Support / FAQ</a>
       <a href="/contact/" data-i18n="navContact">Contact</a>
+      <a href="/reseaux-sociaux/" data-i18n="navSocial">Réseaux sociaux</a>
     </nav>
-    <a class="mm4k-ig" href="https://www.instagram.com/medmart4k/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Medmart4K @medmart4k" title="Instagram @medmart4k"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="mm4kIgGrad" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".65" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="url(#mm4kIgGrad)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="url(#mm4kIgGrad)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.45" fill="url(#mm4kIgGrad)"/></svg></a>
-        <div class="langs" id="langBox">
+    <div class="langs" id="langBox">
       <button class="lang-toggle on" id="langToggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" aria-label="Langue / Language / اللغة">
         <span class="flag" id="langFlag">🇫🇷</span><span id="langCode">FR</span><span class="chev" aria-hidden="true">▾</span>
       </button>
@@ -743,6 +742,7 @@ main{padding-bottom:0;background:radial-gradient(900px 420px at 88% -40px,rgba(2
         <a href="/fonctionnalites/" data-i18n="navFeat">Fonctionnalités</a>
         <a href="/support/" data-i18n="navSup">Support / FAQ</a>
         <a href="/contact/" data-i18n="navContact">Contact</a>
+      <a href="/reseaux-sociaux/" data-i18n="navSocial">Réseaux sociaux</a>
       </nav>
     </div>
     <p class="copy">© Medmart4K Premium</p>
@@ -832,7 +832,7 @@ const DEVICE_VISUALS=[
 ];
 const T={
 fr:{dir:'ltr',lang:'fr',
- navHome:"Accueil",navDl:"Télécharger",navAct:"Activation",navFeat:"Fonctionnalités",navSup:"Support / FAQ",navContact:"Contact",
+ navHome:"Accueil",navDl:"Télécharger",navAct:"Activation",navFeat:"Fonctionnalités",navSup:"Support / FAQ",navContact:"Contact",navSocial:"Social media",navSocial:"Réseaux sociaux",
  eyebrow:"Lecteur multimédia premium",
  h1:'Vos chaînes, films et séries, <span class="gold">dans un seul lecteur.</span>',
  lead:"Medmart4K Premium lit votre propre playlist sur Android, Android TV et Fire TV : navigation claire, catégories toujours visibles et activation simple par MAC / Key.",
@@ -974,7 +974,7 @@ en:{dir:'ltr',lang:'en',
  actBadge:"🔑 Official activation",hpTitle:"Your activation details",hpSub:"Enter the details shown on your TV.",hpHumanSub:"Tick this box to continue to secure verification.",hpMac:"MAC address (shown on the TV)",hpKey:"Device key (password)",hpHuman:"I am not a robot",hpGo:"Continue to verification",hpNote:"MAC + key verification happens on the secure activation page. Never share your key.",hpHelp:"Where do I find this information?",hpHelpText:"Open the app on your TV: the first screen shows the QR code, the MAC address and your device key. Copy them exactly here. Never share your key.",
 },
 ar:{dir:'rtl',lang:'ar',
- navHome:"الرئيسية",navDl:"التحميل",navAct:"التفعيل",navFeat:"المميزات",navSup:"الدعم / الأسئلة",navContact:"تواصل معنا",
+ navHome:"الرئيسية",navDl:"التحميل",navAct:"التفعيل",navFeat:"المميزات",navSup:"الدعم / الأسئلة",navContact:"تواصل معنا",navSocial:"شبكات التواصل",
  eyebrow:"مشغل وسائط مميز",
  h1:'قنواتك وأفلامك ومسلسلاتك، <span class="gold">في مشغل واحد.</span>',
  lead:"يقرأ Medmart4K Premium قائمة التشغيل الخاصة بك على أندرويد وتلفاز أندرويد وفاير تيفي: تنقل واضح، تصنيفات ظاهرة دائماً، وتفعيل بسيط بـ MAC / Key.",
