@@ -20,9 +20,9 @@ jobs:
           sed -i 's/Medmart4K-Premium.apk?v=78/Medmart4K-Premium.apk?v=79/' config.json
           grep -rl '3.7.19' --include='*.html' . | xargs -r sed -i 's/3\.7\.19/3.7.20/g' || true
           grep -rl '?v=78' --include='*.html' . | xargs -r sed -i 's/?v=78/?v=79/g' || true
-          grep -q '"latestVersionName": "3.7.20"' config.json
-          grep -q '"latestVersionCode": 79' config.json
-          grep -q 'Medmart4K-Premium.apk?v=79' config.json
+          grep -Fq '"latestVersionName": "3.7.20"' config.json
+          grep -Fq '"latestVersionCode": 79' config.json
+          grep -Fq 'Medmart4K-Premium.apk?v=79' config.json
           rm .github/workflows/publish-android.yml
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
