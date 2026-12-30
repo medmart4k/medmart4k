@@ -1,0 +1,26 @@
+name: Publish 3.7.14 and Windows 1.0.2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename APK and update site/config
+        run: |
+          git mv Medmart4K-Premium-v3.7.14-test.apk Medmart4K-Premium.apk
+          grep -rl '3\.7\.13' --include='*.html' --include='config.json' . | xargs sed -i 's/3\.7\.13/3.7.14/g'
+          grep -rl 'windows-1\.0\.1' --include='*.html' . | xargs -r sed -i 's/windows-1\.0\.1/windows-1.0.2/g'
+          grep -rl 'Medmart4K-Windows-1\.0\.1' --include='*.html' . | xargs -r sed -i 's/Medmart4K-Windows-1\.0\.1/Medmart4K-Windows-1.0.2/g'
+          grep -rl '1\.0\.0' --include='*.html' . | xargs -r sed -i 's/1\.0\.0/1.0.2/g'
+          sed -i 's/"latestCode": 72/"latestCode": 73/' config.json
+          ls -l Medmart4K-Premium.apk
+          cat config.json
+          grep -rn '3\.7\.14\|windows-1\.0\.2' --include='*.html' --include='config.json' . | head -50
+          git rm .github/workflows/publish.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Medmart4K v3.7.14 + Windows 1.0.2 : APK, config et liens du site'
+          git push
