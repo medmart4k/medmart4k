@@ -12,16 +12,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: Publish v3.7.20 code 79
         run: |
-          set -eu
+          set -eux
           test -f Medmart4K-Premium-v3.7.20-test.apk
           mv -f Medmart4K-Premium-v3.7.20-test.apk Medmart4K-Premium.apk
-          sed -i 's/"latestVersionName": "3.7.19"/"latestVersionName": "3.7.20"/' config.json
-          sed -i 's/"latestVersionCode": 78/"latestVersionCode": 79/' config.json
+          sed -i 's/"latestVersion": "3.7.19"/"latestVersion": "3.7.20"/' config.json
+          sed -i 's/"latestCode": 78/"latestCode": 79/' config.json
           sed -i 's/Medmart4K-Premium.apk?v=78/Medmart4K-Premium.apk?v=79/' config.json
           grep -rl '3.7.19' --include='*.html' . | xargs -r sed -i 's/3\.7\.19/3.7.20/g' || true
           grep -rl '?v=78' --include='*.html' . | xargs -r sed -i 's/?v=78/?v=79/g' || true
-          grep -Fq '"latestVersionName": "3.7.20"' config.json
-          grep -Fq '"latestVersionCode": 79' config.json
+          cat config.json
+          grep -Fq '"latestVersion": "3.7.20"' config.json
+          grep -Fq '"latestCode": 79' config.json
           grep -Fq 'Medmart4K-Premium.apk?v=79' config.json
           rm .github/workflows/publish-android.yml
           git config user.name 'github-actions[bot]'
