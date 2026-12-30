@@ -500,7 +500,24 @@ nav.main{margin-inline-start:auto}
 @keyframes mm4kTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:700px){.ticker{height:32px}.ticker span{font-size:12.5px;line-height:32px;padding:0 2rem}}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
-</style><style>/* Footer desktop: same size/alignment, shift line left so Contact clears WhatsApp/chat floats */@media(min-width:701px){.foot{padding-inline-end:96px}}</style><style>/* Sticky footer: footer at bottom on short pages, no white empty below */body{display:flex;flex-direction:column;min-height:100dvh}#wrap{display:flex;flex-direction:column;flex:1 0 auto;width:100%}header,.ticker,footer{flex:0 0 auto}main{flex:1 0 auto;padding-bottom:44px}footer{margin-top:auto}</style></head>
+</style><style>/* Footer desktop: same size/alignment, shift line left so Contact clears WhatsApp/chat floats */@media(min-width:701px){.foot{padding-inline-end:96px}}</style><style>/* Sticky footer: footer at bottom on short pages, no white empty below */body{display:flex;flex-direction:column;min-height:100dvh}#wrap{display:flex;flex-direction:column;flex:1 0 auto;width:100%}header,.ticker,footer{flex:0 0 auto}main{flex:1 0 auto;padding-bottom:44px}footer{margin-top:auto}</style><style>/* Activation redesign (approved mockup): dark step titles, prominent MAC/Key card, no white band */
+main{padding-bottom:0;background:linear-gradient(180deg,#071a3d,#0a3d91 55%,#071a3d)}
+#activation{background:transparent;padding-bottom:56px}
+#activation h2{color:#fff}
+#activation .sub{color:#dbe7ff}
+#activation .step{color:#0a1f44}
+#activation .step h3{color:#0a1f44;font-size:19px}
+#activation .step .num{background:linear-gradient(145deg,#ffc400,#f5a623);color:#0a1f44}
+.actpanel{background:rgba(2,10,29,.88);max-width:620px;width:100%;margin:34px auto 0;padding:30px 32px;border:1.5px solid rgba(255,196,0,.85);border-radius:22px;box-shadow:0 26px 60px rgba(0,0,0,.35)}
+.actpanel label{font-size:16px}
+.actpanel input[type=text],.actpanel input[type=password]{padding:16px;font-size:17px}
+#hpGo{background:linear-gradient(90deg,#ffc400,#f5a623);color:#0a1f44;font-size:17px;padding:16px;min-height:56px}
+#hpGo:disabled{opacity:.55}
+.act-help{margin:16px 0 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,196,0,.45);border-radius:12px;padding:12px 16px;color:#fff}
+.act-help summary{color:var(--gold);font-size:15px}
+.act-help p{color:#dbe7ff!important;line-height:1.65}
+@media(max-width:560px){.actpanel{padding:24px 20px}}
+</style></head>
 <body>
 <div id="wrap" dir="ltr">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -602,6 +619,7 @@ nav.main{margin-inline-start:auto}
         <label class="human"><input type="checkbox" id="hpHuman"><span data-i18n="hpHuman">Je ne suis pas un robot</span><span class="shield">🛡</span></label>
         <button class="btn primary" id="hpGo" type="button" disabled data-i18n="hpGo">Continuer vers la vérification</button>
         <p class="small" style="margin:12px 0 0" data-i18n="hpNote">La vérification MAC + clé se fait sur la page d’activation sécurisée. Ne partagez jamais votre clé.</p>
+        <details class="act-help"><summary data-i18n="hpHelp">Où trouver ces informations ?</summary><p data-i18n="hpHelpText">Ouvrez l’application sur votre TV : le premier écran affiche le QR code, l’adresse MAC et la clé de votre appareil. Recopiez-les exactement ici. Ne partagez jamais votre clé.</p></details>
       </div>
       <div class="center-cta">
         <a class="btn ghost" href="/activate/" data-i18n="actBtn">Ouvrir la page d&#x27;activation</a>
@@ -853,7 +871,7 @@ fr:{dir:'ltr',lang:'fr',
  warn:"Medmart4K Premium est un lecteur uniquement : aucun contenu, aucune chaîne et aucun abonnement ne sont fournis. Utilisez uniquement vos propres listes légales.",
  platTitle:'Téléchargez sur <span class="gold">votre appareil</span>',platSub:"Choisissez votre plateforme : le même lecteur, adapté à chaque écran.",
  plats:[["📺","Android TV & Box","Téléchargez l\u2019application et installez-la sur votre TV ou votre box Android."],["🔥","Fire TV Stick","Ouvrez Downloader et entrez le code 1874451, puis appuyez sur Go."],["📱","Téléphone Android","Téléchargez le fichier, installez, et regardez avec la mini-fenêtre."],["💻","PC Windows 1.0.0","Version ZIP portable : décompressez puis lancez Medmart4K.exe. Windows SmartScreen peut avertir car l\u2019application n\u2019est pas signée ; choisissez « Exécuter quand même ».","https://github.com/medmart4k/medmart4k/releases/download/windows-1.0.0/Medmart4K-Windows.zip","⬇ Télécharger pour Windows"]],
- hpMac:"Adresse MAC (affichée sur la TV)",hpKey:"Clé de l\u2019appareil (mot de passe)",hpHuman:"Je ne suis pas un robot",hpGo:"Continuer vers la vérification",hpNote:"La vérification MAC + clé se fait sur la page d\u2019activation sécurisée. Ne partagez jamais votre clé.",
+ hpMac:"Adresse MAC (affichée sur la TV)",hpKey:"Clé de l\u2019appareil (mot de passe)",hpHuman:"Je ne suis pas un robot",hpGo:"Continuer vers la vérification",hpNote:"La vérification MAC + clé se fait sur la page d\u2019activation sécurisée. Ne partagez jamais votre clé.",hpHelp:"Où trouver ces informations ?",hpHelpText:"Ouvrez l\u2019application sur votre TV : le premier écran affiche le QR code, l\u2019adresse MAC et la clé de votre appareil. Recopiez-les exactement ici. Ne partagez jamais votre clé.",
 },
 en:{dir:'ltr',lang:'en',
  navHome:"Home",navDl:"Download",navAct:"Activation",navFeat:"Features",navSup:"Support / FAQ",navContact:"Contact",
@@ -924,7 +942,7 @@ en:{dir:'ltr',lang:'en',
  warn:"Medmart4K Premium is a player only: no content, channels or subscriptions are provided. Use only your own legal playlists.",
  platTitle:'Download on <span class="gold">your device</span>',platSub:"Choose your platform: the same player, adapted to every screen.",
  plats:[["📺","Android TV & Box","Download the app and install it on your TV or Android box."],["🔥","Fire TV Stick","Open Downloader and enter code 1874451, then press Go."],["📱","Android phone","Download the file, install, and watch with picture-in-picture."],["💻","Windows PC 1.0.0","Portable ZIP version: unzip, then run Medmart4K.exe. Windows SmartScreen may warn because the app is unsigned; choose “Run anyway”.","https://github.com/medmart4k/medmart4k/releases/download/windows-1.0.0/Medmart4K-Windows.zip","⬇ Download for Windows"]],
- hpMac:"MAC address (shown on the TV)",hpKey:"Device key (password)",hpHuman:"I am not a robot",hpGo:"Continue to verification",hpNote:"MAC + key verification happens on the secure activation page. Never share your key.",
+ hpMac:"MAC address (shown on the TV)",hpKey:"Device key (password)",hpHuman:"I am not a robot",hpGo:"Continue to verification",hpNote:"MAC + key verification happens on the secure activation page. Never share your key.",hpHelp:"Where do I find this information?",hpHelpText:"Open the app on your TV: the first screen shows the QR code, the MAC address and your device key. Copy them exactly here. Never share your key.",
 },
 ar:{dir:'rtl',lang:'ar',
  navHome:"الرئيسية",navDl:"التحميل",navAct:"التفعيل",navFeat:"المميزات",navSup:"الدعم / الأسئلة",navContact:"تواصل معنا",
@@ -995,7 +1013,7 @@ ar:{dir:'rtl',lang:'ar',
  warn:"Medmart4K Premium مشغل فقط: لا يتم توفير أي محتوى أو قنوات أو اشتراكات. استعمل فقط قوائمك القانونية الخاصة.",
  platTitle:'حمّل على <span class="gold">جهازك</span>',platSub:"اختر منصتك: نفس المشغل، متأقلم مع كل شاشة.",
  plats:[["📺","تلفاز أندرويد والبوكس","حمّل التطبيق وثبّته على تلفازك أو بوكس أندرويد."],["🔥","فاير تيفي ستيك","افتح Downloader وأدخل الرمز 1874451 ثم اضغط Go."],["📱","هاتف أندرويد","حمّل الملف وثبّت، وشاهد بالنافذة الصغيرة."],["💻","كمبيوتر ويندوز 1.0.0","نسخة ZIP محمولة: فك الضغط ثم شغّل Medmart4K.exe. قد يحذّر Windows SmartScreen لأن التطبيق غير موقّع؛ اختر «تشغيل على أي حال».","https://github.com/medmart4k/medmart4k/releases/download/windows-1.0.0/Medmart4K-Windows.zip","⬇ تحميل لويندوز"]],
- hpMac:"عنوان MAC (الظاهر على التلفاز)",hpKey:"مفتاح الجهاز (كلمة المرور)",hpHuman:"أنا لست روبوتاً",hpGo:"المتابعة إلى التحقق",hpNote:"يتم التحقق من MAC والمفتاح في صفحة التفعيل الآمنة. لا تشارك مفتاحك أبداً.",
+ hpMac:"عنوان MAC (الظاهر على التلفاز)",hpKey:"مفتاح الجهاز (كلمة المرور)",hpHuman:"أنا لست روبوتاً",hpGo:"المتابعة إلى التحقق",hpNote:"يتم التحقق من MAC والمفتاح في صفحة التفعيل الآمنة. لا تشارك مفتاحك أبداً.",hpHelp:"أين أجد هذه المعلومات؟",hpHelpText:"افتح التطبيق على التلفاز: الشاشة الأولى تعرض رمز QR وعنوان MAC ومفتاح جهازك. انسخهما هنا كما هما تماماً. لا تشارك مفتاحك أبداً.",
 }
 };
 let cur='fr';
