@@ -1062,10 +1062,10 @@ set(new URLSearchParams(location.search).get('lang')||(function(){try{return loc
 <style>
 #mm4k-chat-btn{position:fixed;inset-inline-end:18px;bottom:18px;z-index:9999;
  width:58px;height:58px;border-radius:50%;border:2px solid #ffc400;cursor:pointer;
- background:linear-gradient(145deg,#0a2452,#0091ff);color:#fff;
+ background:linear-gradient(145deg,#071a3d,#123a7a);color:#fff;
  display:flex;align-items:center;justify-content:center;
  box-shadow:0 8px 24px rgba(10,36,82,.45)}
-#mm4k-chat-btn svg{width:28px;height:28px;fill:#fff}
+#mm4k-chat-btn svg{width:36px;height:36px;display:block;filter:drop-shadow(0 2px 5px rgba(255,196,0,.35))}
 #mm4k-chat{position:fixed;inset-inline-end:18px;bottom:86px;z-index:9999;
  width:min(360px,calc(100vw - 36px));height:min(540px,calc(100vh - 120px));
  display:none;flex-direction:column;border-radius:18px;overflow:hidden;
@@ -1075,6 +1075,8 @@ set(new URLSearchParams(location.search).get('lang')||(function(){try{return loc
 #mm4k-chat header{background:linear-gradient(145deg,#0a2452,#123a7a);
  color:#fff;padding:12px 16px;font-weight:bold;display:flex;align-items:center;gap:10px}
 #mm4k-chat header .t{flex:1}
+.mm4k-chat-ico{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1.5px solid #ffc400;background:linear-gradient(145deg,#071a3d,#123a7a);display:flex;align-items:center;justify-content:center}
+.mm4k-chat-ico svg{width:27px;height:27px;display:block}
 #mm4k-chat header small{display:block;color:#ffd84d;font-weight:normal}
 #mm4k-wa-head{background:#25d366;color:#06351c;text-decoration:none;font-weight:bold;
  border-radius:999px;padding:7px 12px;font-size:13px;white-space:nowrap}
@@ -1107,9 +1109,9 @@ set(new URLSearchParams(location.search).get('lang')||(function(){try{return loc
 #mm4k-ts{display:flex;justify-content:center;padding:0 12px}
 #mm4k-ts:empty{padding:0}
 </style>
-<button id="mm4k-chat-btn" aria-label="Assistant Medmart4K"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8l-5 4V4a2 2 0 0 1 1-2zm3 6v2h10V8H7zm0 4v2h7v-2H7z"/></svg></button>
+<button id="mm4k-chat-btn" aria-label="Assistant Medmart4K"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 10h30a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H22l-9 7v-7H9a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#ffffff" stroke="#ffc400" stroke-width="2.5" stroke-linejoin="round"/><circle cx="16" cy="23" r="3" fill="#0a2452"/><circle cx="24" cy="23" r="3" fill="#0a2452"/><circle cx="32" cy="23" r="3" fill="#0a2452"/><path d="M39 2l1.7 4.3L45 8l-4.3 1.7L39 14l-1.7-4.3L33 8l4.3-1.7z" fill="#ffc400" stroke="#071a3d" stroke-width="1.2" stroke-linejoin="round"/></svg></button>
 <div id="mm4k-chat" role="dialog" aria-label="Assistant Medmart4K">
-  <header><span class="t">Assistant Medmart4K<small id="mm4k-sub"></small></span>
+  <header><span class="mm4k-chat-ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 10h30a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H22l-9 7v-7H9a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#ffffff" stroke="#ffc400" stroke-width="2.5" stroke-linejoin="round"/><circle cx="16" cy="23" r="3" fill="#0a2452"/><circle cx="24" cy="23" r="3" fill="#0a2452"/><circle cx="32" cy="23" r="3" fill="#0a2452"/><path d="M39 2l1.7 4.3L45 8l-4.3 1.7L39 14l-1.7-4.3L33 8l4.3-1.7z" fill="#ffc400" stroke="#071a3d" stroke-width="1.2" stroke-linejoin="round"/></svg></span><span class="t">Assistant Medmart4K<small id="mm4k-sub"></small></span>
   <a id="mm4k-wa-head" href="https://wa.me/212633237050" target="_blank" rel="noopener noreferrer">WhatsApp</a></header>
   <div id="mm4k-msgs" aria-live="polite"></div>
   <div id="mm4k-chips"></div>
