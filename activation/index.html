@@ -491,7 +491,16 @@ nav.main{margin-inline-start:auto}
 @media(max-width:560px){.device-visual{height:178px}}
 @media(prefers-reduced-motion:reduce){.device-visual svg{transition:none}.plat .card:hover .device-visual svg{transform:none}}
 </style>
-<style>#accueil,#plateformes,#fonctionnalites,#appareils,#support,#contact{display:none!important}nav.main a[href="/activation/"],footer nav a[href="/activation/"]{color:#b8860b;font-weight:800}</style></head>
+<style>#accueil,#plateformes,#fonctionnalites,#appareils,#support,#contact{display:none!important}nav.main a[href="/activation/"],footer nav a[href="/activation/"]{color:#b8860b;font-weight:800}</style><style>/* Footer mobile: keep links clear of WhatsApp/chat floats */@media(max-width:700px){footer{padding-bottom:185px}.foot nav{padding-inline-end:88px}.copy{padding-inline-end:88px}}</style><style>/* Disclaimer ticker: thin scrolling bar under header */
+.ticker{direction:ltr;overflow:hidden;background:linear-gradient(90deg,#7f1d1d,#b91c1c,#7f1d1d);color:#fff;border-bottom:2px solid #ffc400;height:36px;display:flex;align-items:center}
+.ticker-track{display:flex;width:max-content;animation:mm4kTicker 30s linear infinite;will-change:transform}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker span{white-space:nowrap;font-size:13px;font-weight:600;line-height:36px;padding:0 3rem}
+.ticker span::before{content:"\26A0\FE0F  "}
+@keyframes mm4kTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:700px){.ticker{height:34px}.ticker span{font-size:12.5px;line-height:34px;padding:0 2rem}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+</style></head>
 <body>
 <div id="wrap" dir="ltr">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -527,7 +536,7 @@ nav.main{margin-inline-start:auto}
   </div>
 </header>
 
-<div class="warnbar" data-i18n="warn">Medmart4K Premium est un lecteur uniquement : aucun contenu, aucune chaîne et aucun abonnement ne sont fournis. Utilisez uniquement vos propres listes légales.</div>
+<div class="ticker" role="note"><div class="ticker-track"><span data-i18n="warn">Medmart4K Premium est un lecteur uniquement : aucun contenu, aucune chaîne et aucun abonnement ne sont fournis. Utilisez uniquement vos propres listes légales.</span><span data-i18n="warn" aria-hidden="true">Medmart4K Premium est un lecteur uniquement : aucun contenu, aucune chaîne et aucun abonnement ne sont fournis. Utilisez uniquement vos propres listes légales.</span></div></div>
 <main>
   <!-- Hero -->
   <section class="hero" id="accueil">
