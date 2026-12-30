@@ -572,6 +572,29 @@ main{background:radial-gradient(900px 480px at 88% -40px,rgba(255,170,0,.22),tra
 @media(max-width:1080px){.hero-grid{grid-template-columns:1fr 1fr}.cta{flex-wrap:wrap}.hero h1{font-size:52px}}
 @media(max-width:960px){.hero-grid{grid-template-columns:1fr}.hero h1{max-width:14ch;margin-inline:0;text-align:start}.hero-grid>div:first-child{text-align:start}.pills{justify-content:flex-start}.device-stage{max-width:720px}.plat{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.hero{padding:32px 0 40px}.hero h1{font-size:40px;max-width:12ch}.cta{flex-direction:column}.cta .btn{width:100%}.device-stage{padding:10px 38px 40px 0}.phone{width:104px;bottom:16px}.plat{grid-template-columns:1fr}}
+</style><style>/* ticker11: Downloader card like mockup, clear platform logos, gold feature icons */
+.hero .pills{margin:14px 0 16px}
+.hero .code-card{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:18px 20px;border:1.5px solid rgba(255,196,0,.85);border-radius:16px;background:linear-gradient(120deg,rgba(16,42,92,.88),rgba(3,13,36,.94));box-shadow:0 18px 42px rgba(0,0,0,.42),0 0 28px rgba(255,170,0,.20),inset 0 1px 0 rgba(255,255,255,.10);overflow:visible}
+.hero .code-card::after{content:"";position:absolute;left:4%;right:4%;bottom:-16px;height:34px;border-bottom:3px solid rgba(255,196,0,.9);border-radius:50%;filter:drop-shadow(0 5px 12px rgba(255,170,0,.85));pointer-events:none}
+.code-ic{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(255,196,0,.10);border:1.5px solid rgba(255,196,0,.75);box-shadow:0 0 20px rgba(255,170,0,.28)}
+.code-ic svg{width:30px;height:30px;stroke:#ffc400;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.code-main{min-width:0}
+.hero .code-card b{display:block;color:#dbe7ff;font-size:14px;font-weight:600;letter-spacing:.2px}
+#codeBtn{display:block;background:none;border:0;color:#fff;font-size:40px;font-weight:800;letter-spacing:3px;line-height:1.1;padding:2px 0;margin:0;cursor:pointer;font-family:inherit;text-align:start}
+#codeBtn:hover,#codeBtn:focus-visible{color:#ffd84d;outline:none}
+.code-copy{display:inline-flex;align-items:center;gap:8px;background:rgba(7,26,61,.72);color:#fff;border:1.5px solid rgba(255,196,0,.75);border-radius:11px;padding:12px 18px;font-weight:bold;font-size:15px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.code-copy:hover{background:linear-gradient(90deg,#ffd84d,#ff9500);color:#120b00}
+.hero .code-card .small{grid-column:1/-1;margin:2px 0 0}
+#copyMsg{min-height:0;color:#8ff5b4!important;font-weight:bold}
+.plat .device-visual{height:118px;margin:-20px -20px 16px;display:flex;align-items:center;justify-content:center}
+.plat .device-visual svg{width:auto;height:92px;max-width:86%}
+.plat .card:hover .device-visual svg{transform:scale(1.04)}
+.grid .card{text-align:center;padding:26px 20px}
+.grid .card .ic{width:74px;height:74px;border-radius:50%;margin:0 auto 16px;background:radial-gradient(circle at 50% 38%,rgba(255,196,0,.24),rgba(255,196,0,.05) 68%);border:1.5px solid rgba(255,196,0,.75);box-shadow:0 0 26px rgba(255,170,0,.30),inset 0 1px 0 rgba(255,255,255,.12)}
+.grid .card .ic svg{width:38px;height:38px;stroke:#ffc400;stroke-width:1.9;filter:drop-shadow(0 0 7px rgba(255,170,0,.55))}
+.grid .card .ic4 svg{fill:#ffc400}
+@media(max-width:960px){.hero .code-card{max-width:560px}}
+@media(max-width:560px){.hero .code-card{grid-template-columns:auto 1fr;padding:16px}.code-copy{grid-column:1/-1;justify-content:center}.code-ic{width:50px;height:50px}#codeBtn{font-size:34px}.plat .device-visual{height:108px}.plat .device-visual svg{height:84px}}
 </style></head>
 <body>
 <div id="wrap" dir="ltr">
@@ -619,14 +642,16 @@ main{background:radial-gradient(900px 480px at 88% -40px,rgba(255,170,0,.22),tra
         <h1 data-i18n-html="h1">Vos chaînes, <span class="gold">films et séries,</span> dans un seul lecteur.</h1>
         <p class="lead" data-i18n="lead">Medmart4K Premium lit votre propre playlist sur Android, Android TV et Fire TV : navigation claire, catégories toujours visibles et activation simple par MAC / Key.</p>
         <p><span class="ver" id="ver">Version 3.7.13 — Android / Android TV / Fire TV</span></p>
-        <div class="pills" data-i18n-html="pills"></div>
         <div class="cta" id="telecharger">
           <a class="btn primary" href="/download" id="dl">⬇ Télécharger l&#x27;application</a>
           <a class="btn ghost" href="/activate/" id="act">Activer via MAC / Key</a>
         </div>
-        <div class="code-card">
-          <b id="codeTitle">Code Downloader — Fire TV</b>
-          <button id="codeBtn" type="button">1874451</button>
+        <div class="pills" data-i18n-html="pills"></div>
+        <div class="code-card" id="code">
+          <div class="code-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></div>
+          <div class="code-main"><b id="codeTitle">Downloader code</b>
+          <button id="codeBtn" type="button" aria-label="1874451">1874451</button></div>
+          <button class="code-copy" id="codeCopy" type="button">⧉ <span id="codeCopyTxt">Copier</span></button>
           <p class="small" id="codeText">Appuyez sur le code pour le copier. Ouvrez Downloader sur votre Fire TV, entrez ce code, puis appuyez sur Go.</p>
           <p class="small" id="copyMsg" aria-live="polite"></p>
         </div>
@@ -791,9 +816,9 @@ main{background:radial-gradient(900px 480px at 88% -40px,rgba(255,170,0,.22),tra
 </div>
 <script>
 const ICONS=[
- '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9.5v4l3.5-2z"/></svg>',
- '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg>',
- '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>',
+ '<svg viewBox="0 0 24 24"><path d="M8 3l4 3 4-3"/><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M10.2 9.8v5.4l4.6-2.7z" fill="#ffc400"/><path d="M9 21h6"/></svg>',
+ '<svg viewBox="0 0 24 24"><path d="M4 10l1.2-5 15 3L19 13"/><path d="M8.5 5.7l2.4 4.6M13 6.6l2.4 4.6M17.5 7.5l1.7 3.3"/><rect x="4" y="13" width="16" height="8" rx="1.5"/></svg>',
+ '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 4v16M16.5 4v16M3 8.5h4.5M3 15.5h4.5M16.5 8.5H21M16.5 15.5H21"/></svg>',
  '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L21 21"/></svg>',
  '<svg viewBox="0 0 24 24"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7z"/></svg>',
  '<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
@@ -807,63 +832,10 @@ const DEV_ICONS=[
  '<svg viewBox="0 0 24 24"><path d="M5 12a10 10 0 0 1 14 0M8 15.5a5.5 5.5 0 0 1 8 0"/><circle cx="12" cy="19" r="1" fill="#ffc400"/></svg>'
 ];
 const DEVICE_VISUALS=[
-`<svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
-<defs><linearGradient id="dvTvScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a3d91"/><stop offset=".55" stop-color="#071a3d"/><stop offset="1" stop-color="#0091ff"/></linearGradient><linearGradient id="dvTvBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#263650"/><stop offset=".18" stop-color="#050b18"/><stop offset="1" stop-color="#101b2e"/></linearGradient><linearGradient id="dvGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffdf6b"/><stop offset="1" stop-color="#f5a400"/></linearGradient></defs>
-<ellipse cx="160" cy="174" rx="126" ry="10" fill="#000" opacity=".38"/>
-<rect x="34" y="18" width="252" height="126" rx="11" fill="url(#dvTvBody)" stroke="#405776" stroke-width="1.5"/>
-<rect x="42" y="26" width="236" height="110" rx="6" fill="url(#dvTvScreen)"/>
-<rect x="42" y="26" width="58" height="110" fill="#04122e" opacity=".72"/>
-<rect x="50" y="38" width="42" height="9" rx="4.5" fill="url(#dvGold)"/><rect x="50" y="56" width="36" height="7" rx="3.5" fill="#dbe7ff" opacity=".75"/><rect x="50" y="71" width="40" height="7" rx="3.5" fill="#dbe7ff" opacity=".5"/><rect x="50" y="86" width="32" height="7" rx="3.5" fill="#dbe7ff" opacity=".42"/><rect x="50" y="101" width="38" height="7" rx="3.5" fill="#dbe7ff" opacity=".35"/>
-<text x="116" y="54" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#fff">Medmart<tspan fill="#ffc400">4K</tspan></text>
-<rect x="116" y="66" width="66" height="42" rx="7" fill="#0a2452" stroke="#ffc400"/><rect x="190" y="66" width="66" height="42" rx="7" fill="#12366f" opacity=".9"/>
-<circle cx="149" cy="87" r="13" fill="#ffc400"/><path d="M145 80l11 7-11 7z" fill="#071a3d"/>
-<rect x="202" y="78" width="42" height="7" rx="3.5" fill="#fff" opacity=".8"/><rect x="202" y="92" width="30" height="6" rx="3" fill="#ffc400"/>
-<rect x="116" y="117" width="140" height="7" rx="3.5" fill="#fff" opacity=".28"/><rect x="116" y="117" width="88" height="7" rx="3.5" fill="url(#dvGold)"/>
-<polygon points="58,26 126,26 78,136 42,136" fill="#fff" opacity=".09"/>
-<path d="M148 144h24l7 15h-38z" fill="#0b1628"/><rect x="112" y="159" width="96" height="7" rx="3.5" fill="#16263f"/>
-<g><rect x="205" y="145" width="82" height="25" rx="8" fill="url(#dvTvBody)" stroke="#405776"/><rect x="214" y="151" width="34" height="4" rx="2" fill="#ffc400" opacity=".9"/><circle cx="272" cy="157" r="3.5" fill="#35e879"/><text x="252" y="161" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#fff">4K</text></g>
-</svg>`,
-`<svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
-<defs><linearGradient id="dvStick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4c68"/><stop offset=".25" stop-color="#111c2f"/><stop offset="1" stop-color="#050b18"/></linearGradient><linearGradient id="dvMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fc"/><stop offset=".45" stop-color="#8fa3bd"/><stop offset="1" stop-color="#e6edf7"/></linearGradient><linearGradient id="dvRemote" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b3d5c"/><stop offset=".5" stop-color="#0a1426"/><stop offset="1" stop-color="#1b2b45"/></linearGradient></defs>
-<path d="M54 48a48 48 0 0 1 58 0M68 64a29 29 0 0 1 30 0" fill="none" stroke="#ffc400" stroke-width="5" stroke-linecap="round" opacity=".9"/><circle cx="83" cy="79" r="5" fill="#ffc400"/>
-<ellipse cx="142" cy="166" rx="105" ry="10" fill="#000" opacity=".36"/>
-<path d="M48 112c-18 18-8 39 18 43 24 4 38-8 58-7" fill="none" stroke="#050b18" stroke-width="7" stroke-linecap="round"/>
-<g transform="rotate(-16 145 98)"><rect x="48" y="76" width="166" height="46" rx="23" fill="url(#dvStick)" stroke="#536b8d" stroke-width="1.5"/><rect x="62" y="84" width="118" height="8" rx="4" fill="#fff" opacity=".14"/><rect x="196" y="76" width="7" height="46" fill="#ffc400"/><rect x="214" y="87" width="38" height="24" rx="3" fill="url(#dvMetal)" stroke="#60769a"/><path d="M222 92v14M231 92v14M240 92v14" stroke="#43597d" stroke-width="2"/><text x="92" y="108" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#fff">4K</text><circle cx="178" cy="99" r="4" fill="#35e879"/></g>
-<g transform="rotate(7 272 96)"><rect x="248" y="24" width="48" height="144" rx="20" fill="url(#dvRemote)" stroke="#536b8d" stroke-width="1.5"/><rect x="258" y="34" width="28" height="7" rx="3.5" fill="#fff" opacity=".16"/><circle cx="272" cy="68" r="19" fill="#071a3d" stroke="#ffc400" stroke-width="2"/><circle cx="272" cy="68" r="8" fill="#16263f" stroke="#60769a"/><path d="M272 53l4 6h-8zM272 83l-4-6h8zM257 68l6-4v8zM287 68l-6 4v-8z" fill="#ffc400"/><circle cx="260" cy="104" r="5" fill="#263650"/><circle cx="284" cy="104" r="5" fill="#263650"/><rect x="258" y="120" width="28" height="9" rx="4.5" fill="#263650"/><rect x="258" y="136" width="28" height="9" rx="4.5" fill="#263650"/><circle cx="272" cy="157" r="4" fill="#35e879"/></g>
-</svg>`,
-`<svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
-<defs><linearGradient id="dvPhoneScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0091ff"/><stop offset=".48" stop-color="#0a2452"/><stop offset="1" stop-color="#071a3d"/></linearGradient><linearGradient id="dvPhoneBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#405776"/><stop offset=".18" stop-color="#050b18"/><stop offset=".85" stop-color="#101b2e"/><stop offset="1" stop-color="#536b8d"/></linearGradient></defs>
-<ellipse cx="160" cy="178" rx="78" ry="8" fill="#000" opacity=".38"/>
-<rect x="52" y="58" width="54" height="30" rx="10" fill="#fff" fill-opacity=".12" stroke="#ffc400" stroke-opacity=".9"/><rect x="63" y="69" width="32" height="7" rx="3.5" fill="#ffc400"/>
-<rect x="218" y="92" width="54" height="30" rx="10" fill="#fff" opacity=".12" stroke="#35e879"/><circle cx="245" cy="107" r="9" fill="#35e879"/><path d="M242 102l8 5-8 5z" fill="#071a3d"/>
-<rect x="207" y="48" width="4" height="34" rx="2" fill="#263650"/><rect x="207" y="90" width="4" height="24" rx="2" fill="#263650"/>
-<rect x="112" y="8" width="96" height="172" rx="23" fill="url(#dvPhoneBody)" stroke="#60769a" stroke-width="1.5"/>
-<rect x="119" y="16" width="82" height="156" rx="17" fill="url(#dvPhoneScreen)"/>
-<rect x="146" y="21" width="28" height="7" rx="3.5" fill="#050b18"/>
-<text x="129" y="48" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff">Medmart<tspan fill="#ffc400">4K</tspan></text>
-<rect x="129" y="58" width="62" height="38" rx="8" fill="#071a3d" stroke="#ffc400"/><circle cx="160" cy="77" r="11" fill="#ffc400"/><path d="M157 71l9 6-9 6z" fill="#071a3d"/>
-<rect x="129" y="106" width="44" height="7" rx="3.5" fill="#fff" opacity=".85"/><rect x="129" y="120" width="56" height="6" rx="3" fill="#dbe7ff" opacity=".48"/><rect x="129" y="133" width="48" height="6" rx="3" fill="#dbe7ff" opacity=".36"/>
-<g><rect x="151" y="137" width="43" height="27" rx="6" fill="#0a3d91" stroke="#fff" stroke-width="1.5"/><circle cx="172" cy="150" r="7" fill="#ffc400"/><path d="M170 146l6 4-6 4z" fill="#071a3d"/></g>
-<polygon points="126,16 154,16 132,172 119,172" fill="#fff" opacity=".10"/>
-</svg>`,
-`<svg viewBox="0 0 320 190" aria-hidden="true" focusable="false">
-<defs><linearGradient id="dvPcScreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a3d91"/><stop offset=".58" stop-color="#071a3d"/><stop offset="1" stop-color="#0091ff"/></linearGradient><linearGradient id="dvPcBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3d5c"/><stop offset=".2" stop-color="#050b18"/><stop offset="1" stop-color="#16263f"/></linearGradient></defs>
-<ellipse cx="160" cy="178" rx="122" ry="9" fill="#000" opacity=".38"/>
-<rect x="46" y="18" width="228" height="124" rx="11" fill="url(#dvPcBody)" stroke="#536b8d" stroke-width="1.5"/>
-<rect x="54" y="26" width="212" height="108" rx="6" fill="url(#dvPcScreen)"/>
-<circle cx="160" cy="22" r="2.5" fill="#60769a"/>
-<rect x="54" y="26" width="48" height="94" fill="#04122e" opacity=".74"/>
-<rect x="62" y="38" width="32" height="8" rx="4" fill="#ffc400"/><rect x="62" y="55" width="27" height="6" rx="3" fill="#dbe7ff" opacity=".7"/><rect x="62" y="69" width="30" height="6" rx="3" fill="#dbe7ff" opacity=".48"/><rect x="62" y="83" width="24" height="6" rx="3" fill="#dbe7ff" opacity=".38"/>
-<text x="116" y="52" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#fff">Medmart<tspan fill="#ffc400">4K</tspan></text>
-<rect x="116" y="63" width="62" height="38" rx="7" fill="#0a2452" stroke="#ffc400"/><rect x="186" y="63" width="62" height="38" rx="7" fill="#12366f"/>
-<circle cx="147" cy="82" r="12" fill="#ffc400"/><path d="M144 76l10 6-10 6z" fill="#071a3d"/>
-<rect x="198" y="75" width="38" height="6" rx="3" fill="#fff" opacity=".82"/><rect x="198" y="88" width="27" height="6" rx="3" fill="#ffc400"/>
-<rect x="54" y="120" width="212" height="14" fill="#04122e" opacity=".88"/><circle cx="68" cy="127" r="4" fill="#ffc400"/><rect x="82" y="123" width="9" height="8" rx="2" fill="#35e879"/><rect x="97" y="123" width="9" height="8" rx="2" fill="#0091ff"/><rect x="112" y="123" width="9" height="8" rx="2" fill="#fff" opacity=".75"/><rect x="218" y="124" width="34" height="6" rx="3" fill="#dbe7ff" opacity=".55"/>
-<polygon points="70,26 132,26 88,134 54,134" fill="#fff" opacity=".09"/>
-<path d="M148 142h24l6 13h-36z" fill="#0b1628"/><rect x="116" y="155" width="88" height="6" rx="3" fill="#263650"/>
-<g><rect x="70" y="162" width="160" height="24" rx="7" fill="url(#dvPcBody)" stroke="#405776"/><path d="M80 169h140M80 177h140M92 165v18M108 165v18M124 165v18M140 165v18M156 165v18M172 165v18M188 165v18M204 165v18" stroke="#536b8d" stroke-width="1.4"/></g>
-<g><ellipse cx="258" cy="174" rx="17" ry="12" fill="url(#dvPcBody)" stroke="#536b8d"/><path d="M258 163v10" stroke="#ffc400" stroke-width="2" stroke-linecap="round"/></g>
-</svg>`
+`<svg viewBox="0 0 120 110" aria-hidden="true"><g fill="#3ddc84"><path d="M38 34l-9-13M82 34l9-13" stroke="#3ddc84" stroke-width="5" stroke-linecap="round"/><path d="M32 42a28 22 0 0 1 56 0z"/><rect x="32" y="46" width="56" height="40" rx="7"/><rect x="18" y="48" width="10" height="34" rx="5"/><rect x="92" y="48" width="10" height="34" rx="5"/><rect x="42" y="88" width="11" height="18" rx="5"/><rect x="67" y="88" width="11" height="18" rx="5"/></g><circle cx="48" cy="34" r="3.4" fill="#04122e"/><circle cx="72" cy="34" r="3.4" fill="#04122e"/></svg>`,
+`<svg viewBox="0 0 190 110" aria-hidden="true"><text x="95" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="46" font-weight="700" fill="#ff7a00">fire<tspan fill="#ffb25e"> tv</tspan></text><path d="M38 72c34 20 82 20 116-4" fill="none" stroke="#ff7a00" stroke-width="5" stroke-linecap="round"/><path d="M154 68l-14 1 8 11z" fill="#ff7a00"/></svg>`,
+`<svg viewBox="0 0 90 120" aria-hidden="true"><defs><linearGradient id="ph11" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0091ff"/><stop offset="1" stop-color="#071a3d"/></linearGradient></defs><rect x="18" y="4" width="54" height="112" rx="13" fill="url(#ph11)" stroke="#ffc400" stroke-width="3"/><rect x="36" y="11" width="18" height="5" rx="2.5" fill="#04122e"/><circle cx="45" cy="58" r="16" fill="#ffc400"/><path d="M41 50l13 8-13 8z" fill="#071a3d"/><rect x="31" y="86" width="28" height="6" rx="3" fill="#fff" opacity=".75"/><rect x="36" y="97" width="18" height="5" rx="2.5" fill="#ffc400"/></svg>`,
+`<svg viewBox="0 0 130 110" aria-hidden="true"><g><path d="M14 22l44-6v40H14z" fill="#00adef"/><path d="M64 15l52-7v48H64z" fill="#2bb3f0"/><path d="M14 62h44v40l-44-6z" fill="#0078d4"/><path d="M64 62h52v48l-52-7z" fill="#0a5fb4"/></g></svg>`
 ];
 const T={
 fr:{dir:'ltr',lang:'fr',
@@ -876,7 +848,7 @@ fr:{dir:'ltr',lang:'fr',
  vid:"▶ Découvrir Medmart4K Premium",
  dl:"⬇ Télécharger l'application",act:"Activer via MAC / Key",actBtn:"Ouvrir la page d'activation",
  trial:"<b>Essai gratuit de 7 jours</b> dès la première ouverture. Ensuite, envoyez votre adresse MAC pour activer votre appareil.",
- codeTitle:"Code Downloader — Fire TV",
+ codeTitle:"Downloader code",codeCopy:"Copier",
  codeText:"Appuyez sur le code pour le copier. Ouvrez Downloader sur votre Fire TV, entrez ce code, puis appuyez sur Go.",
  copied:"✔ Code copié !",
  featTitle:'Fonctionnalités <span class="gold">pensées pour la TV</span>',
@@ -948,7 +920,7 @@ en:{dir:'ltr',lang:'en',
  vid:"▶ Discover Medmart4K Premium",
  dl:"⬇ Download the app",act:"Activate with MAC / Key",actBtn:"Open the activation page",
  trial:"<b>7-day free trial</b> from the first launch. After that, send your MAC address to activate your device.",
- codeTitle:"Downloader Code — Fire TV",
+ codeTitle:"Downloader code",codeCopy:"Copy",
  codeText:"Tap the code to copy it. Open Downloader on your Fire TV, enter this code, then press Go.",
  copied:"✔ Code copied!",
  featTitle:'Features <span class="gold">made for TV</span>',
@@ -1020,7 +992,7 @@ ar:{dir:'rtl',lang:'ar',
  vid:"▶ اكتشف Medmart4K Premium",
  dl:"⬇ تحميل التطبيق",act:"التفعيل بـ MAC / Key",actBtn:"فتح صفحة التفعيل",
  trial:"<b>تجربة مجانية 7 أيام</b> من أول فتح. بعد ذلك، أرسل عنوان MAC لتفعيل جهازك.",
- codeTitle:"رمز Downloader — فاير تيفي",
+ codeTitle:"Downloader code",codeCopy:"نسخ",
  codeText:"اضغط على الرمز لنسخه. افتح Downloader على فاير تيفي، أدخل هذا الرمز، ثم اضغط Go.",
  copied:"✔ تم نسخ الرمز!",
  featTitle:'مميزات <span class="gold">مصممة للتلفاز</span>',
@@ -1105,7 +1077,7 @@ function set(l){
   $('vidTitle').textContent=t.vid;
   $('dl').textContent=t.dl;
   $('act').textContent=t.act;
-  $('codeTitle').textContent=t.codeTitle;
+  $('codeTitle').textContent=t.codeTitle;$('codeCopyTxt').textContent=t.codeCopy||'Copier';
   $('codeText').textContent=t.codeText;
   $('copyMsg').textContent='';
   $('platGrid').innerHTML=t.plats.map((x,i)=>'<div class="card"><div class="device-visual" aria-hidden="true">'+DEVICE_VISUALS[i%DEVICE_VISUALS.length]+'</div><h3>'+x[1]+'</h3><p>'+x[2]+'</p>'+(x[3]==='#code'?'<button class="btn primary plat-code" type="button">'+x[4]+'</button>':x[3]?'<a class="btn primary" href="'+x[3]+'">'+x[4]+'</a>':'')+'</div>').join('');
@@ -1125,13 +1097,13 @@ langToggle.onclick=e=>{e.stopPropagation();const o=langBox.classList.toggle('ope
 document.querySelectorAll('.lang-menu button').forEach(b=>b.onclick=()=>{set(b.dataset.l);closeLang();});
 document.addEventListener('click',e=>{if(!langBox.contains(e.target))closeLang();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLang();});
-$('codeBtn').onclick=async()=>{
+$('codeBtn').onclick=$('codeCopy').onclick=async()=>{
   const code='1874451';
   try{await navigator.clipboard.writeText(code);}
   catch(e){const ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
   $('copyMsg').textContent=T[cur].copied;
   const btn=$('codeBtn');btn.style.background='#ffc400';btn.style.color='#000';
-  setTimeout(()=>{btn.style.background='#000';btn.style.color='#fff';},900);
+  setTimeout(()=>{btn.style.background='';btn.style.color='';},900);
 };
 
 document.addEventListener('click',e=>{if(e.target.closest('.plat-code')){$('codeBtn').click();$('codeBtn').scrollIntoView({behavior:'smooth',block:'center'});}});
