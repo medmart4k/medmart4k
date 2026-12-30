@@ -1,0 +1,27 @@
+name: Publish Android v3.7.19
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-android.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish Android 3.7.19 (code 78)
+        run: |
+          set -e
+          git rm -q Medmart4K-Premium-v3.7.18.apk
+          git mv Medmart4K-Premium-v3.7.19-test.apk Medmart4K-Premium.apk
+          sed -i 's/"latestVersion": "3.7.18"/"latestVersion": "3.7.19"/' config.json
+          sed -i 's/"latestVersionCode": 77/"latestVersionCode": 78/' config.json
+          sed -i 's|Medmart4K-Premium.apk?v=77|Medmart4K-Premium.apk?v=78|' config.json
+          grep -rl '3\.7\.18' --include='*.html' . | xargs sed -i 's/3\.7\.18/3.7.19/g'
+          grep -rl 'Medmart4K-Premium.apk?v=77' --include='*.html' . | xargs -r sed -i 's/Medmart4K-Premium.apk?v=77/Medmart4K-Premium.apk?v=78/g'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Android v3.7.19 (code 78) : APK, config et liens du site'
+          git push
