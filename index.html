@@ -549,6 +549,29 @@ main{background:radial-gradient(1000px 520px at 85% -80px,rgba(255,196,0,.20),tr
 .contact-card p{color:#b9c6de}
 @media(max-width:960px){.hero-grid{grid-template-columns:1fr}.hero h1{margin-inline:auto}.pills{justify-content:center}.device-stage{max-width:680px;margin-inline:auto;width:100%}}
 @media(max-width:560px){.hero{padding-top:34px}.hero h1{font-size:38px}.device-stage{padding-inline-end:34px}.phone{width:96px;border-radius:19px;padding:9px 7px}.phone img{width:58px}.ui-top{gap:8px;padding:10px}.ui-top img{width:78px!important}.ui-side{padding:9px}.ui-row{padding:8px;font-size:11px}.ui-main{padding:12px}.ui-main h3{font-size:18px}.plat{grid-template-columns:1fr}}
+</style><style>/* ticker10: mockup placement — balance, curved gold flash, glass cards */
+main{background:radial-gradient(900px 480px at 88% -40px,rgba(255,170,0,.22),transparent 60%),radial-gradient(700px 420px at 0% 18%,rgba(0,90,200,.20),transparent 62%),linear-gradient(180deg,#010614,#04122e 42%,#010614)}
+.hero{position:relative;overflow:hidden;padding:48px 0 54px}
+.hero::before{content:"";position:absolute;inset:-40% -20% auto 38%;height:620px;border-top:2px solid rgba(255,196,0,.55);border-radius:50%;transform:rotate(-9deg);filter:drop-shadow(0 0 12px rgba(255,170,0,.65));pointer-events:none}
+.hero-grid{position:relative;grid-template-columns:minmax(430px,.92fr) 1.08fr;gap:30px;align-items:start}
+.hero h1{font-size:clamp(46px,4.4vw,66px);line-height:1.04;max-width:11.5ch;letter-spacing:-.5px}
+.hero h1 .gold{font-style:italic}
+.hero .lead{max-width:52ch;font-size:17px}
+.cta{flex-wrap:nowrap}.cta .btn{flex:1 1 auto;padding:16px 18px;font-size:17px;white-space:nowrap}
+.hero .code-card{max-width:none}
+.device-stage{padding:18px 64px 46px 0;margin-top:6px}
+.device-stage::before{content:"";position:absolute;left:-6%;right:-4%;bottom:8px;height:120px;background:radial-gradient(ellipse at 50% 100%,rgba(255,170,0,.48),rgba(255,140,0,.16) 42%,transparent 72%);filter:blur(6px);pointer-events:none}
+.device-stage::after{content:"";position:absolute;left:-8%;right:-6%;bottom:18px;height:110px;border-bottom:3px solid rgba(255,196,0,.9);border-radius:50%;transform:rotate(-2deg);filter:drop-shadow(0 6px 14px rgba(255,170,0,.8));pointer-events:none}
+.tv{position:relative;z-index:1;transform:perspective(1400px) rotateY(-5deg) rotateX(1deg)}
+.tv-screen{aspect-ratio:16/9.4;border-width:2px;border-radius:14px;box-shadow:0 34px 70px rgba(0,0,0,.65),0 0 42px rgba(255,170,0,.20)}
+.phone{z-index:2;width:150px;bottom:22px;box-shadow:0 30px 60px rgba(0,0,0,.65),0 0 30px rgba(255,170,0,.22)}
+.trial{position:relative;z-index:2;margin-top:22px}
+.plat{grid-template-columns:repeat(4,1fr)}
+.plat .card,.grid .card,.step,.device{background:linear-gradient(160deg,rgba(16,42,92,.72),rgba(3,13,36,.88));backdrop-filter:blur(8px);border:1px solid rgba(255,196,0,.45);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 44px rgba(0,0,0,.35)}
+.plat .btn{background:linear-gradient(90deg,#ffd84d,#ffc400,#ff9500);color:#120b00;border:0;box-shadow:0 12px 28px rgba(255,170,0,.24)}
+@media(max-width:1080px){.hero-grid{grid-template-columns:1fr 1fr}.cta{flex-wrap:wrap}.hero h1{font-size:52px}}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr}.hero h1{max-width:14ch;margin-inline:0;text-align:start}.hero-grid>div:first-child{text-align:start}.pills{justify-content:flex-start}.device-stage{max-width:720px}.plat{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.hero{padding:32px 0 40px}.hero h1{font-size:40px;max-width:12ch}.cta{flex-direction:column}.cta .btn{width:100%}.device-stage{padding:10px 38px 40px 0}.phone{width:104px;bottom:16px}.plat{grid-template-columns:1fr}}
 </style></head>
 <body>
 <div id="wrap" dir="ltr">
@@ -593,7 +616,7 @@ main{background:radial-gradient(1000px 520px at 85% -80px,rgba(255,196,0,.20),tr
       <div>
         <p class="eyebrow" data-i18n="eyebrow">Lecteur multimédia premium</p>
         <img class="logo" src="/logo-transparent.png" alt="Medmart4K Premium">
-        <h1 data-i18n-html="h1">Vos chaînes, films et séries, <span class="gold">dans un seul lecteur.</span></h1>
+        <h1 data-i18n-html="h1">Vos chaînes, <span class="gold">films et séries,</span> dans un seul lecteur.</h1>
         <p class="lead" data-i18n="lead">Medmart4K Premium lit votre propre playlist sur Android, Android TV et Fire TV : navigation claire, catégories toujours visibles et activation simple par MAC / Key.</p>
         <p><span class="ver" id="ver">Version 3.7.13 — Android / Android TV / Fire TV</span></p>
         <div class="pills" data-i18n-html="pills"></div>
