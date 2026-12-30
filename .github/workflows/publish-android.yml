@@ -1,0 +1,31 @@
+name: Publish Android v3.7.20
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-android.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish v3.7.20 code 79
+        run: |
+          set -euo pipefail
+          test -f Medmart4K-Premium-v3.7.20-test.apk
+          mv -f Medmart4K-Premium-v3.7.20-test.apk Medmart4K-Premium.apk
+          sed -i 's/"latestVersionName": "3.7.19"/"latestVersionName": "3.7.20"/' config.json
+          sed -i 's/"latestVersionCode": 78/"latestVersionCode": 79/' config.json
+          sed -i 's/Medmart4K-Premium.apk?v=78/Medmart4K-Premium.apk?v=79/' config.json
+          grep -rl '3.7.19' --include='*.html' . | xargs -r sed -i 's/3\.7\.19/3.7.20/g'
+          grep -rl '?v=78' --include='*.html' . | xargs -r sed -i 's/?v=78/?v=79/g'
+          grep -q '"latestVersionName": "3.7.20"' config.json
+          grep -q '"latestVersionCode": 79' config.json
+          grep -q 'Medmart4K-Premium.apk?v=79' config.json
+          rm .github/workflows/publish-android.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Android v3.7.20 (code 79) - config et site a jour'
+          git push
