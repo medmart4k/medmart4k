@@ -617,6 +617,49 @@ main .section .contact-card .addr{color:#9a6b00}
 main .section a{color:#0a5fb4}
 main .section .plat .btn{color:#120b00}
 </style>
+<style>/* ticker13: audit fixes — compact hero, phone clear of TV, smaller floats, contrast */
+.hero{padding:34px 0 42px}
+.hero-grid{align-items:center;gap:26px}
+.hero .eyebrow{padding:7px 14px;font-size:12px}
+.hero h1{font-size:clamp(38px,3.9vw,54px);line-height:1.05;max-width:13ch;margin:14px 0 12px}
+.hero .lead{font-size:16px;line-height:1.55;margin:0 0 12px}
+.hero .ver{font-size:13px;padding:6px 12px}
+.cta{margin:14px 0 4px}.cta .btn{padding:14px 16px;font-size:16px}
+.hero .pills{margin:12px 0 14px;font-size:13.5px}
+.hero .code-card{padding:14px 18px;gap:14px}
+.code-ic{width:50px;height:50px}#codeBtn{font-size:34px}
+.hero .code-card .small{font-size:13px;line-height:1.45}
+.device-stage{padding:10px 96px 34px 0;margin-top:0}
+.phone{width:128px;bottom:8px}
+.ui-main{padding-inline-end:56px}
+.ui-main h3{white-space:nowrap}
+.ph-row{display:flex;align-items:center;justify-content:space-between;padding:0 9px;color:#dbe7ff;font-size:10px;font-weight:bold}
+.ph-row em{color:#ff6b6b;font-style:normal;font-size:8px}
+#codeBtn.copied{background:#ffc400;color:#120b00;border-radius:8px;padding-inline:8px}
+.code-copy.copied{background:linear-gradient(90deg,#35e879,#128c4a);color:#fff;border-color:#35e879}
+.wa-float{width:52px;height:52px;inset-inline-end:14px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 60px);box-shadow:0 10px 26px rgba(7,94,84,.38)}
+.wa-float svg{width:30px;height:30px}.wa-float::before{inset:-6px}
+#mm4k-chat-btn{width:50px;height:50px;inset-inline-end:14px;bottom:14px}
+#mm4k-chat-btn svg{width:24px;height:24px}
+#mm4k-chat{inset-inline-end:14px;bottom:74px}
+main .section h2 .gold{color:#8a5a00}
+main .section .lead,main .section .sub{color:#2f4568;font-size:16.5px}
+main .section .card,main .section .step,main .section .device,main .section .contact-card{border-color:#c3d2e8}
+main .section .card p,main .section .step p,main .section .device p,main .section .contact-card p,main .section details p{color:#2f4568;font-size:15.5px;line-height:1.6}
+main .section .eyebrow{color:#8a5a00;font-weight:800}
+main .section .vidTitle{color:#8a5a00}
+.plat .device-visual{height:104px}
+.plat .device-visual svg{height:74px;max-width:88%}
+.plat .device-visual svg text{fill:#d35400}
+.plat .device-visual svg text tspan{fill:#e67e22}
+.plat .card{display:flex;flex-direction:column}
+.plat .card p{flex:1}
+.plat .btn{min-height:48px;display:flex;align-items:center;justify-content:center;font-size:14.5px;padding:10px 8px;line-height:1.25}
+@media(max-width:1080px){.hero h1{font-size:46px}}
+@media(max-width:960px){.hero{padding:30px 0 38px}.device-stage{padding-inline-end:84px}}
+@media(max-width:700px){.wa-float{width:50px;height:50px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 58px)}#mm4k-chat-btn{width:48px;height:48px;bottom:12px!important;inset-inline-end:12px}#mm4k-chat{bottom:70px!important}}
+@media(max-width:560px){.hero h1{font-size:36px}.device-stage{padding:8px 62px 30px 0}.phone{width:96px;bottom:6px}.ui-main{padding-inline-end:34px}.ui-main h3{font-size:16px;white-space:normal}}
+</style>
 </head>
 <body>
 <div id="wrap" dir="ltr">
@@ -690,9 +733,8 @@ main .section .plat .btn{color:#120b00}
             <div class="ui-row"><span data-i18n="uiFav">Favoris</span><em>★</em></div>
           </div><div class="ui-main"><div class="ui-play">▶</div><h3>Medmart4K Premium</h3><p data-i18n="uiLine">Votre playlist, sur tous vos écrans.</p><div class="ui-bar"><i></i></div></div></div>
         </div><div class="tv-stand"></div></div>
-        <div class="phone"><img src="/logo-transparent.png" alt=""><div class="ph-search">⌕ Medmart4K</div><div class="ph-tabs"><b data-i18n="uiLive">En direct</b><span data-i18n="uiFilms">Films</span><span data-i18n="uiSeries">Séries</span></div><div class="ph-card">▶</div><div class="ph-row"></div><div class="ph-row"></div><div class="ph-row"></div></div>
+        <div class="phone"><img src="/logo-transparent.png" alt=""><div class="ph-search">⌕ Medmart4K</div><div class="ph-tabs"><b data-i18n="uiLive">En direct</b><span data-i18n="uiFilms">Films</span><span data-i18n="uiSeries">Séries</span></div><div class="ph-card">▶</div><div class="ph-row"><span data-i18n="uiLive">En direct</span><em>LIVE</em></div><div class="ph-row"><span data-i18n="uiFilms">Films</span><em>4K</em></div><div class="ph-row"><span data-i18n="uiSeries">Séries</span><em>4K</em></div></div>
         </div>
-        <p class="trial" data-i18n-html="trial"><b>Essai gratuit de 7 jours</b> dès la première ouverture. Ensuite, envoyez votre adresse MAC pour activer votre appareil.</p>
       </div>
     </div>
   </section>
@@ -1124,8 +1166,9 @@ $('codeBtn').onclick=$('codeCopy').onclick=async()=>{
   try{await navigator.clipboard.writeText(code);}
   catch(e){const ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
   $('copyMsg').textContent=T[cur].copied;
-  const btn=$('codeBtn');btn.style.background='#ffc400';btn.style.color='#000';
-  setTimeout(()=>{btn.style.background='';btn.style.color='';},900);
+  const btn=$('codeBtn'),cp=$('codeCopy'),ct=$('codeCopyTxt'),orig=ct.textContent;
+  btn.classList.add('copied');cp.classList.add('copied');ct.textContent=T[cur].copied;
+  setTimeout(()=>{btn.classList.remove('copied');cp.classList.remove('copied');ct.textContent=orig;$('copyMsg').textContent='';},2200);
 };
 
 document.addEventListener('click',e=>{if(e.target.closest('.plat-code')){$('codeBtn').click();$('codeBtn').scrollIntoView({behavior:'smooth',block:'center'});}});
