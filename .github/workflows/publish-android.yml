@@ -1,0 +1,30 @@
+name: Publish Android 3.7.22 Windows 1.0.5
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-android.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish
+        run: |
+          set -eu
+          test -f Medmart4K-Premium-v3.7.22-test.apk
+          mv -f Medmart4K-Premium-v3.7.22-test.apk Medmart4K-Premium.apk
+          find . -path ./.git -prune -o -type f \( -name '*.html' -o -name '*.json' -o -name '*.xml' \) -print0 | xargs -0 sed -i -E -e 's/3\.7\.21/3.7.22/g' -e 's/\?v=80/?v=81/g' -e 's/("latestCode": *)80/\181/'
+          grep -q '"latestVersion": "3.7.22"' config.json
+          grep -q '"latestCode": 81' config.json
+          grep -q 'Medmart4K-Premium.apk?v=81' config.json
+          grep -q '3.7.22' index.html
+          grep -q 'windows-1.0.5/Medmart4K-Windows-1.0.5.zip' index.html
+          ! grep -R -q '3\.7\.21' --include='*.html' --include='*.json' .
+          rm .github/workflows/publish-android.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Android v3.7.22 (code 81) + Windows 1.0.5 - config et site a jour'
+          git push
